@@ -1,10 +1,10 @@
 # Fact sheet check
-2026-12-17 18:41 UTC · 161 plans in, 160 shown
+2026-12-17 18:46 UTC · 161 plans in, 161 shown
 
-- verified: 124
+- verified: 132
 - no fact sheet: 22
-- not read yet: 14
-- mismatch: 1
+- not read yet: 5
+- mismatch: 2
 
 | Provider | Plan | Fact sheet |
 |---|---|---|
@@ -23,7 +23,7 @@
 | Amigo Energy | Basics PTC - 24 | no fact sheet |
 | Amigo Energy | Basics PTC - 36 | no fact sheet |
 | Amigo Energy | Power Perks - 12 | no fact sheet |
-| Amigo Energy | Sustainable Lifestyle - 3 | not read yet |
+| Amigo Energy | Sustainable Lifestyle - 3 | verified |
 | Atlantex Power | Luminous 36 | verified |
 | Atlantex Power | Luminous 6 | verified |
 | BKV Energy | Daisy 12 | verified |
@@ -63,7 +63,7 @@
 | Direct Energy | Autopay Texas 24 | verified |
 | Direct Energy | Autopay Texas 7 | verified |
 | Discount Power | Saver 12 | verified |
-| Discount Power | Saver 13 | not read yet |
+| Discount Power | Saver 13 | verified |
 | Discount Power | Saver 18 | verified |
 | Discount Power | Saver 24 | verified |
 | Discount Power | Saver 7 | verified |
@@ -73,7 +73,7 @@
 | Energy Texas | No Bull 36 | verified |
 | Energy Texas | No Bull 6 | verified |
 | Express Energy | Flash Value 12 | verified |
-| Express Energy | Flash Value 18 | not read yet |
+| Express Energy | Flash Value 18 | verified |
 | Express Energy | Speedy 12 | verified |
 | Express Energy | Speedy 13 | verified |
 | Frontier Utilities | Frontier Power Saver 12 | verified |
@@ -110,12 +110,12 @@
 | Payless Power | PTC 12 Month - Postpaid | verified |
 | Payless Power | PTC 3 Month - Postpaid | verified |
 | Payless Power | PTC 6 Month - Postpaid | verified |
-| Ranchero Power | No Contract Advantage | not read yet |
+| Ranchero Power | No Contract Advantage | verified |
 | Ranchero Power | Ranchero Cheapskate - 3 | verified |
-| Ranchero Power | Ranchero Fixed Prime - 48 | not read yet |
+| Ranchero Power | Ranchero Fixed Prime - 48 | verified |
 | Ranchero Power | Ranchero No Worries - 6 | verified |
 | Ranchero Power | Ranchero Smart & Fixed -12 | verified |
-| Ranchero Power | Smart & Fixed - 36 | not read yet |
+| Ranchero Power | Smart & Fixed - 36 | verified |
 | Reliant | Reliant Power On 12 Plan | verified |
 | Reliant | Reliant Power On 13 | verified |
 | Reliant | Reliant Power On 18 | verified |
@@ -136,7 +136,7 @@
 | Rhythm | Digital Choice 36 | verified |
 | Rhythm | Digital Choice 6 | verified |
 | Smartenergy Holdings | SmartGreen 12 $200 Bill Credit | verified |
-| Smartenergy Holdings | SmartGreen 24 $200 Bill Credit | not read yet |
+| Smartenergy Holdings | SmartGreen 24 $200 Bill Credit | mismatch |
 | Smartenergy Holdings | SmartGreen 3 | verified |
 | Smartenergy Holdings | SmartGreen 9 $200 Bill Credit | verified |
 | Southern Federal Power | SoFed Better Rate - 18 | verified |
@@ -144,7 +144,7 @@
 | Southern Federal Power | SoFed Digital Saver Plus - 12 | verified |
 | Southern Federal Power | SoFed Easy Out Fixed - 6 | verified |
 | Southern Federal Power | SoFed Try Us Out - 3 | verified |
-| Southern Federal Power | Variable Advantage | not read yet |
+| Southern Federal Power | Variable Advantage | verified |
 | Spark Energy | Choose 12 | no fact sheet |
 | Spark Energy | Choose 15 | no fact sheet |
 | Spark Energy | Choose 3 | no fact sheet |
@@ -157,7 +157,7 @@
 | Tara Energy | Value Choice - 12 | no fact sheet |
 | Texans Choice Power | Choose 12 | verified |
 | Texans Choice Power | Choose 6 | verified |
-| Texans Choice Power | Texas Instant 12 | not read yet · dropped (tricky, unverified) |
+| Texans Choice Power | Texas Instant 12 | verified |
 | Think Energy | Think Basic 3 | verified |
 | Think Energy | Think Clean 12 | verified |
 | Think Energy | Think Clean 24 | verified |
