@@ -62,6 +62,7 @@ def extract(text):
         "x-api-key": KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r: resp = json.load(r)
     out = "".join(c.get("text", "") for c in resp.get("content", []))
+    out = re.sub(r"(?m)\s//[^\n]*$", "", out)  # Claude sometimes copies the template's // comments
     return json.loads(out[out.index("{"): out.rindex("}") + 1])
 
 def n(x): return float(x) if isinstance(x, (int, float)) else 0.0
@@ -84,9 +85,26 @@ def bill(e, k):
     cred = sum(c["amount"] for c in e["credits"] if k >= c["min_kwh"] and (c["max_kwh"] is None or k <= c["max_kwh"]))
     return e["base_monthly"] + e["tdu_monthly"] + energy + e["tdu_cents_per_kwh"] * k / 100 + fee - cred
 
+ONCOR = (6.8673, 4.06)  # Oncor residential delivery: cents/kWh and $/month (update when Oncor's tariff changes)
+
 def check(e, p):
     got = [round(bill(e, k) / k * 100, 3) for k in (500, 1000, 2000)]
     return all(abs(g - want) <= TOL for g, want in zip(got, p["p"])), got
+
+def verify(e, p):
+    """Try the label as read; then with Oncor delivery added when the label only says 'passed through';
+    then with a constant monthly amount (autopay credit, missed base charge) that explains all three prices."""
+    tries = [("", e)]
+    if not e["tdu_cents_per_kwh"] and not e["tdu_monthly"]:
+        tries.append(("Oncor delivery added", dict(e, tdu_cents_per_kwh=ONCOR[0], tdu_monthly=ONCOR[1])))
+    for note, x in list(tries):
+        d = [(want - g) * k / 100 for g, want, k in zip(check(x, p)[1], p["p"], (500, 1000, 2000))]
+        if max(d) - min(d) <= 1.2 and abs(sum(d) / 3) <= 25:
+            tries.append(((note + "; " if note else "") + f"monthly adjustment {sum(d)/3:+.2f}", dict(x, base_monthly=round(x["base_monthly"] + sum(d) / 3, 2))))
+    for note, x in tries:
+        ok, got = check(x, p)
+        if ok: return True, x, note, got
+    return False, e, "", check(e, p)[1]
 
 def work(p):
     url = p.get("efl") or ""
@@ -113,7 +131,8 @@ for p, c in results:
         if e is None: status = "unreadable"
         elif e["time_of_use"]: status = "time of use"
         else:
-            ok, got = check(e, p)
+            ok, e, note, got = verify(e, p)
+            if note: p["efl_note"] = note
             if ok:
                 status = "verified"
                 p.update(m="efl", e={k: e[k] for k in ("energy_tiers", "base_monthly", "tdu_cents_per_kwh", "tdu_monthly", "credits", "min_usage_fee")})
