@@ -302,7 +302,7 @@ function applyBill(b){
  const byMo={};for(const x of h)byMo[+x.month.slice(5,7)-1]=x.kwh;
  if(b.this_bill_month&&b.this_bill_kwh&&!b.this_bill_month.startsWith('0000'))byMo[+b.this_bill_month.slice(5,7)-1]??=b.this_bill_kwh;
  const got=Object.keys(byMo).length;
- if(got===12){MO.forEach((_,i)=>$('#m'+i).value=byMo[i]);$('#md').open=true;mode='two';used='all 12 months'}
+ if(got===12){MO.forEach((_,i)=>$('#m'+i).value=byMo[i]);$('#md').open=true;mode='two';used='all 12 months';const v=Object.values(byMo);$('#hi').value=$('#hi2').value=Math.max(...v);$('#lo').value=$('#lo2').value=Math.min(...v)}
  else if(got>=2){const v=Object.values(byMo);$('#hi').value=$('#hi2').value=Math.max(...v);$('#lo').value=$('#lo2').value=Math.min(...v);used=`${got} months, used as your high and low`}
  else if(got===1){const [m,v]=Object.entries(byMo)[0];const hot=[5,6,7,8].includes(+m);$(hot?'#hi':'#lo').value=$(hot?'#hi2':'#lo2').value=v;used=`one month (${MO[m]}); adjust the other slider`}
  outs();
