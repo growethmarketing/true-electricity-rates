@@ -2,6 +2,16 @@ import csv, json, re, sys
 src, out = sys.argv[1], sys.argv[2]
 r=[x for x in csv.reader(open(src,encoding='utf-8-sig')) if len(x)>=29]
 h=[c.strip('[]') for c in r[0]]; rows=[dict(zip(h,x)) for x in r[1:]]
+OUR_UTM = [("utm_source", "trueelectricityrates"), ("utm_medium", "referral"), ("utm_campaign", "plan_compare")]
+def tag(url):
+    """Point the three plain UTM fields at our site. Everything else in the link (promo codes, offer ids,
+    sid/refid/landingpage values) is left exactly as the provider wrote it, since those can set the price."""
+    if not url.startswith("http"): return url
+    base, frag = (url.split("#", 1) + [""])[:2]
+    path, query = (base.split("?", 1) + [""])[:2]
+    keep = [part for part in query.split("&") if part and part.split("=", 1)[0].lower() not in ("utm_source", "utm_medium", "utm_campaign")]
+    out = path + "?" + "&".join(keep + [f"{k}={v}" for k, v in OUR_UTM])
+    return out + ("#" + frag if frag else "")
 def money(s):
     try: return float(s)
     except: return 0.0
@@ -24,7 +34,7 @@ for x in rows:
     plan=dict(id=x['idKey'],rep=clean(x['RepCompany']),n=x['Product'].strip(),t=int(x['TermValue'] or 0),
               rt=x['RateType'],ren=int(float(x['Renewable'] or 0)),etf=money(x['CancelFee']),
               rating=int(x['Rating'] or 0) if x['Rating'].isdigit() else 0,
-              efl=x['FactsURL'],tos=x['TermsURL'],enroll=x['EnrollURL'] or x['Website'],phone=x['EnrollPhone'],
+              efl=x['FactsURL'],tos=x['TermsURL'],enroll=tag(x['EnrollURL'] or x['Website']),phone=x['EnrollPhone'],
               newonly=x['NewCustomer']=='TRUE',note=txt[:240],p=[round(p5*100,2),round(p10*100,2),round(p20*100,2)])
     amts=[float(a) for a in re.findall(r'\$\s?(\d+(?:\.\d+)?)',txt)]
     if x['MinUsageFeesCredits']=='TRUE' and amts and 'credit' in txt.lower():
