@@ -99,6 +99,7 @@ details .months{margin-top:10px}
 .plan h3{font-size:19px}
 .meta{font-size:14px;color:var(--mute);margin-top:3px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);margin-right:6px}
+.tag.ok2{background:light-dark(#e6f0ff,#14233d);color:var(--blue)}
 .tag.warn{background:light-dark(#fde6ef,#3d1526);color:light-dark(#a3124f,#ff9cc3)}
 .verdict{font-size:14.5px;margin-top:8px}
 .cost .big{font:800 30px Figtree;letter-spacing:-.02em;line-height:1}
@@ -252,9 +253,10 @@ footer p{margin:0 0 6px}
 const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const SHAPE=[.95,.85,.75,.72,.9,1.2,1.45,1.5,1.25,.88,.75,.9];
 let PLANS=[],ASOF='';
-const credit=(pl,k)=>{let c=0;for(const [min,amt] of pl.cr||[])if(k>=min)c=Math.max(c,amt);return c};
+const credit=(pl,k)=>{if(pl.m==='efl')return (pl.e.credits||[]).reduce((t,c)=>t+(k>=c.min_kwh&&(c.max_kwh==null||k<=c.max_kwh)?c.amount:0),0);let c=0;for(const [min,amt] of pl.cr||[])if(k>=min)c=Math.max(c,amt);return c};
 const bill=(pl,k)=>{
  if(pl.m==='credit')return pl.b+pl.r*k-credit(pl,k);
+ if(pl.m==='efl'){const e=pl.e,en=e.energy_tiers.reduce((t,x)=>t+Math.max(0,Math.min(k,x.to_kwh==null?k:x.to_kwh)-x.from_kwh)*x.cents,0)/100,f=e.min_usage_fee&&k<(e.min_usage_fee.below_kwh||0)?e.min_usage_fee.amount:0;return (e.base_monthly||0)+(e.tdu_monthly||0)+en+(e.tdu_cents_per_kwh||0)*k/100+f-credit(pl,k)}
  const [a,b,c]=pl.p.map((x,i)=>x/100*[500,1000,2000][i]),s1=(b-a)/500,s2=(c-b)/1000;
  return Math.max(0,k<=1000?a+(k-500)*s1:b+(k-1000)*s2);
 };
@@ -301,7 +303,7 @@ function usage(){
  return SHAPE.map((x,i)=>Math.round((l+(h-l)*(x-a)/(b-a))*heat[i]));
 }
 
-const tagOf=pl=>pl.cr?['Bill credit',1]:pl.rt==='Variable'?['Variable rate',1]:pl.ren>=100?['100% renewable',0]:['Fixed rate',0];
+const tagOf=pl=>pl.cr?['Bill credit',1]:pl.m==='efl'&&pl.e.energy_tiers.length>1?['Tiered price',1]:pl.rt==='Variable'?['Variable rate',1]:pl.ren>=100?['100% renewable',0]:['Fixed rate',0];
 const term=pl=>pl.t>1?pl.t+' months':'month to month';
 function verdict(pl,u,cost,best){
  const out=[];
@@ -311,6 +313,7 @@ function verdict(pl,u,cost,best){
   if(miss)out.push(`Misses its bill credit (up to $${top}) in ${miss} of 12 months.`);else out.push(`Your usage earns the credit every month.`)}
  if(pl.t>1&&pl.t<12)out.push(`Only ${pl.t} months, so you'll shop again sooner.`);
  if(pl.newonly)out.push('New customers only.');
+ if(pl.catch)out.push(esc(pl.catch));
  if(pl.etf===0)out.push('No early cancellation fee.');
  return (best?'<b>Cheapest for your home.</b> ':'')+out.join(' ');
 }
@@ -345,7 +348,7 @@ function render(){
  <div class="cards">${list.map((r,i)=>{const pl=r.pl,mm=Math.max(...r.m);return `<article class="plan${i===0?' best':''}">
   <div class="rank">${i+1}</div>
   <div><h3>${esc(pl.n)}</h3><div class="meta">${esc(pl.rep)} · ${term(pl)} · ${pl.etf?'$'+Math.round(pl.etf)+' cancel fee':'no cancel fee'}</div>
-   <div style="margin-top:8px"><span class="tag${tagOf(pl)[1]?' warn':''}">${tagOf(pl)[0]}</span></div>
+   <div style="margin-top:8px"><span class="tag${tagOf(pl)[1]?' warn':''}">${tagOf(pl)[0]}</span>${pl.m==='efl'?'<span class="tag ok2">✓ Fact sheet checked</span>':''}</div>
    <div class="verdict">${verdict(pl,use,r.y,i===0)}</div>
    ${core(pl)?'':`<button type="button" class="remindme" data-t="${pl.rt==='Fixed'?pl.t:0}">${pl.rt==='Fixed'?`${pl.t}-month plan? We'll remind you before it ends`:`Variable rate? We'll remind you to re-check it`}</button>`}
    <div class="links">${pl.efl?`<a href="${esc(pl.efl)}">Fact sheet</a>`:''}${pl.tos?`<a href="${esc(pl.tos)}">Terms</a>`:''}${pl.enroll?`<a href="${esc(pl.enroll)}">Sign up with ${esc(pl.rep)}</a>`:''}</div></div>

@@ -3,26 +3,34 @@ on:
   schedule:
     - cron: "17 */3 * * *"   # every 3 hours
   workflow_dispatch:          # "Run workflow" button for a manual refresh
+  push:
+    paths: ["scripts/**", ".github/workflows/refresh-plans.yml"]
 permissions:
   contents: write
+concurrency: refresh-plans
 jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - name: Download the Power to Choose export
         run: |
           mkdir -p data
           curl -fsSL --retry 3 -A "Mozilla/5.0 (TrueElectricityRates plan refresh)" \
             -o data/ptc.csv "https://www.powertochoose.org/en-us/Plan/ExportToCsv"
           echo "Rows: $(wc -l < data/ptc.csv)"
-      - name: Build plans.json
+      - name: Build plans.json from the export
         run: python3 scripts/build_plans.py data/ptc.csv public/plans.json
-      - name: Commit only if plans changed
+      - name: Read fact sheets and check them against the export
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 scripts/efl_pipeline.py public/plans.json efl
+      - name: Commit only if something changed
         run: |
-          if git diff --quiet public/plans.json; then echo "No plan changes."; exit 0; fi
+          git add public/plans.json efl
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git config user.name "plan-refresh-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add public/plans.json
           git commit -m "Refresh Oncor plans $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
+          git pull --rebase -q && git push
