@@ -298,17 +298,17 @@ let BILL=null;
 const shrink=f=>new Promise(res=>{if(!/^image\//.test(f.type)||f.type==='image/gif'){res(f);return}
  const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,1800/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b?new File([b],'bill.jpg',{type:'image/jpeg'}):f),'image/jpeg',0.85)};img.onerror=()=>{URL.revokeObjectURL(u);res(f)};img.src=u});
 function applyBill(b){
- BILL=b;const h=b.usage_history||[];let used='';
+ BILL=b;const h=b.usage_history||[];let used='',est=b.usage_estimated?' (read from your bill\'s chart, so check the sliders)':'';
  const byMo={};for(const x of h)byMo[+x.month.slice(5,7)-1]=x.kwh;
- if(b.this_bill_month&&b.this_bill_kwh)byMo[+b.this_bill_month.slice(5,7)-1]??=b.this_bill_kwh;
+ if(b.this_bill_month&&b.this_bill_kwh&&!b.this_bill_month.startsWith('0000'))byMo[+b.this_bill_month.slice(5,7)-1]??=b.this_bill_kwh;
  const got=Object.keys(byMo).length;
  if(got===12){MO.forEach((_,i)=>$('#m'+i).value=byMo[i]);$('#md').open=true;mode='two';used='all 12 months'}
  else if(got>=2){const v=Object.values(byMo);$('#hi').value=$('#hi2').value=Math.max(...v);$('#lo').value=$('#lo2').value=Math.min(...v);used=`${got} months, used as your high and low`}
  else if(got===1){const [m,v]=Object.entries(byMo)[0];const hot=[5,6,7,8].includes(+m);$(hot?'#hi':'#lo').value=$(hot?'#hi2':'#lo2').value=v;used=`one month (${MO[m]}); adjust the other slider`}
  outs();
  const bits=[];if(b.provider)bits.push(esc(b.provider)+(b.plan_name?' · '+esc(b.plan_name):''));if(b.price_per_kwh_cents)bits.push(`about ${b.price_per_kwh_cents.toFixed(1)}¢ per kWh now`);if(b.contract_end)bits.push(`contract ends ${b.contract_end}`);
- $('#billnote').innerHTML=`<b>From your bill:</b> ${used||'no usage numbers found, so use the sliders'}${bits.length?' · '+bits.join(' · '):''}`;$('#billnote').hidden=false;
- if(b.contract_end&&/^\d{4}-\d{2}$/.test(b.contract_end))$('#end').value=b.contract_end;
+ $('#billnote').innerHTML=`<b>From your bill:</b> ${used?used+est:'no usage numbers found, so use the sliders'}${bits.length?' · '+bits.join(' · '):''}`;$('#billnote').hidden=false;
+ if(b.contract_end&&/^\d{4}-\d{2}$/.test(b.contract_end)&&!b.contract_end.startsWith('0000'))$('#end').value=b.contract_end;
  return got>0;
 }
 $('#ph').onchange=async e=>{const f=e.target.files[0];if(!f)return;const n=$('#phn');n.textContent='Reading your bill… this takes about 10 seconds.';
