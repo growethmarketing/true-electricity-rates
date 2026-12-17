@@ -64,11 +64,25 @@ def extract(text):
     out = "".join(c.get("text", "") for c in resp.get("content", []))
     return json.loads(out[out.index("{"): out.rindex("}") + 1])
 
+def n(x): return float(x) if isinstance(x, (int, float)) else 0.0
+
+def clean(e):
+    """Claude sometimes writes null instead of 0; normalize so the math never sees None."""
+    tiers = [dict(from_kwh=n(t.get("from_kwh")), to_kwh=(n(t["to_kwh"]) if t.get("to_kwh") is not None else None), cents=n(t.get("cents")))
+             for t in (e.get("energy_tiers") or []) if isinstance(t, dict)]
+    creds = [dict(min_kwh=n(c.get("min_kwh")), max_kwh=(n(c["max_kwh"]) if c.get("max_kwh") is not None else None), amount=n(c.get("amount")))
+             for c in (e.get("credits") or []) if isinstance(c, dict) and n(c.get("amount"))]
+    fee = e.get("min_usage_fee") if isinstance(e.get("min_usage_fee"), dict) else None
+    fee = dict(below_kwh=n(fee.get("below_kwh")), amount=n(fee.get("amount"))) if fee and n(fee.get("amount")) else None
+    return dict(energy_tiers=tiers or [dict(from_kwh=0.0, to_kwh=None, cents=0.0)], base_monthly=n(e.get("base_monthly")),
+                tdu_cents_per_kwh=n(e.get("tdu_cents_per_kwh")), tdu_monthly=n(e.get("tdu_monthly")), credits=creds,
+                min_usage_fee=fee, time_of_use=bool(e.get("time_of_use")), catch=str(e.get("catch") or ""))
+
 def bill(e, k):
-    energy = sum(max(0, min(k, t["to_kwh"] if t.get("to_kwh") is not None else k) - t["from_kwh"]) * t["cents"] for t in e["energy_tiers"]) / 100
-    fee = (e.get("min_usage_fee") or {}); fee = fee.get("amount", 0) if k < (fee.get("below_kwh") or 0) else 0
-    cred = sum(c["amount"] for c in e.get("credits", []) if k >= c["min_kwh"] and (c.get("max_kwh") is None or k <= c["max_kwh"]))
-    return e.get("base_monthly", 0) + e.get("tdu_monthly", 0) + energy + e.get("tdu_cents_per_kwh", 0) * k / 100 + fee - cred
+    energy = sum(max(0, min(k, t["to_kwh"] if t["to_kwh"] is not None else k) - t["from_kwh"]) * t["cents"] for t in e["energy_tiers"]) / 100
+    fee = e["min_usage_fee"]["amount"] if e["min_usage_fee"] and k < e["min_usage_fee"]["below_kwh"] else 0
+    cred = sum(c["amount"] for c in e["credits"] if k >= c["min_kwh"] and (c["max_kwh"] is None or k <= c["max_kwh"]))
+    return e["base_monthly"] + e["tdu_monthly"] + energy + e["tdu_cents_per_kwh"] * k / 100 + fee - cred
 
 def check(e, p):
     got = [round(bill(e, k) / k * 100, 3) for k in (500, 1000, 2000)]
@@ -94,13 +108,15 @@ keep, stats, rows = [], {}, []
 for p, c in results:
     status = "no fact sheet" if c.get("fetch_error") or not c.get("text") else "not read yet" if "fields" not in c else ""
     if not status:
-        e = c["fields"]
-        if e.get("time_of_use"): status = "time of use"
+        try: e = clean(c["fields"])
+        except Exception: e = None
+        if e is None: status = "unreadable"
+        elif e["time_of_use"]: status = "time of use"
         else:
             ok, got = check(e, p)
             if ok:
                 status = "verified"
-                p.update(m="efl", e={k: e.get(k) for k in ("energy_tiers", "base_monthly", "tdu_cents_per_kwh", "tdu_monthly", "credits", "min_usage_fee")})
+                p.update(m="efl", e={k: e[k] for k in ("energy_tiers", "base_monthly", "tdu_cents_per_kwh", "tdu_monthly", "credits", "min_usage_fee")})
                 if e.get("catch"): p["catch"] = e["catch"][:200]
                 cr = [c for c in (e.get("credits") or []) if c.get("amount")]
                 if cr: p["cr"] = [[c["min_kwh"], c["amount"]] for c in cr]

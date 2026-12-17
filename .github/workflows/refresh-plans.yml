@@ -27,6 +27,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python3 scripts/efl_pipeline.py public/plans.json efl
       - name: Commit only if something changed
+        if: success() || failure()   # keep fact sheets already read, even if a later step broke
         run: |
           git add public/plans.json efl
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
