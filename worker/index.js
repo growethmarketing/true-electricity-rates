@@ -5,22 +5,19 @@
 const MODEL = "claude-haiku-5-5";
 const MAX_BYTES = 5 * 1024 * 1024;
 const PROMPT = `This is a photo, screenshot or PDF of a residential electricity bill, most likely from Texas.
-Reply with ONE JSON object and nothing else:
-{"is_bill": true or false,
- "provider": retail electricity provider name or null,
- "plan_name": plan name or null,
- "utility": delivery utility (e.g. Oncor, CenterPoint) or null,
- "usage_history": [{"month": "YYYY-MM" (use "0000-MM" if the year isn't shown), "kwh": number}],
- "usage_estimated": true if any usage_history values were read off a chart rather than printed numbers,
- "this_bill_kwh": number or null,
- "this_bill_month": "YYYY-MM" or null,
- "price_per_kwh_cents": average price per kWh shown on the bill in cents, or electricity charges divided by kWh for this bill, or null,
- "contract_end": "YYYY-MM" or null}
-For usage_history: use printed numbers when they exist. Most Texas bills only show a bar chart with a labeled kWh axis;
-in that case read each bar's height against the axis gridlines (to about the nearest 25 kWh) and set usage_estimated to true.
-List the months in the order shown; if a month appears twice, list both. Skip bars you can't see clearly.
-Ignore placeholder values like XXX.
-Do NOT include names, addresses, account numbers, meter or ESI ID numbers.`;
+Reply with ONE valid JSON object and nothing else, shaped exactly like this example:
+{"is_bill": true, "provider": "TXU Energy", "plan_name": "Simple Rate 12", "utility": "Oncor",
+ "usage_history": [{"month": "0000-08", "kwh": 975}, {"month": "0000-09", "kwh": 850}],
+ "usage_estimated": true, "this_bill_kwh": null, "this_bill_month": null,
+ "price_per_kwh_cents": null, "contract_end": null}
+Rules:
+- is_bill is true for any electricity bill, including sample or template bills with placeholder values.
+- usage_history: one entry per month shown. Use printed kWh numbers when they exist. If the bill only has a bar chart
+  with a kWh axis, read each bar's height against the axis labels (to about the nearest 25 kWh) and set usage_estimated true.
+  month is "YYYY-MM"; use "0000-MM" when the year isn't shown. List months in the order shown, including repeats.
+- price_per_kwh_cents: the average price per kWh printed on the bill, in cents, or null. contract_end: "YYYY-MM" or null.
+- Use null for anything not shown or shown only as a placeholder like XXX.
+- Never include names, addresses, account numbers, meter numbers or ESI IDs.`;
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -58,13 +55,15 @@ async function readBill(request, env) {
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: MODEL, max_tokens: 900, messages: [{ role: "user", content: [block, { type: "text", text: PROMPT }] }] }),
+    body: JSON.stringify({ model: MODEL, max_tokens: 1500, messages: [{ role: "user", content: [block, { type: "text", text: PROMPT }] }] }),
   });
   if (!r.ok) return json({ error: "We couldn't read that bill right now. Try again, or enter your usage instead." }, 502);
   const out = ((await r.json()).content || []).map((c) => c.text || "").join("");
-  let b;
-  try { b = JSON.parse(out.slice(out.indexOf("{"), out.lastIndexOf("}") + 1)); } catch { b = null; }
-  if (!b || !b.is_bill) return json({ error: "That doesn't look like an electricity bill. Try a clearer photo, or enter your usage instead." }, 422);
+  let b = null;
+  try { b = JSON.parse(out.slice(out.indexOf("{"), out.lastIndexOf("}") + 1).replace(/\/\/[^\n"]*\n/g, "\n").replace(/,\s*([}\]])/g, "$1")); } catch {}
+  const dbg = new URL(request.url).searchParams.has("debug") ? { raw: out.slice(0, 600) } : {};
+  if (!b) return json({ error: "We couldn't read that bill. Try a clearer photo, or enter your usage instead.", ...dbg }, 422);
+  if (b.is_bill === false) return json({ error: "That doesn't look like an electricity bill. Try a clearer photo, or enter your usage instead.", ...dbg }, 422);
   // Pass back only the numbers we need; nothing identifying.
   const hist = (Array.isArray(b.usage_history) ? b.usage_history : [])
     .map((h) => ({ month: ym(h && h.month), kwh: num(h && h.kwh) }))
