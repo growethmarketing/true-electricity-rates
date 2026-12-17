@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>True Electricity Rates</title>
-<meta name="claude:search" content="Prototype of a Texas electricity plan finder. A compact three-step form asks for a zip code, then a photo of your bill, or hot-month and mild-month usage on sliders, or your home size, and it ranks real Oncor plans from the Power to Choose list by what you would actually pay over a year, with fixed-rate and all-plan filters. Navy, blue and white comparison tool with a yellow action button, with plan cards, monthly bill bars and plain-English warnings about bill credit plans. Similar to an electricity rate comparison or shopping site.">
+<meta name="claude:search" content="Prototype of a Texas electricity plan finder. A compact three-step form asks for a zip code, then a photo of your bill that is read for its usage history, or hot-month and mild-month usage on sliders, or your home size, and it ranks real Oncor plans from the Power to Choose list by what you would actually pay over a year, with fixed-rate and all-plan filters. Navy, blue and white comparison tool with a yellow action button, with plan cards, monthly bill bars and plain-English warnings about bill credit plans. Similar to an electricity rate comparison or shopping site.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -72,6 +72,8 @@ input[type=range]{width:100%;min-height:36px;padding:0;border:0;background:none;
 .arrow{align-self:center;font:800 28px Figtree,sans-serif;color:var(--mute)}
 .diff{grid-column:1/-1;margin:0;font-size:16px}.diff b{color:var(--alert)}
 @media(max-width:700px){.reveal{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);justify-self:center}}
+.billnote{margin:0 0 12px;padding:12px 16px;border-radius:12px;background:light-dark(#fff4cc,#3a3010);font-size:15px}
+.cur{font-size:17px;margin:0 0 18px}.cur .save{color:var(--blue)}.cur .note{display:block;margin-top:4px}
 .filt .n{opacity:.6;font-weight:500;margin-left:6px}
 details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 details summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--blue);min-height:32px}
@@ -173,7 +175,7 @@ footer p{margin:0 0 6px}
      <p class="hint">Most Texas bills show a year of usage in a small chart. We read it for you.</p>
      <label class="drop" for="ph"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="10" width="32" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 10l3-4h6l3 4" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><strong>Take a photo or upload</strong>Photo, screenshot or PDF</label>
      <input type="file" id="ph" class="vh" accept="image/*,application/pdf">
-     <p class="note" id="phn" aria-live="polite"></p>
+     <p class="note" id="phn" aria-live="polite">We read the numbers and throw the image away. Nothing is saved.</p>
      <button class="linkbtn" type="button" id="nobill">Don't have your bill handy?</button>
      <button class="back" type="button" data-to="1">Back</button>
     </div>
@@ -208,6 +210,7 @@ footer p{margin:0 0 6px}
 </header>
 
 <section class="band" id="results"><div class="wrap">
+ <p class="billnote" id="billnote" hidden></p>
  <div class="tune" id="tune"><p><b>What if?</b> Slide to see how your bills change.</p>
   <div class="sl"><div class="slh"><label for="hi2">Hot month</label><output id="ohi2"></output></div><input type="range" id="hi2" min="400" max="4000" step="50" value="1800"></div>
   <div class="sl"><div class="slh"><label for="lo2">Mild month</label><output id="olo2"></output></div><input type="range" id="lo2" min="200" max="2500" step="50" value="850"></div>
@@ -291,7 +294,30 @@ $('#n1').onclick=()=>{if(showUtil().ok)go(2);else $('#zip').focus()};
 $('#zip').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#n1').click()}});
 $('#nobill').onclick=()=>go(3);$('#tosize').onclick=()=>go(4);$('#tonums').onclick=()=>go(3);
 for(const b of document.querySelectorAll('.back'))b.onclick=()=>go(+b.dataset.to);
-$('#ph').onchange=()=>{$('#phn').textContent='Got your bill. Reading it arrives with the AI coach in the full build, so for this prototype enter two numbers instead.';setTimeout(()=>go(3),1800)};
+let BILL=null;
+const shrink=f=>new Promise(res=>{if(!/^image\//.test(f.type)||f.type==='image/gif'){res(f);return}
+ const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,1800/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b?new File([b],'bill.jpg',{type:'image/jpeg'}):f),'image/jpeg',0.85)};img.onerror=()=>{URL.revokeObjectURL(u);res(f)};img.src=u});
+function applyBill(b){
+ BILL=b;const h=b.usage_history||[];let used='';
+ const byMo={};for(const x of h)byMo[+x.month.slice(5,7)-1]=x.kwh;
+ if(b.this_bill_month&&b.this_bill_kwh)byMo[+b.this_bill_month.slice(5,7)-1]??=b.this_bill_kwh;
+ const got=Object.keys(byMo).length;
+ if(got===12){MO.forEach((_,i)=>$('#m'+i).value=byMo[i]);$('#md').open=true;mode='two';used='all 12 months'}
+ else if(got>=2){const v=Object.values(byMo);$('#hi').value=$('#hi2').value=Math.max(...v);$('#lo').value=$('#lo2').value=Math.min(...v);used=`${got} months, used as your high and low`}
+ else if(got===1){const [m,v]=Object.entries(byMo)[0];const hot=[5,6,7,8].includes(+m);$(hot?'#hi':'#lo').value=$(hot?'#hi2':'#lo2').value=v;used=`one month (${MO[m]}); adjust the other slider`}
+ outs();
+ const bits=[];if(b.provider)bits.push(esc(b.provider)+(b.plan_name?' · '+esc(b.plan_name):''));if(b.price_per_kwh_cents)bits.push(`about ${b.price_per_kwh_cents.toFixed(1)}¢ per kWh now`);if(b.contract_end)bits.push(`contract ends ${b.contract_end}`);
+ $('#billnote').innerHTML=`<b>From your bill:</b> ${used||'no usage numbers found, so use the sliders'}${bits.length?' · '+bits.join(' · '):''}`;$('#billnote').hidden=false;
+ if(b.contract_end&&/^\d{4}-\d{2}$/.test(b.contract_end))$('#end').value=b.contract_end;
+ return got>0;
+}
+$('#ph').onchange=async e=>{const f=e.target.files[0];if(!f)return;const n=$('#phn');n.textContent='Reading your bill… this takes about 10 seconds.';
+ try{const fd=new FormData();fd.append('bill',await shrink(f));const r=await fetch('/api/read-bill',{method:'POST',body:fd});const d=await r.json().catch(()=>({error:'We couldn\'t read that bill.'}));
+  if(!r.ok||d.error){n.textContent=(d.error||'We couldn\'t read that bill.')+' You can enter your usage on the next step.';setTimeout(()=>go(3),2500);return}
+  const ok=applyBill(d);n.textContent=ok?'Got it.':'We read the bill but found no usage numbers. Set them on the next step.';
+  if(ok){go(3);render();$('#results').scrollIntoView({behavior:'smooth'})}else setTimeout(()=>go(3),2000);
+ }catch{n.textContent='We couldn\'t reach the bill reader. Enter your usage on the next step.';setTimeout(()=>go(3),2500)}
+ e.target.value=''};
 
 const num=id=>Math.max(0,parseFloat(($(id)||{}).value)||0);
 function usage(){
@@ -342,6 +368,7 @@ function render(){
   <p class="diff">Picking the lowest advertised rate would cost you <b>${usd(A.y-Bst.y)} more a year</b>. Advertised rates assume exactly 1,000 kWh every month; yours changes with the seasons.</p>
  </div>`:'';
  o.innerHTML=`<div class="res-head"><div><h2>${ai>0?`The lowest advertised rate ranks #${ai+1} for you`:'The lowest advertised rate is also your best plan'}</h2><p>${tot.toLocaleString()} kWh a year · ${rows.length} Oncor plans · ranked by what you'd actually pay each month</p></div><div><div class="usage" aria-label="Your monthly usage">${use.map(k=>`<div style="height:${k/mx*100}%" title="${k} kWh"></div>`).join('')}</div><div class="sparkl" style="width:min(320px,100%)"><span>Jan</span><span>Your usage</span><span>Dec</span></div></div></div>
+ ${BILL&&BILL.price_per_kwh_cents?(()=>{const cur=BILL.price_per_kwh_cents/100*tot,d=cur-Bst.y;return `<p class="cur">At the ${BILL.price_per_kwh_cents.toFixed(1)}¢ per kWh on your bill, your year costs about <b>${usd(cur)}</b>. ${d>25?`The top plan here would save you about <b class="save">${usd(d)} a year</b>.`:'You may already have a good deal; the top plan here is about the same.'} <span class="note">Bills include taxes and fees, so this is a rough comparison.</span></p>`})():''}
  ${reveal}
  <div class="filt" role="group" aria-label="Which plans">${FILTERS.map(([k,l,f])=>`<button type="button" data-f="${k}" aria-pressed="${filt===k}">${l}<span class="n">${PLANS.filter(f).length}</span></button>`).join('')}<span>${filt==='long'?'Price locked for a year or more.':'Short-term and variable prices can change after the first months. Costs assume today\'s price holds.'}</span></div>
  <div class="feat"><span>Featured plan spot</span><span>Empty in the prototype · always labeled, never changes the ranking</span></div>
