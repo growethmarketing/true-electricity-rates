@@ -1,10 +1,10 @@
 # Fact sheet check
-2026-12-17 18:59 UTC · 161 plans in, 161 shown
+2026-12-17 22:19 UTC · 161 plans in, 161 shown
 
-- verified: 132
+- verified: 131
 - no fact sheet: 22
 - not read yet: 5
-- mismatch: 2
+- mismatch: 3
 
 | Provider | Plan | Fact sheet |
 |---|---|---|
@@ -37,7 +37,7 @@
 | Budget Power | No Gimmicks 36 | verified |
 | Budget Power | No Gimmicks Green 36 | verified |
 | Champion Energy Services | Champ Saver-12 | verified |
-| Champion Energy Services | Champ Saver-24 | verified |
+| Champion Energy Services | Champ Saver-24 | mismatch |
 | Champion Energy Services | Champ Saver-6 | verified |
 | Chariot Energy | Chariot Choice 24 | verified |
 | Chariot Energy | Chariot Choice 36 | verified |
