@@ -1,5 +1,5 @@
 """Try to download every plan's Electricity Facts Label, save its text, and report what opened."""
-import json, os, re, subprocess, sys, time, urllib.request, hashlib
+import json, os, re, subprocess, sys, time, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 plans = json.load(open(sys.argv[1])); out = sys.argv[2]
 os.makedirs(f"{out}/text", exist_ok=True)
@@ -8,9 +8,18 @@ def grab(p):
     url = p.get("efl") or ""
     r = dict(id=p["id"], rep=p["rep"], plan=p["n"], kind=p["m"], url=url)
     if not url: r["result"] = "no link"; return r
-    try:
+    url = urllib.parse.quote(url, safe=":/?&=%#+,;@!$'()*~")  # some providers put spaces in file names
+    for attempt in (1, 2):
+      try:
+        return fetch(p, url, r, 40 if attempt == 1 else 90)
+      except Exception as e:
+        r["result"] = "blocked or failed"; r["error"] = f"{type(e).__name__}: {e}"[:200]
+        if "403" in str(e): break
+    return r
+def fetch(p, url, r, timeout):
+    if True:
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/pdf,text/html,*/*"})
-        with urllib.request.urlopen(req, timeout=40) as resp:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             body = resp.read(); r["status"] = resp.status; r["type"] = resp.headers.get("Content-Type", "")
         r["bytes"] = len(body)
         if body[:5] == b"%PDF-":
@@ -26,8 +35,7 @@ def grab(p):
         r["mentions_tiers"] = bool(re.search(r"\b(tier|first \d[\d,]* kwh|over \d[\d,]* kwh|above \d[\d,]* kwh|greater than \d[\d,]* kwh)", txt, re.I))
         r["mentions_credit"] = bool(re.search(r"credit", txt, re.I))
         r["mentions_time_of_use"] = bool(re.search(r"free nights|free weekends|on-peak|off-peak|time of use", txt, re.I))
-    except Exception as e:
-        r["result"] = "blocked or failed"; r["error"] = f"{type(e).__name__}: {e}"[:200]
+        r.pop("error", None)
     return r
 with ThreadPoolExecutor(6) as ex: rows = list(ex.map(grab, plans))
 json.dump(rows, open(f"{out}/probe.json", "w"), indent=1)
