@@ -1,0 +1,18 @@
+ 
+ html,
+ body,
+ #__next {
+ height: 100%;
+ min-height: 100%;
+ }
+ body {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+ img[src*="arttrk.com"] {
+ width: 1px !important;
+ height: 1px !important;
+ display: inline !important;
+ }
+ {"props":{"pageProps":{"eflSnapshot":{"id":"147338","loadZone":"LZ_NORTH","serviceProvider":"ONCOR","version":"OCTO-SIMPLE-12-ONCOR-LZ_NORTH-202612010000","templateVersion":"v7","activeFrom":"2026-12-01T06:00:00+00:00","activeTo":null,"productCode":"OCTO-SIMPLE-12","snapshotData":{"productDetails":{"name":"Octo Simple 12","code":"OCTO-SIMPLE-12","contractTerm":12,"cancellationFee":"15000","generationCredit":true,"isPrepay":false,"basedOnTimeOfUse":false,"isMtmProduct":false,"isFixedRateProduct":true},"rates":{"energyCharge":"5.31170","serviceProviderConsumptionRate":"6.97000","serviceProviderStandingRate":"406.00000","monthlySubscriptionFees":"0","discountedRates":null,"ioDiscountedRates":null,"penaltyRates":"0","usageDiscountAmount":null},"averagePrices":{"500_kwh":"12.09370","1000_kwh":"12.18770","2000_kwh":"12.23470"},"securitizationFee":"0.001960","statewideRenewableAverage":"37.2"}}},"__N_SSP":true},"page":"/efl/[version]","query":{"version":"OCTO-SIMPLE-12-ONCOR-LZ_NORTH-202612010000"},"buildId":"sGfu6by2J7AV4lIJ7-W6S","isFallback":false,"isExperimentalCompile":false,"gssp":true,"locale":"en","locales":["en","es"],"defaultLocale":"en","scriptLoader":[{"type":"text/javascript","src":"//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js","async":true,"strategy":"afterInteractive"},{"src":"https://www.dwin1.com/67000.js","type":"text/javascript","defer":"defer","strategy":"lazyOnload"}]} 
