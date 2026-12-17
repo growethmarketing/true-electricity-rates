@@ -42,19 +42,17 @@ def fetch_text(url):
             if "403" in last: break
     raise RuntimeError(last)
 
-PROMPT = """You read a Texas Electricity Facts Label (EFL) and return ONLY a JSON object with the plan's residential pricing for the Oncor area:
-{
- "energy_tiers": [{"from_kwh": 0, "to_kwh": null, "cents": 0.0}],   // provider energy charge in cents/kWh; one row per tier, to_kwh null = no upper limit; a tier that only applies above N kWh starts at N (add a 0-cent tier below it)
- "base_monthly": 0.0,              // provider base/monthly charge in dollars per month (0 if none)
- "tdu_cents_per_kwh": 0.0,         // TDU / Oncor delivery charge in cents/kWh as stated (0 if bundled into the energy charge)
- "tdu_monthly": 0.0,               // TDU / Oncor delivery charge in dollars per month as stated (0 if bundled)
- "credits": [{"min_kwh": 1000, "max_kwh": null, "amount": 0.0}],    // usage bill credits; each row adds on top of the others; max_kwh null = no upper limit
- "min_usage_fee": {"below_kwh": 0, "amount": 0.0},                  // fee charged when usage is below a level, or null
- "time_of_use": false,             // true if price depends on time of day/week (free nights etc.)
- "other_monthly_credits_or_fees_ignored": "",                       // autopay/paperless credits or fees you left out, briefly
- "catch": ""                        // one plain-English sentence on what a shopper should watch for, or ""
-}
-Convert dollars per kWh to cents (e.g. $0.0872 -> 8.72). Use the numbers that the label's own average price table is based on. No text outside the JSON."""
+PROMPT = """Read this Texas Electricity Facts Label (EFL) and reply with ONE JSON object and nothing else (no comments, no prose).
+Keys:
+- energy_tiers: list of {"from_kwh": number, "to_kwh": number or null, "cents": number}. Provider energy charge in cents per kWh, one row per tier; to_kwh null means no upper limit. If a charge applies only above N kWh, add a 0-cent row from 0 to N.
+- base_monthly: provider base or monthly charge in dollars per month (0 if none).
+- tdu_cents_per_kwh: TDU/Oncor delivery charge in cents per kWh as stated on the label (0 if not stated or bundled).
+- tdu_monthly: TDU/Oncor delivery charge in dollars per month as stated (0 if not stated or bundled).
+- credits: list of {"min_kwh": number, "max_kwh": number or null, "amount": number} usage bill credits in dollars; rows add on top of each other.
+- min_usage_fee: {"below_kwh": number, "amount": number} or null.
+- time_of_use: true or false (true if price depends on time of day or week, e.g. free nights).
+- catch: one plain-English sentence on what a shopper should watch for, or "".
+Convert dollars per kWh to cents (0.0872 dollars = 8.72 cents). Use the numbers the label's own average price table is based on."""
 
 def extract(text):
     body = json.dumps({"model": MODEL, "max_tokens": 900, "messages": [{"role": "user", "content": PROMPT + "\n\nEFL TEXT:\n" + text[:14000]}]}).encode()
@@ -62,7 +60,8 @@ def extract(text):
         "x-api-key": KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r: resp = json.load(r)
     out = "".join(c.get("text", "") for c in resp.get("content", []))
-    out = re.sub(r"(?m)\s//[^\n]*$", "", out)  # Claude sometimes copies the template's // comments
+    out = re.sub(r"//[^\n\"]*\n", "\n", out)
+    if "{" not in out: raise ValueError("no JSON in reply: " + out[:120])
     return json.loads(out[out.index("{"): out.rindex("}") + 1])
 
 def n(x): return float(x) if isinstance(x, (int, float)) else 0.0
