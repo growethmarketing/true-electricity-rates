@@ -1,0 +1,4 @@
+{
+ "url": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTXTS_ONC_NA_NA_RES_FPR_SD0_T12_NEW",
+ "fetch_error": "HTTPError: HTTP Error 403: Forbidden"
+}
