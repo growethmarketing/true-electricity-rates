@@ -10,12 +10,16 @@ Reply with ONE JSON object and nothing else:
  "provider": retail electricity provider name or null,
  "plan_name": plan name or null,
  "utility": delivery utility (e.g. Oncor, CenterPoint) or null,
- "usage_history": [{"month": "YYYY-MM", "kwh": number}],
+ "usage_history": [{"month": "YYYY-MM" (use "0000-MM" if the year isn't shown), "kwh": number}],
+ "usage_estimated": true if any usage_history values were read off a chart rather than printed numbers,
  "this_bill_kwh": number or null,
  "this_bill_month": "YYYY-MM" or null,
  "price_per_kwh_cents": average price per kWh shown on the bill in cents, or electricity charges divided by kWh for this bill, or null,
  "contract_end": "YYYY-MM" or null}
-For usage_history, include only months whose kWh is printed as a number (in a table or labeled bars); do not guess bar heights.
+For usage_history: use printed numbers when they exist. Most Texas bills only show a bar chart with a labeled kWh axis;
+in that case read each bar's height against the axis gridlines (to about the nearest 25 kWh) and set usage_estimated to true.
+List the months in the order shown; if a month appears twice, list both. Skip bars you can't see clearly.
+Ignore placeholder values like XXX.
 Do NOT include names, addresses, account numbers, meter or ESI ID numbers.`;
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
@@ -28,7 +32,7 @@ function b64(bytes) {
 }
 
 const num = (x) => (typeof x === "number" && isFinite(x) ? x : null);
-const ym = (x) => (typeof x === "string" && /^\d{4}-\d{2}$/.test(x) ? x : null);
+const ym = (x) => (typeof x === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(x) ? x : null);
 const str = (x) => (typeof x === "string" ? x.slice(0, 80) : null);
 
 async function readBill(request, env) {
@@ -67,7 +71,7 @@ async function readBill(request, env) {
     .filter((h) => h.month && h.kwh && h.kwh > 0 && h.kwh < 20000).slice(0, 24);
   return json({
     provider: str(b.provider), plan_name: str(b.plan_name), utility: str(b.utility),
-    usage_history: hist, this_bill_kwh: num(b.this_bill_kwh), this_bill_month: ym(b.this_bill_month),
+    usage_history: hist, usage_estimated: !!b.usage_estimated, this_bill_kwh: num(b.this_bill_kwh), this_bill_month: ym(b.this_bill_month),
     price_per_kwh_cents: num(b.price_per_kwh_cents), contract_end: ym(b.contract_end),
   });
 }
