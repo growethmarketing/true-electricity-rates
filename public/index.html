@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>True Electricity Rates</title>
+<meta name="claude:search" content="Prototype of a Texas electricity plan finder. A compact three-step form asks for a zip code, then a photo of your bill, or hot-month and mild-month usage on sliders, or your home size, and it ranks real Oncor plans from the Power to Choose list by what you would actually pay over a year, with fixed-rate and all-plan filters. Navy, blue and white comparison tool with a yellow action button, with plan cards, monthly bill bars and plain-English warnings about bill credit plans. Similar to an electricity rate comparison or shopping site.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#0f2d52;--blue:light-dark(#1668d9,#5b9dff);--sun:#ffc933;--lime:#d6e6ff;--alert:light-dark(#d6336c,#ff6b9a);
+--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#1f2638,#e7ecf5);--mute:light-dark(#5b647a,#9aa6bd);
+--card:light-dark(#ffffff,#131c2e);--line:light-dark(#dde2ec,#26324a);--soft:light-dark(#f2f4f8,#111a2b);--bar:light-dark(#1668d9,#7fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Figtree,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.band{background:var(--g);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font:800 20px Figtree,sans-serif;letter-spacing:-.01em;color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo svg{flex:none}
+.top nav{display:flex;gap:18px;font-size:15px;flex-wrap:wrap}.top nav a{color:var(--lime);text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start;gap:clamp(20px,4vw,48px);padding-block:clamp(28px,4vw,52px) clamp(32px,4vw,56px)}
+.hero h1{font-size:clamp(32px,4.6vw,52px);color:#fff}
+.hero p.lede{color:var(--lime);font-size:18px;max-width:34em;margin:16px 0 0}
+.promise{display:grid;gap:10px;margin-top:24px;padding:0;list-style:none}
+.promise li{display:flex;gap:10px;align-items:flex-start;color:#fff}
+.promise li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--sun)}
+.panel{background:var(--card);color:var(--ink);border-radius:16px;padding:clamp(16px,2vw,22px);width:100%;max-width:440px;justify-self:end;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input,select,button{font:inherit;font-size:16px}
+input,select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;align-items:end}
+.util{font-size:14px;padding:10px 12px;border-radius:10px;background:var(--soft);min-height:44px;display:flex;align-items:center}
+.util.bad{background:light-dark(#fdeef3,#3a1724)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:20px 0 14px}
+.tabs button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 6px;min-height:52px;cursor:pointer;font-size:13.5px;line-height:1.2;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--g);border-color:var(--g);color:#fff}
+.tabs small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+.dots{display:flex;gap:6px;margin-bottom:12px}.dots span{height:4px;flex:1;border-radius:3px;background:var(--line)}.dots span.on{background:var(--blue)}
+.stepn{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 4px}
+.q{font-size:clamp(20px,2vw,24px);margin-bottom:6px}
+.hint{color:var(--mute);margin:0 0 16px;font-size:15px}
+.step .util{margin-top:10px}
+.step small{display:block;font-size:13px;color:var(--mute);margin-top:5px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+label.drop{display:grid;justify-items:center;gap:4px;cursor:pointer;color:var(--mute);font-weight:400;font-size:14px;padding:20px 16px;border-color:var(--blue);background:light-dark(#f3f8ff,#111c30)}
+label.drop svg{color:var(--blue);margin-bottom:6px}
+#ph:focus-visible+.note,label.drop:hover{border-style:solid}
+.linkbtn{display:block;margin:14px auto 0;background:none;border:0;color:var(--blue);font-weight:600;font-size:15px;cursor:pointer;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.back{background:none;border:0;color:var(--mute);font-size:14px;cursor:pointer;min-height:44px;padding:0}
+.step .go{margin-top:14px}
+.inline{display:flex;gap:8px}.inline input{flex:1}.inline .go{margin:0;flex:none}
+.sl{margin-top:10px}.sl small{margin-top:0}.slh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.slh label{margin:0}.slh output{font-weight:700;font-size:15px;white-space:nowrap}
+input[type=range]{width:100%;min-height:36px;padding:0;border:0;background:none;accent-color:var(--blue)}
+.tune{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px 24px;align-items:end;padding:14px 18px;border-radius:14px;background:var(--soft);margin-bottom:24px}
+.tune p{margin:0;font-size:15px}.tune .sl{margin:0}
+@media(max-width:700px){.tune{grid-template-columns:minmax(0,1fr)}}
+.remindme{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:36px;padding:4px 12px;border:0;border-radius:99px;background:light-dark(#fff4cc,#3a3010);color:light-dark(#6b4e00,#ffd970);font-weight:600;font-size:13.5px;cursor:pointer;text-align:start}
+.remindme::after{content:"→"}
+.reveal{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch;margin:4px 0 22px}
+.rv{border-radius:14px;padding:16px 18px;border:2px solid var(--line);background:var(--card)}
+.rv p{margin:0;font-size:14px;color:var(--mute)}.rv h3{font-size:20px;margin-top:6px}.rv .who{margin-bottom:10px}
+.rv .adv{font-size:15px}.rv .you{font-size:16px;color:var(--ink);margin-top:4px}
+.rv.bad{border-color:var(--alert)}.rv.bad .adv b{color:var(--alert);text-decoration:line-through;text-decoration-thickness:2px}
+.rv.good{border-color:var(--blue);background:light-dark(#f3f8ff,#111c30)}.rv.good .you b{color:var(--blue)}
+.rk{font-weight:600;font-size:13px!important;text-transform:none}
+.arrow{align-self:center;font:800 28px Figtree,sans-serif;color:var(--mute)}
+.diff{grid-column:1/-1;margin:0;font-size:16px}.diff b{color:var(--alert)}
+@media(max-width:700px){.reveal{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);justify-self:center}}
+.filt .n{opacity:.6;font-weight:500;margin-left:6px}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+details summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--blue);min-height:32px}
+details .months{margin-top:10px}
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.months label{font-size:13px;font-weight:500;margin-bottom:3px;color:var(--mute)}
+.months input{padding:8px;text-align:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--mute)}
+.drop strong{color:var(--ink);display:block;font-size:17px;margin-bottom:4px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.go{margin-top:16px;min-height:46px;padding:0 24px;border:0;border-radius:10px;background:var(--sun);color:#0f2d52;font-weight:800;font-size:17px;cursor:pointer}
+.res-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.res-head h2{font-size:clamp(26px,3.2vw,38px)}
+.res-head p{margin:6px 0 0;color:var(--mute)}
+.usage{display:flex;gap:4px;align-items:flex-end;height:64px;width:min(320px,100%)}
+.usage div{flex:1;background:var(--bar);border-radius:3px 3px 0 0;opacity:.75}
+.filt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}.filt button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}.filt button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}.filt span{font-size:13.5px;color:var(--mute);flex:1 1 260px}
+.feat{border:2px dashed var(--line);border-radius:14px;padding:14px 18px;color:var(--mute);font-size:14px;margin-bottom:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cards{display:grid;gap:14px}
+.plan{display:grid;grid-template-columns:44px minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.plan.best{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}
+.rank{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 18px Figtree;background:var(--soft)}
+.best .rank{background:var(--blue);color:#fff}
+.plan h3{font-size:19px}
+.meta{font-size:14px;color:var(--mute);margin-top:3px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);margin-right:6px}
+.tag.warn{background:light-dark(#fde6ef,#3d1526);color:light-dark(#a3124f,#ff9cc3)}
+.verdict{font-size:14.5px;margin-top:8px}
+.cost .big{font:800 30px Figtree;letter-spacing:-.02em;line-height:1}
+.cost .sub{font-size:13.5px;color:var(--mute);margin-top:4px}
+.rate{font-size:13.5px;color:var(--mute);margin-top:6px}
+.rate b{color:var(--ink)}
+.spark{display:flex;gap:3px;align-items:flex-end;height:56px}
+.spark div{flex:1;background:var(--bar);border-radius:2px 2px 0 0}
+.spark div.miss{background:var(--alert)}
+.mh{display:grid;gap:8px}
+.mr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--soft)}
+.mr b{display:block;font-size:14px}.mr span{font-size:13px;color:var(--mute)}
+.mb{font:800 20px Figtree,sans-serif;letter-spacing:-.01em}
+.st{grid-column:1/-1;font-size:13px;font-weight:600}
+.st.yes{color:var(--blue)}.st.no{color:var(--alert)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;font-size:15px;margin-top:14px;cursor:pointer;min-height:44px}
+.chk input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--blue)}
+.sparkl{font-size:12px;color:var(--mute);margin-top:5px;display:flex;justify-content:space-between;gap:8px}
+.links{font-size:13px;margin-top:8px}.links a{color:var(--mute);margin-right:10px}
+.more{margin-top:14px;background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.empty{padding:28px;border-radius:14px;background:var(--soft);font-size:17px}
+.alt{background:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.split h2{font-size:clamp(26px,3vw,36px);margin-bottom:12px}
+.cmp{display:grid;gap:12px;margin-top:8px}
+.cmp .r{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px}
+.cmp .t{height:28px;border-radius:6px;background:var(--bar)}
+.cmp .t.c{background:var(--alert)}
+.remind{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:16px}
+.remind button{min-height:44px;border:0;border-radius:10px;background:var(--g);color:#fff;font-weight:600;padding:0 18px;cursor:pointer}
+.ok{color:var(--g);font-weight:600;font-size:14px;margin-top:8px}
+:root[data-theme=dark] .ok{color:#8fb8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ok{color:#8fb8ff}}
+.faq details{border-top:1px solid var(--line);padding:14px 0}.faq summary{font-weight:600;cursor:pointer}
+.faq p{margin:8px 0 0;color:var(--mute)}
+footer{background:var(--g);color:var(--lime);font-size:14px}
+footer p{margin:0 0 6px}
+@media(max-width:860px){.hero,.split{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:44px minmax(0,1fr);}.plan .cost,.plan .graph{grid-column:2}}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.months{grid-template-columns:repeat(4,minmax(0,1fr))}.row,.remind{grid-template-columns:minmax(0,1fr)}.cmp .r{grid-template-columns:84px minmax(0,1fr) 60px}}
+@media(prefers-reduced-motion:no-preference){.plan{transition:border-color .2s}}
+</style>
+
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ffc933"/><path d="M16.5 5 8 17h6l-1.5 8L22 13h-6.2z" fill="#0f2d52"/></svg>True Electricity Rates</a>
+   <nav><a href="#how">How it works</a><a href="#credit">Bill credit trap</a><a href="#faq">FAQ</a></nav>
+  </div>
+  <div class="hero">
+   <div>
+    <h1>Your real cost on every Texas electricity plan</h1>
+    <p class="lede">Advertised rates assume you use exactly 1,000 kWh every month. You don't. We price each plan on your own usage, month by month.</p>
+    <ul class="promise">
+     <li>No sign-up, no phone calls</li>
+     <li>See where the cheapest-looking plan really ranks for you</li>
+     <li>The catch in each plan, in plain English</li>
+    </ul>
+   </div>
+   <form class="panel" id="f" novalidate>
+    <div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="step" id="s1">
+     <p class="stepn">Step 1 of 3</p>
+     <h2 class="q">Where do you live?</h2>
+     <label for="zip">Zip code</label>
+     <div class="inline"><input id="zip" inputmode="numeric" maxlength="5" value="75034" autocomplete="postal-code"><button class="go" type="button" id="n1">Next</button></div>
+     <div class="util" id="util" aria-live="polite"></div>
+    </div>
+    <div class="step" id="s2" hidden>
+     <p class="stepn">Step 2 of 3</p>
+     <h2 class="q">Snap a photo of your last bill</h2>
+     <p class="hint">Most Texas bills show a year of usage in a small chart. We read it for you.</p>
+     <label class="drop" for="ph"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="10" width="32" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 10l3-4h6l3 4" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><strong>Take a photo or upload</strong>Photo, screenshot or PDF</label>
+     <input type="file" id="ph" class="vh" accept="image/*,application/pdf">
+     <p class="note" id="phn" aria-live="polite"></p>
+     <button class="linkbtn" type="button" id="nobill">Don't have your bill handy?</button>
+     <button class="back" type="button" data-to="1">Back</button>
+    </div>
+    <div class="step" id="s3" hidden>
+     <p class="stepn">Step 3 of 3</p>
+     <h2 class="q">How much do you use?</h2>
+     <p class="hint">Slide to match your bills ("kWh used"), or make your best guess.</p>
+     <div class="sl"><div class="slh"><label for="hi">A hot month</label><output id="ohi"></output></div><input type="range" id="hi" min="400" max="4000" step="50" value="1800"><small>August or September</small></div>
+     <div class="sl"><div class="slh"><label for="lo">A mild month</label><output id="olo"></output></div><input type="range" id="lo" min="200" max="2500" step="50" value="850"><small>April, May, October or November</small></div>
+     <label class="chk"><input type="checkbox" id="eh2"> I heat my home with electricity</label>
+     <details id="md"><summary>Have all 12 months? Enter them instead</summary><div class="months" id="months"></div></details>
+     <button class="go" type="submit">Show my real costs</button>
+     <button class="linkbtn" type="button" id="tosize">Don't know your usage? Estimate from home size</button>
+     <button class="back" type="button" data-to="2">Back</button>
+    </div>
+    <div class="step" id="s4" hidden>
+     <p class="stepn">Step 3 of 3</p>
+     <h2 class="q">Tell us about your home</h2>
+     <p class="hint">We'll estimate from typical Texas homes. Real bills are more accurate.</p>
+     <div class="two">
+      <div><label for="sq">Home size (sq ft)</label><input id="sq" inputmode="numeric" value="2000"></div>
+      <div><label for="eh">Heating</label><select id="eh"><option value="0">Gas heat</option><option value="1">Electric heat</option></select></div>
+     </div>
+     <button class="go" type="submit">Show my estimated costs</button>
+     <button class="linkbtn" type="button" id="tonums">Found your numbers? Enter them instead</button>
+     <button class="back" type="button" data-to="2">Back</button>
+    </div>
+    <p class="note">Real Oncor plans from the Power to Choose export of Dec 15, 2026. Refreshes hourly once live.</p>
+   </form>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="results"><div class="wrap">
+ <div class="tune" id="tune"><p><b>What if?</b> Slide to see how your bills change.</p>
+  <div class="sl"><div class="slh"><label for="hi2">Hot month</label><output id="ohi2"></output></div><input type="range" id="hi2" min="400" max="4000" step="50" value="1800"></div>
+  <div class="sl"><div class="slh"><label for="lo2">Mild month</label><output id="olo2"></output></div><input type="range" id="lo2" min="200" max="2500" step="50" value="850"></div>
+ </div>
+ <div id="out"></div>
+</div></section>
+
+<section class="band alt" id="credit"><div class="wrap split">
+ <div>
+  <h2>A $125 credit can vanish at 999 kWh</h2>
+  <p>Many of the cheapest-looking plans pay a bill credit only inside a usage window, like 1,000 to 2,000 kWh. Use one kWh less and the credit is gone. Today's example: <span id="cplan">a bill credit plan</span> advertises <span id="cadv">a low rate</span> at 1,000 kWh but works out to <span id="cmild">far more</span> per kWh at 950.</p>
+  <p class="note">Same plan, one month, Oncor delivery included, before taxes.</p>
+ </div>
+ <div class="cmp" id="cmp"></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap split">
+ <div>
+  <h2>Get a reminder before your contract ends</h2>
+  <p>Most people get burned at renewal, when an expired plan rolls onto a pricey month-to-month rate. Tell us when yours ends and we'll send your best options a month ahead.</p>
+  <form class="remind" id="rf" novalidate>
+   <div><label for="em">Email</label><input id="em" type="email" placeholder="you@example.com"></div>
+   <div><label for="end">Contract ends</label><input id="end" type="month"></div>
+   <button type="submit">Remind me</button>
+  </form>
+  <div id="rmsg" aria-live="polite"></div>
+ </div>
+ <div class="faq" id="faq">
+  <details open><summary>How do you make money?</summary><p>Comparing is free. We don't earn a commission on the plans you see. Providers can pay for a clearly labeled featured spot; it never changes the ranking.</p></details>
+  <details><summary>Where do the plans come from?</summary><p>Every plan listed on the state's Power to Choose site, refreshed hourly, with each plan's Electricity Facts Label read for its credits, tiers and fees.</p></details>
+  <details><summary>Will my power go off if I switch?</summary><p>No. Your utility keeps delivering power over the same lines. Only the company that bills you changes.</p></details>
+  <details><summary>Why can't I shop in Austin or San Antonio?</summary><p>Those cities run their own utilities, so there's no choice of provider there. The same goes for most electric co-op areas.</p></details>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <p><b>True Electricity Rates</b> · Prototype, December 2026</p>
+ <p>Plans and prices from the Power to Choose export of Dec 15, 2026, residential Oncor plans, English listings, no prepaid or time-of-use plans. Costs include Oncor delivery as each plan lists it and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p>
+</div></footer>
+
+<script>
+{
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const SHAPE=[.95,.85,.75,.72,.9,1.2,1.45,1.5,1.25,.88,.75,.9];
+let PLANS=[],ASOF='';
+const credit=(pl,k)=>{let c=0;for(const [min,amt] of pl.cr||[])if(k>=min)c=Math.max(c,amt);return c};
+const bill=(pl,k)=>{
+ if(pl.m==='credit')return pl.b+pl.r*k-credit(pl,k);
+ const [a,b,c]=pl.p.map((x,i)=>x/100*[500,1000,2000][i]),s1=(b-a)/500,s2=(c-b)/1000;
+ return Math.max(0,k<=1000?a+(k-500)*s1:b+(k-1000)*s2);
+};
+window.TER={bill,get PLANS(){return PLANS}};
+const $=s=>document.querySelector(s),usd=n=>'$'+Math.round(n).toLocaleString(),c1=n=>n.toFixed(1)+'¢';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+function util(z){
+ if(!/^\d{5}$/.test(z))return{msg:'Enter a 5-digit zip code',bad:1};
+ const p=z.slice(0,3);
+ if(['786','787'].includes(p))return{msg:'Austin Energy serves most of this area, so there is no choice of provider here.',bad:1,none:1};
+ if(['781','782'].includes(p))return{msg:'CPS Energy (San Antonio) serves this area, so there is no choice of provider here.',bad:1,none:1};
+ if(['798','799'].includes(p))return{msg:'El Paso Electric serves this area, so there is no choice of provider here.',bad:1,none:1};
+ if(['770','772','773','774','775'].includes(p))return{msg:'CenterPoint (Houston). Coming soon in this prototype.',bad:1};
+ if(['780','783','784','785'].includes(p))return{msg:'AEP Texas Central. Coming soon in this prototype.',bad:1};
+ if(['794'].includes(p))return{msg:'Lubbock Power & Light. Coming soon in this prototype.',bad:1};
+ if(['795','796'].includes(p))return{msg:'AEP Texas North. Coming soon in this prototype.',bad:1};
+ if(['750','751','752','753','754','756','757','760','761','762','763','765','766','767','797'].includes(p))return{msg:'Oncor delivers power here. You can shop.',ok:1};
+ return{msg:"We couldn't place this zip yet. It may be a co-op area.",bad:1};
+}
+const showUtil=()=>{const u=util($('#zip').value.trim());const el=$('#util');el.textContent=u.msg;el.className='util'+(u.bad?' bad':'');el.hidden=!!u.ok;return u};
+
+let step=1,mode='two';
+$('#months').innerHTML=MO.map((m,i)=>`<div><label for="m${i}">${m}</label><input id="m${i}" inputmode="numeric" placeholder="kWh"></div>`).join('');
+function go(n){
+ step=n;for(const k of [1,2,3,4])$('#s'+k).hidden=k!==n;
+ if(n===3)mode='two';if(n===4)mode='size';$('#tune').hidden=mode==='size';
+ [...$('#dots').children].forEach((d,i)=>d.className=i<Math.min(n,3)?'on':'');
+ const f=$('#s'+n).querySelector('input,.drop');if(f&&n>1)f.focus();
+}
+$('#n1').onclick=()=>{if(showUtil().ok)go(2);else $('#zip').focus()};
+$('#zip').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#n1').click()}});
+$('#nobill').onclick=()=>go(3);$('#tosize').onclick=()=>go(4);$('#tonums').onclick=()=>go(3);
+for(const b of document.querySelectorAll('.back'))b.onclick=()=>go(+b.dataset.to);
+$('#ph').onchange=()=>{$('#phn').textContent='Got your bill. Reading it arrives with the AI coach in the full build, so for this prototype enter two numbers instead.';setTimeout(()=>go(3),1800)};
+
+const num=id=>Math.max(0,parseFloat(($(id)||{}).value)||0);
+function usage(){
+ if(mode==='size'){const avg=num('#sq')*6.5/12,eh=$('#eh').value==='1';return SHAPE.map((x,i)=>Math.round(avg*x*(eh?[1.45,1.4,1.2,1,1,1,1,1,1,1,1.2,1.4][i]:1)))}
+ const m=MO.map((_,i)=>num('#m'+i));
+ if($('#md').open&&m.every(Boolean))return m;
+ const h=Math.max(num('#hi'),num('#lo')),l=Math.min(num('#hi'),num('#lo')),a=SHAPE[3],b=SHAPE[7];
+ const heat=$('#eh2').checked?[1.45,1.4,1.2,1,1,1,1,1,1,1,1.2,1.4]:SHAPE.map(()=>1);
+ return SHAPE.map((x,i)=>Math.round((l+(h-l)*(x-a)/(b-a))*heat[i]));
+}
+
+const tagOf=pl=>pl.cr?['Bill credit',1]:pl.rt==='Variable'?['Variable rate',1]:pl.ren>=100?['100% renewable',0]:['Fixed rate',0];
+const term=pl=>pl.t>1?pl.t+' months':'month to month';
+function verdict(pl,u,cost,best){
+ const out=[];
+ if(pl.rt==='Variable')out.push('Price can change every month.');
+ if(pl.p[0]-pl.p[1]>5&&!pl.cr)out.push('Expensive in low-usage months.');
+ if(pl.cr){const miss=u.filter(k=>!credit(pl,k)).length,top=Math.max(...pl.cr.map(r=>r[1]));
+  if(miss)out.push(`Misses its bill credit (up to $${top}) in ${miss} of 12 months.`);else out.push(`Your usage earns the credit every month.`)}
+ if(pl.t>1&&pl.t<12)out.push(`Only ${pl.t} months, so you'll shop again sooner.`);
+ if(pl.newonly)out.push('New customers only.');
+ if(pl.etf===0)out.push('No early cancellation fee.');
+ return (best?'<b>Cheapest for your home.</b> ':'')+out.join(' ');
+}
+
+let showAll=false,filt='all';
+const core=pl=>pl.rt==='Fixed'&&pl.t>=12;
+const FILTERS=[['all','All plans',()=>true],['long','Fixed, 12+ months',core],['short','Under 12 months',pl=>pl.rt==='Fixed'&&pl.t<12],['var','Variable',pl=>pl.rt!=='Fixed']];
+function render(){
+ const u=showUtil(),o=$('#out');
+ if(!u.ok){o.innerHTML=`<div class="empty">${esc(u.msg)}${u.none?'':' Try a Dallas–Fort Worth zip like 75034 to see the prototype.'}</div>`;return}
+ if(!PLANS.length){o.innerHTML='<div class="empty">Loading today\'s plans…</div>';return}
+ const use=usage();
+ if(!use){o.innerHTML='<div class="empty">Bill reading is coming with the AI coach. Pick "Type 12 months", "Summer + winter" or "Home size" to see your costs now.</div>';return}
+ const tot=use.reduce((a,b)=>a+b,0);
+ if(!tot){o.innerHTML='<div class="empty">Add your monthly kWh to see your costs.</div>';return}
+ const pool=PLANS.filter(FILTERS.find(f=>f[0]===filt)[2]);
+ const rows=pool.map(pl=>{const m=use.map(k=>bill(pl,k)),y=m.reduce((a,b)=>a+b,0);return{pl,m,y,real:y/tot*100,adv:pl.p[1]}}).sort((a,b)=>a.y-b.y);
+ const lo=Math.min(...use),hi=Math.max(...use);
+ const best=rows[0].y,worst=rows[rows.length-1].y,med=rows[Math.floor(rows.length/2)].y,mx=Math.max(...use),advBest=[...rows].sort((a,b)=>a.adv-b.adv)[0];
+ const list=showAll?rows:rows.slice(0,5);
+ const ai=rows.indexOf(advBest),A=advBest,Bst=rows[0];
+ const reveal=ai>0?`<div class="reveal">
+  <div class="rv bad"><p class="rk">Sorted by advertised rate · <b>#1</b></p><h3>${esc(A.pl.n)}</h3><p class="who">${esc(A.pl.rep)}</p><p class="adv">Advertised <b>${c1(A.adv)}</b></p><p class="you">For your home: <b>${usd(A.y/12)}/mo</b> · ranks <b>#${ai+1}</b></p></div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="rv good"><p class="rk">Sorted by your real cost · <b>#1</b></p><h3>${esc(Bst.pl.n)}</h3><p class="who">${esc(Bst.pl.rep)}</p><p class="adv">Advertised ${c1(Bst.adv)}</p><p class="you">For your home: <b>${usd(Bst.y/12)}/mo</b></p></div>
+  <p class="diff">Picking the lowest advertised rate would cost you <b>${usd(A.y-Bst.y)} more a year</b>. Advertised rates assume exactly 1,000 kWh every month; yours changes with the seasons.</p>
+ </div>`:'';
+ o.innerHTML=`<div class="res-head"><div><h2>${ai>0?`The lowest advertised rate ranks #${ai+1} for you`:'The lowest advertised rate is also your best plan'}</h2><p>${tot.toLocaleString()} kWh a year · ${rows.length} Oncor plans · ranked by what you'd actually pay each month</p></div><div><div class="usage" aria-label="Your monthly usage">${use.map(k=>`<div style="height:${k/mx*100}%" title="${k} kWh"></div>`).join('')}</div><div class="sparkl" style="width:min(320px,100%)"><span>Jan</span><span>Your usage</span><span>Dec</span></div></div></div>
+ ${reveal}
+ <div class="filt" role="group" aria-label="Which plans">${FILTERS.map(([k,l,f])=>`<button type="button" data-f="${k}" aria-pressed="${filt===k}">${l}<span class="n">${PLANS.filter(f).length}</span></button>`).join('')}<span>${filt==='long'?'Price locked for a year or more.':'Short-term and variable prices can change after the first months. Costs assume today\'s price holds.'}</span></div>
+ <div class="feat"><span>Featured plan spot</span><span>Empty in the prototype · always labeled, never changes the ranking</span></div>
+ <div class="cards">${list.map((r,i)=>{const pl=r.pl,mm=Math.max(...r.m);return `<article class="plan${i===0?' best':''}">
+  <div class="rank">${i+1}</div>
+  <div><h3>${esc(pl.n)}</h3><div class="meta">${esc(pl.rep)} · ${term(pl)} · ${pl.etf?'$'+Math.round(pl.etf)+' cancel fee':'no cancel fee'}</div>
+   <div style="margin-top:8px"><span class="tag${tagOf(pl)[1]?' warn':''}">${tagOf(pl)[0]}</span></div>
+   <div class="verdict">${verdict(pl,use,r.y,i===0)}</div>
+   ${core(pl)?'':`<button type="button" class="remindme" data-t="${pl.rt==='Fixed'?pl.t:0}">${pl.rt==='Fixed'?`${pl.t}-month plan? We'll remind you before it ends`:`Variable rate? We'll remind you to re-check it`}</button>`}
+   <div class="links">${pl.efl?`<a href="${esc(pl.efl)}">Fact sheet</a>`:''}${pl.tos?`<a href="${esc(pl.tos)}">Terms</a>`:''}${pl.enroll?`<a href="${esc(pl.enroll)}">Sign up with ${esc(pl.rep)}</a>`:''}</div></div>
+  <div class="cost"><div class="big">${usd(r.y/12)}<span style="font-size:16px;font-weight:600"> /mo</span></div><div class="sub">average · ${usd(r.y)} a year${core(pl)?'':' if today\'s price held'}</div>
+   <div class="rate">Your real rate <b>${c1(r.real)}</b><br>Advertised at 1,000 kWh ${c1(r.adv)}</div></div>
+  <div class="graph mh">${[['Mild month',lo],['Hot month',hi]].map(([l,k])=>{const c=credit(pl,k);return `<div class="mr"><div><b>${l}</b><span>${k.toLocaleString()} kWh</span></div><div class="mb">${usd(bill(pl,k))}</div>${pl.cr?`<div class="st ${c?'yes':'no'}">${c?'Gets the $'+c+' credit':'Misses the credit'}</div>`:''}</div>`}).join('')}</div>
+ </article>`}).join('')}</div>
+ <button class="more" type="button" id="more">${showAll?'Show top 5':'Show all '+rows.length+' plans'}</button>`;
+ $('#more').onclick=()=>{showAll=!showAll;render()};
+
+}
+$('#out').addEventListener('click',e=>{const m=e.target.closest('.remindme');if(m){const t=+m.dataset.t,d=new Date();d.setMonth(d.getMonth()+(t||1));$('#end').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');$('#how').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#em').focus({preventScroll:true}),400);return}
+ const b=e.target.closest('[data-f]');if(b){filt=b.dataset.f;showAll=false;render()}});
+$('#f').addEventListener('submit',e=>{e.preventDefault();render();$('#results').scrollIntoView({behavior:'smooth'})});
+$('#zip').addEventListener('input',showUtil);
+
+function drawCmp(){
+const B=PLANS.find(p=>p.cr&&p.cr[0][1]===125)||PLANS.find(p=>p.cr);if(!B)return;
+$('#cplan').textContent=`${B.rep} ${B.n}`;$('#cadv').textContent=c1(B.p[1]);$('#cmild').textContent=c1(bill(B,950)/9.5);
+const cm=[[950,bill(B,950)],[1000,bill(B,1000)],[1500,bill(B,1500)],[2050,bill(B,2050)]],cmx=Math.max(...cm.map(x=>x[1]));
+$('#cmp').innerHTML=cm.map(([k,b])=>`<div class="r"><span>${k.toLocaleString()} kWh</span><div class="t${credit(B,k)?'':' c'}" style="width:${b/cmx*100}%"></div><b>${usd(b)}</b></div>`).join('')+`<p class="note">Pink bars miss the $125 credit. 950 kWh costs ${usd(cm[0][1]-cm[1][1])} more than 1,000 kWh.</p>`;
+}
+
+$('#rf').addEventListener('submit',e=>{e.preventDefault();const ok=/.+@.+\..+/.test($('#em').value)&&$('#end').value;$('#rmsg').innerHTML=ok?'<p class="ok">Saved in this prototype only. Nothing is sent yet.</p>':'<p class="note">Add an email and the month your contract ends.</p>'});
+
+const PAIR={hi:'hi2',hi2:'hi',lo:'lo2',lo2:'lo'};let raf=0;
+const outs=()=>{for(const id of ['hi','lo']){const t=(+$('#'+id).value).toLocaleString()+' kWh';$('#o'+id).textContent=t;$('#o'+id+'2').textContent=t}};
+for(const id in PAIR)$('#'+id).addEventListener('input',e=>{$('#'+PAIR[id]).value=e.target.value;mode='two';$('#md').open=false;outs();cancelAnimationFrame(raf);raf=requestAnimationFrame(render)});
+outs();go(1);showUtil();render();
+fetch('plans.json').then(r=>r.json()).then(d=>{PLANS=d;render();drawCmp()}).catch(()=>{$('#out').innerHTML='<div class="empty">Plans could not load. Refresh to try again.</div>'});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

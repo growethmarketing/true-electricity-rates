@@ -1,0 +1,28 @@
+name: Refresh plans from Power to Choose
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # every 3 hours
+  workflow_dispatch:          # "Run workflow" button for a manual refresh
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the Power to Choose export
+        run: |
+          mkdir -p data
+          curl -fsSL --retry 3 -A "Mozilla/5.0 (TrueElectricityRates plan refresh)" \
+            -o data/ptc.csv "https://www.powertochoose.org/en-us/Plan/ExportToCsv"
+          echo "Rows: $(wc -l < data/ptc.csv)"
+      - name: Build plans.json
+        run: python3 scripts/build_plans.py data/ptc.csv public/plans.json
+      - name: Commit only if plans changed
+        run: |
+          if git diff --quiet public/plans.json; then echo "No plan changes."; exit 0; fi
+          git config user.name "plan-refresh-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/plans.json
+          git commit -m "Refresh Oncor plans $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
