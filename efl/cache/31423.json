@@ -1,4 +1,15 @@
 {
  "url": "https://neccoopenergy.com/wp-content/uploads/2026/11/EFL-12-1-26-RESIDENTIAL-Oncor.pdf",
- "text": " "
+ "text": " ",
+ "fields": {
+  "energy_tiers": [],
+  "base_monthly": 0.0,
+  "tdu_cents_per_kwh": 0.0,
+  "tdu_monthly": 0.0,
+  "credits": [],
+  "min_usage_fee": null,
+  "time_of_use": false,
+  "other_monthly_credits_or_fees_ignored": "",
+  "catch": "No EFL text was provided, so no plan pricing could be extracted; please paste the Electricity Facts Label text."
+ }
 }
