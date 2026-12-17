@@ -5,8 +5,8 @@
 
 
 
-                            Average Monthly Use                                      500 kWh               1,000 kWh         2,000 kWh
-                            Average price per kWh                                      12.6¢                  12.1¢             11.9¢
+                            Average Monthly Use                                       500 kWh              1,000 kWh         2,000 kWh
+                            Average price per kWh                                       12.6¢                 12.1¢             11.9¢
 
                                                   The above price disclosure is based on the following components:
                                                          Base Charge               $0              per billing cycle
@@ -25,7 +25,7 @@
         questions
                            Type of Product                              Fixed Rate Product
                            Contract Term                                18 months
-                           Do I have a termination fee or any fees      Yes, $125.00
+                           Do I have a termination fee or any fees      Yes, $75.00
                            associated with terminating service?
                            Can my price change during the contract      Yes
                            period?

@@ -25,7 +25,7 @@
         questions
                            Type of Product                              Fixed Rate Product
                            Contract Term                                36 months
-                           Do I have a termination fee or any fees      Yes, $200.00
+                           Do I have a termination fee or any fees      Yes, $150.00
                            associated with terminating service?
                            Can my price change during the contract      Yes
                            period?

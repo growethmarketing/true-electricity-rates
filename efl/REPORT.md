@@ -1,14 +1,14 @@
 # Fact sheet (EFL) access test
-Run: 2026-12-17 16:55 UTC · 161 Oncor plans
+Run: 2026-12-17 17:01 UTC · 161 Oncor plans
 
 ## Result
-- pdf: 108
-- blocked or failed: 40
-- html, no EFL text: 8
+- pdf: 131
+- blocked or failed: 18
+- html, no EFL text: 7
 - html with EFL text: 5
 
 ## By provider (opened / total)
-- AP Gas & Electric: 0/5
+- AP Gas & Electric: 5/5
 - Abundance Energy: 5/5
 - Ae Texas: 2/2
 - Amigo Energy: 1/4
@@ -28,14 +28,14 @@ Run: 2026-12-17 16:55 UTC · 161 Oncor plans
 - Frontier Utilities: 3/3
 - Gexa Energy: 4/4
 - Green Mountain Energy Company: 0/5
-- Infuse Energy: 0/9
+- Infuse Energy: 9/9
 - Just Energy: 2/4
 - NEC Co-op Energy: 0/1
 - Octopus Energy: 5/5
 - Payless Power: 3/3
 - Ranchero Power: 6/6
 - Reliant: 5/5
-- Revolution Energy: 0/9
+- Revolution Energy: 9/9
 - Rhythm: 5/5
 - Smartenergy Holdings: 4/4
 - Southern Federal Power: 6/6
@@ -58,34 +58,11 @@ Run: 2026-12-17 16:55 UTC · 161 Oncor plans
 - Veteran Energy | Basic 12 | html, no EFL text
 - Express Energy | Flash Value 12 | html, no EFL text
 - Spark Energy | Choose 3 | HTTPError: HTTP Error 403: Forbidden
-- Infuse Energy | Essential Infusion 36 | InvalidURL: URL can't contain control characters. '/202612/EFL-20261216-104000-ONCORD-Essential Infusion 36 (English).pdf' (found at least ' ')
-- Infuse Energy | Essential Infusion 24 | InvalidURL: URL can't contain control characters. '/202612/EFL-20261216-104000-ONCORD-Essential Infusion 24 (English).pdf' (found at least ' ')
-- Infuse Energy | Essential Infusion 12 | InvalidURL: URL can't contain control characters. '/202612/EFL-20261216-104000-ONCORD-Essential Infusion 12 (English).pdf' (found at least ' ')
-- Infuse Energy | Essential Infusion 6 | InvalidURL: URL can't contain control characters. '/202612/EFL-20261216-104000-ONCORD-Essential Infusion 6 (English).pdf' (found at least ' ')
-- Infuse Energy | Essential Infusion 3 | InvalidURL: URL can't contain control characters. '/202612/EFL-20261216-104000-ONCORD-Essential Infusion 3 (English).pdf' (found at least ' ')
-- Infuse Energy | PTC Infusion Flex | InvalidURL: URL can't contain control characters. '/202611/EFL-20261116-122900-ONCORD-PTC Infusion Flex (English).pdf' (found at least ' ')
-- Infuse Energy | PTC Green Infusion Flex | InvalidURL: URL can't contain control characters. '/202611/EFL-20261116-122900-ONCORD-PTC Green Infusion Flex (English).pdf' (found at least ' ')
-- Infuse Energy | Essential Infusion Green Flex | InvalidURL: URL can't contain control characters. '/202611/EFL-20261116-122900-ONCORD-Essential Infusion Green Flex (English).pdf' (found at least ' ')
-- Infuse Energy | Essential Infusion Flex | InvalidURL: URL can't contain control characters. '/202611/EFL-20261116-122900-ONCORD-Essential Infusion Flex (English).pdf' (found at least ' ')
-- AP Gas & Electric | Simple Saver 3 | HTTPError: HTTP Error 403: Forbidden
-- AP Gas & Electric | SimpleSaver 12 | HTTPError: HTTP Error 403: Forbidden
-- AP Gas & Electric | True Classic 14 | HTTPError: HTTP Error 403: Forbidden
-- AP Gas & Electric | TrueClassic 24 | HTTPError: HTTP Error 403: Forbidden
-- AP Gas & Electric | TrueClassic 12 | HTTPError: HTTP Error 403: Forbidden
 - Tara Energy | Basics PTC - 24 | URLError: <urlopen error timed out>
 - Amigo Energy | Basics PTC - 24 | URLError: <urlopen error timed out>
 - Just Energy | Basics PTC - 60 | HTTPError: HTTP Error 522: <none>
 - Trieagle Energy | Simple Savings 12 | html, no EFL text
-- NEC Co-op Energy | Residential Electricity... Plain and simple. | html, no EFL text
-- Revolution Energy | Liberty Bell Flex | InvalidURL: URL can't contain control characters. '//202611/EFL-20261116-121700-ONCORD-Liberty Bell Flex (English).pdf' (found at least ' ')
-- Revolution Energy | Liberty Bell Green Flex | InvalidURL: URL can't contain control characters. '//202611/EFL-20261116-121700-ONCORD-Liberty Bell Green Flex (English).pdf' (found at least ' ')
-- Revolution Energy | Stars and Stripes 36 | InvalidURL: URL can't contain control characters. '//202612/EFL-20261216-102900-ONCORD-Stars and Stripes 36 (English).pdf' (found at least ' ')
-- Revolution Energy | Stars and Stripes 24 | InvalidURL: URL can't contain control characters. '//202612/EFL-20261216-102900-ONCORD-Stars and Stripes 24 (English).pdf' (found at least ' ')
-- Revolution Energy | Stars and Stripes 18 | InvalidURL: URL can't contain control characters. '//202612/EFL-20261216-102900-ONCORD-Stars and Stripes 18 (English).pdf' (found at least ' ')
-- Revolution Energy | Stars and Stripes 12 | InvalidURL: URL can't contain control characters. '//202612/EFL-20261216-102900-ONCORD-Stars and Stripes 12 (English).pdf' (found at least ' ')
-- Revolution Energy | Stars and Stripes 9 | InvalidURL: URL can't contain control characters. '//202612/EFL-20261216-102900-ONCORD-Stars and Stripes 9 (English).pdf' (found at least ' ')
-- Revolution Energy | Stars and Stripes Green Flex | InvalidURL: URL can't contain control characters. '//202611/EFL-20261116-121700-ONCORD-Stars and Stripes Green Flex (English).pdf' (found at least ' ')
-- Revolution Energy | Stars and Stripes Flex | InvalidURL: URL can't contain control characters. '//202611/EFL-20261116-121700-ONCORD-Stars and Stripes Flex (English).pdf' (found at least ' ')
+- NEC Co-op Energy | Residential Electricity... Plain and simple. | RemoteDisconnected: Remote end closed connection without response
 - Spark Energy | Choose 6 | HTTPError: HTTP Error 403: Forbidden
 - Green Mountain Energy Company | Pollution Free e-Plus 18 Choice | URLError: <urlopen error timed out>
 - Spark Energy | Choose 15 | HTTPError: HTTP Error 403: Forbidden
