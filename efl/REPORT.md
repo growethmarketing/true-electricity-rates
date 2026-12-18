@@ -1,10 +1,10 @@
 # Fact sheet check
-2026-12-18 20:16 UTC · 877 plans in, 876 shown
+2026-12-18 22:02 UTC · 877 plans in, 877 shown
 
-- verified: 675
+- verified: 661
 - no fact sheet: 135
-- mismatch: 57
-- not read yet: 10
+- mismatch: 73
+- not read yet: 8
 
 Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611¢ + $4.9, lpl 6.008¢ + $2.5, oncor 6.8673¢ + $4.06, tnmp 7.771¢ + $7.56
 
@@ -66,7 +66,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Discount Power | Saver 24 | verified |
 | aepc | Discount Power | Saver 7 | verified |
 | aepc | Energy Texas | No Bull 12 | verified |
-| aepc | Energy Texas | No Bull 24 | verified |
+| aepc | Energy Texas | No Bull 24 | mismatch |
 | aepc | Energy Texas | No Bull 3 | verified |
 | aepc | Energy Texas | No Bull 36 | verified |
 | aepc | Energy Texas | No Bull 6 | verified |
@@ -129,7 +129,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Revolution Energy | Stars and Stripes Flex | verified |
 | aepc | Revolution Energy | Stars and Stripes Green Flex | verified |
 | aepc | Rhythm | Digital Choice 12 | verified |
-| aepc | Rhythm | Digital Choice 24 | verified |
+| aepc | Rhythm | Digital Choice 24 | mismatch |
 | aepc | Rhythm | Digital Choice 3 | verified |
 | aepc | Rhythm | Digital Choice 36 | verified |
 | aepc | Rhythm | Digital Choice 6 | verified |
@@ -219,11 +219,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Discount Power | Saver 18 | verified |
 | aepn | Discount Power | Saver 24 | verified |
 | aepn | Discount Power | Saver 7 | verified |
-| aepn | Energy Texas | No Bull 12 | verified |
+| aepn | Energy Texas | No Bull 12 | mismatch |
 | aepn | Energy Texas | No Bull 24 | verified |
-| aepn | Energy Texas | No Bull 3 | verified |
+| aepn | Energy Texas | No Bull 3 | mismatch |
 | aepn | Energy Texas | No Bull 36 | verified |
-| aepn | Energy Texas | No Bull 6 | verified |
+| aepn | Energy Texas | No Bull 6 | mismatch |
 | aepn | Express Energy | Flash Value 12 | verified |
 | aepn | Express Energy | Flash Value 18 | verified |
 | aepn | Express Energy | Speedy 12 | verified |
@@ -282,11 +282,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Revolution Energy | Stars and Stripes 9 | verified |
 | aepn | Revolution Energy | Stars and Stripes Flex | verified |
 | aepn | Revolution Energy | Stars and Stripes Green Flex | verified |
-| aepn | Rhythm | Digital Choice 12 | verified |
+| aepn | Rhythm | Digital Choice 12 | mismatch |
 | aepn | Rhythm | Digital Choice 24 | verified |
-| aepn | Rhythm | Digital Choice 3 | verified |
+| aepn | Rhythm | Digital Choice 3 | mismatch |
 | aepn | Rhythm | Digital Choice 36 | verified |
-| aepn | Rhythm | Digital Choice 6 | verified |
+| aepn | Rhythm | Digital Choice 6 | mismatch |
 | aepn | Smartenergy Holdings | SmartGreen 12 $200 Bill Credit | mismatch |
 | aepn | Smartenergy Holdings | SmartGreen 24 $200 Bill Credit | mismatch |
 | aepn | Smartenergy Holdings | SmartGreen 3 | verified |
@@ -361,7 +361,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Companion Energy | Companion + Perks 6 | verified |
 | cnp | Companion Energy | Companion Pro + Perks 3 | verified |
 | cnp | Constellation Newenergy | 12 Month A/C Protect Plus for 2 Units | verified |
-| cnp | Constellation Newenergy | 14 Month Usage Bill Credit | not read yet |
+| cnp | Constellation Newenergy | 14 Month Usage Bill Credit | verified |
 | cnp | Constellation Newenergy | 36 Month Usage Bill Credit | verified |
 | cnp | Constellation Newenergy | Simple Switch 11 | verified |
 | cnp | Constellation Newenergy | Simple Switch 7 | verified |
@@ -567,7 +567,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | lpl | Tara Energy | Value Choice - 12 | no fact sheet |
 | lpl | Texans Choice Power | Choose 12 | verified |
 | lpl | Texans Choice Power | Choose 6 | verified |
-| lpl | Texans Choice Power | Texas Instant 12 | not read yet · dropped (tricky, unverified) |
+| lpl | Texans Choice Power | Texas Instant 12 | verified |
 | lpl | Think Energy | Think Clean 12 | verified |
 | lpl | Think Energy | Think Clean 24 | verified |
 | lpl | True Power | True Value 12 | verified |
@@ -631,8 +631,8 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Discount Power | Saver 18 | verified |
 | oncor | Discount Power | Saver 24 | verified |
 | oncor | Discount Power | Saver 7 | verified |
-| oncor | Energy Texas | No Bull 12 | verified |
-| oncor | Energy Texas | No Bull 24 | verified |
+| oncor | Energy Texas | No Bull 12 | mismatch |
+| oncor | Energy Texas | No Bull 24 | mismatch |
 | oncor | Energy Texas | No Bull 3 | verified |
 | oncor | Energy Texas | No Bull 36 | verified |
 | oncor | Energy Texas | No Bull 6 | verified |
@@ -694,8 +694,8 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Revolution Energy | Stars and Stripes 9 | verified |
 | oncor | Revolution Energy | Stars and Stripes Flex | verified |
 | oncor | Revolution Energy | Stars and Stripes Green Flex | verified |
-| oncor | Rhythm | Digital Choice 12 | verified |
-| oncor | Rhythm | Digital Choice 24 | verified |
+| oncor | Rhythm | Digital Choice 12 | mismatch |
+| oncor | Rhythm | Digital Choice 24 | mismatch |
 | oncor | Rhythm | Digital Choice 3 | verified |
 | oncor | Rhythm | Digital Choice 36 | verified |
 | oncor | Rhythm | Digital Choice 6 | verified |
@@ -788,9 +788,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Discount Power | Saver 18 | verified |
 | tnmp | Discount Power | Saver 24 | verified |
 | tnmp | Discount Power | Saver 7 | verified |
-| tnmp | Energy Texas | No Bull 12 | verified |
+| tnmp | Energy Texas | No Bull 12 | mismatch |
 | tnmp | Energy Texas | No Bull 24 | verified |
-| tnmp | Energy Texas | No Bull 3 | verified |
+| tnmp | Energy Texas | No Bull 3 | mismatch |
 | tnmp | Energy Texas | No Bull 36 | verified |
 | tnmp | Energy Texas | No Bull 6 | verified |
 | tnmp | Express Energy | Flash Value 12 | verified |
@@ -851,9 +851,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Revolution Energy | Stars and Stripes 9 | verified |
 | tnmp | Revolution Energy | Stars and Stripes Flex | verified |
 | tnmp | Revolution Energy | Stars and Stripes Green Flex | verified |
-| tnmp | Rhythm | Digital Choice 12 | verified |
+| tnmp | Rhythm | Digital Choice 12 | mismatch |
 | tnmp | Rhythm | Digital Choice 24 | verified |
-| tnmp | Rhythm | Digital Choice 3 | verified |
+| tnmp | Rhythm | Digital Choice 3 | mismatch |
 | tnmp | Rhythm | Digital Choice 36 | verified |
 | tnmp | Rhythm | Digital Choice 6 | verified |
 | tnmp | Smartenergy Holdings | SmartGreen 12 $200 Bill Credit | mismatch |
