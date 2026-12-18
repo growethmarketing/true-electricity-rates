@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /go/
+Disallow: /api/
+Sitemap: https://trueelectricityrates.com/sitemap.xml

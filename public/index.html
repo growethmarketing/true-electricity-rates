@@ -100,6 +100,7 @@ input[type=range]{width:100%;min-height:36px;padding:0;border:0;background:none;
 .realc b{display:block;font-size:22px;font-weight:800;color:var(--ink)}.realc small{display:block;font-size:12px}
 .rv.bad .realc b{color:var(--alert)}.rv.good .realc b{color:var(--blue)}.rv.good .realc span{background:var(--card)}
 .adw{font-style:italic;text-decoration:underline;text-decoration-color:var(--alert);text-decoration-thickness:.12em;text-underline-offset:.14em;padding-right:.05em}
+footer a{color:#fff}
 .filt .n{opacity:.6;font-weight:500;margin-left:6px}
 details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 details summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--blue);min-height:32px}
@@ -275,7 +276,8 @@ footer p{margin:0 0 6px}
 </div></section>
 
 <footer class="band"><div class="wrap">
- <p><b>True Electricity Rates</b> · Prototype, December 2026</p>
+ <p><b>True Electricity Rates</b></p>
+ <p class="ulinks">Rates by utility: <a href="/oncor-electricity-rates/">Oncor</a> · <a href="/centerpoint-electricity-rates/">CenterPoint</a> · <a href="/aep-texas-central-electricity-rates/">AEP Texas Central</a> · <a href="/aep-texas-north-electricity-rates/">AEP Texas North</a> · <a href="/tnmp-electricity-rates/">TNMP</a> · <a href="/lubbock-electricity-rates/">Lubbock</a></p>
  <p>Plans and prices from Power to Choose, refreshed every 3 hours: residential plans for Oncor, CenterPoint, AEP Texas Central and North, TNMP and Lubbock Power & Light, without prepaid or time-of-use plans. Costs include utility delivery charges and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p>
 </div></footer>
 
@@ -452,6 +454,7 @@ $('#rf').addEventListener('submit',e=>{e.preventDefault();const ok=/.+@.+\..+/.t
 const PAIR={hi:'hi2',hi2:'hi',lo:'lo2',lo2:'lo'};let raf=0;
 const outs=()=>{for(const id of ['hi','lo']){const t=(+$('#'+id).value).toLocaleString()+' kWh';$('#o'+id).textContent=t;$('#o'+id+'2').textContent=t}};
 for(const id in PAIR)$('#'+id).addEventListener('input',e=>{$('#'+PAIR[id]).value=e.target.value;mode='two';if(SRC!=='sample')SRC='sliders';$('#md').open=false;outs();cancelAnimationFrame(raf);raf=requestAnimationFrame(render)});
+{const q=new URLSearchParams(location.search);if(/^\d{5}$/.test(q.get('zip')||''))$('#zip').value=q.get('zip');if(TDUN[q.get('tdu')])TDU=q.get('tdu');}
 outs();go(1);showUtil();render();
 fetch('plans.json').then(r=>r.json()).then(d=>{PLANS=d;render();drawCmp()}).catch(()=>{$('#out').innerHTML='<div class="empty">Plans could not load. Refresh to try again.</div>'});
 }

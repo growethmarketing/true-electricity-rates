@@ -26,10 +26,13 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python3 scripts/efl_pipeline.py public/plans.json efl
+      - name: Build the utility pages and sitemap
+        if: success()
+        run: python3 scripts/build_pages.py public/plans.json public
       - name: Commit only if something changed
         if: success() || failure()   # keep fact sheets already read, even if a later step broke
         run: |
-          git add public/plans.json efl
+          git add public efl
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git config user.name "plan-refresh-bot"
           git config user.email "actions@users.noreply.github.com"
