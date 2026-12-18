@@ -33,5 +33,5 @@ jobs:
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git config user.name "plan-refresh-bot"
           git config user.email "actions@users.noreply.github.com"
-          git commit -m "Refresh Oncor plans $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -m "Refresh plans $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase -q && git push
