@@ -1,5 +1,5 @@
 # Fact sheet check
-2026-12-18 05:40 UTC · 160 plans in, 160 shown
+2026-12-18 13:03 UTC · 160 plans in, 160 shown
 
 - verified: 130
 - no fact sheet: 22
