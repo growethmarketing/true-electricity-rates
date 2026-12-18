@@ -93,6 +93,11 @@ input[type=range]{width:100%;min-height:36px;padding:0;border:0;background:none;
 .rbar{width:70%;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}.rbar i{display:block;height:100%;width:40%;background:var(--blue);border-radius:3px;animation:slide 1.4s ease-in-out infinite}
 @keyframes rot{to{transform:rotate(360deg)}}@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
 @media(prefers-reduced-motion:reduce){.spin::after,.rbar i{animation:none}}
+.realc{margin:8px 0 6px}.realc>p{margin:0 0 4px!important;font-size:13px!important;font-weight:600}
+.realc div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.realc span{display:block;padding:8px 10px;border-radius:10px;background:var(--soft);font-size:13.5px;color:var(--mute);line-height:1.3}
+.realc b{display:block;font-size:22px;font-weight:800;color:var(--ink)}.realc small{display:block;font-size:12px}
+.rv.bad .realc b{color:var(--alert)}.rv.good .realc b{color:var(--blue)}.rv.good .realc span{background:var(--card)}
 .filt .n{opacity:.6;font-weight:500;margin-left:6px}
 details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 details summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--blue);min-height:32px}
@@ -392,10 +397,11 @@ function render(){
  const best=rows[0].y,worst=rows[rows.length-1].y,med=rows[Math.floor(rows.length/2)].y,mx=Math.max(...use),advBest=[...rows].sort((a,b)=>a.adv-b.adv)[0];
  const list=showAll?rows:rows.slice(0,5);
  const ai=rows.indexOf(advBest),A=advBest,Bst=rows[0];
+ const realc=pl=>`<div class="realc"><p>You'd actually pay</p><div><span><b>${c1(bill(pl,lo)/lo*100)}</b> in a mild month<small>${Math.round(lo).toLocaleString()} kWh</small></span><span><b>${c1(bill(pl,hi)/hi*100)}</b> in a hot month<small>${Math.round(hi).toLocaleString()} kWh</small></span></div></div>`;
  const reveal=ai>0?`<div class="reveal">
-  <div class="rv bad"><p class="rk">Sorted by advertised rate · <b>#1</b></p><h3>${esc(A.pl.n)}</h3><p class="who">${esc(A.pl.rep)}</p><p class="adv">Advertised <b>${c1(A.adv)}</b></p><p class="you">For your home: <b>${usd(A.y/12)}/mo</b> · ranks <b>#${ai+1}</b></p></div>
+  <div class="rv bad"><p class="rk">Sorted by advertised rate · <b>#1</b></p><h3>${esc(A.pl.n)}</h3><p class="who">${esc(A.pl.rep)}</p><p class="adv">Advertised <b>${c1(A.adv)}</b></p>${realc(A.pl)}<p class="you">For your home: <b>${usd(A.y/12)}/mo</b> on average · ranks <b>#${ai+1}</b></p></div>
   <div class="arrow" aria-hidden="true">→</div>
-  <div class="rv good"><p class="rk">Sorted by your real cost · <b>#1</b></p><h3>${esc(Bst.pl.n)}</h3><p class="who">${esc(Bst.pl.rep)}</p><p class="adv">Advertised ${c1(Bst.adv)}</p><p class="you">For your home: <b>${usd(Bst.y/12)}/mo</b></p></div>
+  <div class="rv good"><p class="rk">Sorted by your real cost · <b>#1</b></p><h3>${esc(Bst.pl.n)}</h3><p class="who">${esc(Bst.pl.rep)}</p><p class="adv">Advertised ${c1(Bst.adv)}</p>${realc(Bst.pl)}<p class="you">For your home: <b>${usd(Bst.y/12)}/mo</b> on average</p></div>
   <p class="diff">Picking the lowest advertised rate would cost you <b>${usd(A.y-Bst.y)} more a year</b>. Advertised rates assume exactly 1,000 kWh every month; yours changes with the seasons.</p>
  </div>`:'';
  const r100=x=>Math.round(x/50)*50,LO=r100(lo).toLocaleString(),HI=r100(hi).toLocaleString();
