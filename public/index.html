@@ -347,7 +347,7 @@ function verdict(pl,u,cost,best){
  if(best)pro.push(vari||short?'Lowest cost for your home at today\'s price':'Lowest cost for your home');
  if(!vari&&pl.t>=12)pro.push(`Price locked for ${pl.t} months`);
  if(pl.cr){const miss=u.filter(k=>!credit(pl,k)).length,top=Math.max(...pl.cr.map(r=>r[1]));
-  if(miss)con.push(`Misses the $${top} bill credit in ${miss} of 12 months`);else pro.push(`Earns its $${top} credit every month at your usage`)}
+  const th=Math.min(...pl.cr.map(r=>r[0]));if(miss)con.push(`Lower-use months (under ${th.toLocaleString()} kWh) could miss the $${top} credit: about ${miss} of 12 based on your usage`);else pro.push(`Your usage looks high enough to earn the $${top} credit every month`)}
  if(vari){con.push('Variable rate: the price can go up any month, often after the first');con.push('Yearly cost assumes today\'s price holds')}
  if(short){con.push(`Price only locked for ${pl.t} month${pl.t>1?'s':''}, then it usually rises`);con.push('Yearly cost assumes today\'s price holds')}
  if(pl.m==='efl'&&pl.e.energy_tiers.length>1){const t=pl.e.energy_tiers;t[t.length-1].cents<t[0].cents?pro.push('Cheaper per kWh in big months'):con.push('Pricier per kWh in big months')}
@@ -399,7 +399,7 @@ function render(){
    <div class="links">${pl.efl?`<a target="_blank" rel="noopener" href="${esc(pl.efl)}">Fact sheet</a>`:''}${pl.tos?`<a target="_blank" rel="noopener" href="${esc(pl.tos)}">Terms</a>`:''}</div></div>
   <div class="cost"><div class="big">${usd(r.y/12)}<span style="font-size:16px;font-weight:600"> /mo</span></div><div class="sub">average · ${usd(r.y)} a year${core(pl)?'':' if today\'s price held'}</div>
    <div class="rate">Your real rate <b>${c1(r.real)}</b><br>Advertised at 1,000 kWh ${c1(r.adv)}</div></div>
-  <div class="graph mh">${pl.enroll?`<a class="signup" target="_blank" rel="noopener" href="/go/${encodeURIComponent(pl.id)}?r=${i+1}" aria-label="Sign up with ${esc(pl.rep)} (opens in a new tab)">Sign up</a>`:''}${[['Mild month',lo],['Hot month',hi]].map(([l,k])=>{const c=credit(pl,k);return `<div class="mr"><div><b>${l}</b><span>${k.toLocaleString()} kWh</span></div><div class="mb">${usd(bill(pl,k))}</div>${pl.cr?`<div class="st ${c?'yes':'no'}">${c?'Gets the $'+c+' credit':'Misses the credit'}</div>`:''}</div>`}).join('')}</div>
+  <div class="graph mh">${pl.enroll?`<a class="signup" target="_blank" rel="noopener" href="/go/${encodeURIComponent(pl.id)}?r=${i+1}" aria-label="Sign up with ${esc(pl.rep)} (opens in a new tab)">Sign up</a>`:''}${[['Mild month',lo],['Hot month',hi]].map(([l,k])=>{const c=credit(pl,k);return `<div class="mr"><div><b>${l}</b><span>${k.toLocaleString()} kWh</span></div><div class="mb">${usd(bill(pl,k))}</div>${pl.cr?`<div class="st ${c?'yes':'no'}">${c?'Earns the $'+c+' credit':'Below the credit threshold'}</div>`:''}</div>`}).join('')}</div>
  </article>`}).join('')}</div>
  <button class="more" type="button" id="more">${showAll?'Show top 5':'Show all '+rows.length+' plans'}</button>`;
  $('#more').onclick=()=>{showAll=!showAll;render()};
