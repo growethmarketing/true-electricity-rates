@@ -98,6 +98,7 @@ input[type=range]{width:100%;min-height:36px;padding:0;border:0;background:none;
 .realc span{display:block;padding:8px 10px;border-radius:10px;background:var(--soft);font-size:13.5px;color:var(--mute);line-height:1.3}
 .realc b{display:block;font-size:22px;font-weight:800;color:var(--ink)}.realc small{display:block;font-size:12px}
 .rv.bad .realc b{color:var(--alert)}.rv.good .realc b{color:var(--blue)}.rv.good .realc span{background:var(--card)}
+.adw{font-style:italic;text-decoration:underline;text-decoration-color:var(--alert);text-decoration-thickness:.12em;text-underline-offset:.14em;padding-right:.05em}
 .filt .n{opacity:.6;font-weight:500;margin-left:6px}
 details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 details summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--blue);min-height:32px}
@@ -411,7 +412,7 @@ function render(){
   billchart:['From your bill','Read from the usage chart on your bill, so it\'s an estimate. Fine-tune with the sliders.'+(BILLNOTE?' '+esc(BILLNOTE)+'.':'')],
   size:['Estimated from your home',`Homes around ${num('#sq').toLocaleString()} sq ft with ${$('#eh').value==='1'?'electric':'gas'} heat typically use this much. Your bills are more accurate.`]}[SRC]||['Your usage',''];
  const usum=`<div class="usum" id="usum"><p class="usrc">${SRCTXT[0]}</p><p class="urange"><b>${LO}</b> kWh in a mild month to <b>${HI}</b> kWh in a hot month</p><p class="unote">${SRCTXT[1]} About ${tot.toLocaleString()} kWh a year.</p><div class="usage" aria-hidden="true">${use.map(k=>`<div style="height:${k/mx*100}%"></div>`).join('')}</div></div>`;
- o.innerHTML=usum+`<div class="res-head"><div><h2>${ai>0?`The lowest advertised rate ranks #${ai+1} for you`:'The lowest advertised rate is also your best plan'}</h2><p>${tot.toLocaleString()} kWh a year · ${rows.length} ${TDUN[TDU]} plans · ranked by what you'd actually pay each month</p></div></div>
+ o.innerHTML=usum+`<div class="res-head"><div><h2>${ai>0?`The lowest <em class="adw">advertised</em> rate ranks #${ai+1} for you`:'The lowest <em class="adw">advertised</em> rate is also your best plan'}</h2><p>${tot.toLocaleString()} kWh a year · ${rows.length} ${TDUN[TDU]} plans · ranked by what you'd actually pay each month</p></div></div>
  ${BILL&&BILL.price_per_kwh_cents?(()=>{const cur=BILL.price_per_kwh_cents/100*tot,d=cur-Bst.y;return `<p class="cur">At the ${BILL.price_per_kwh_cents.toFixed(1)}¢ per kWh on your bill, your year costs about <b>${usd(cur)}</b>. ${d>25?`The top plan here would save you about <b class="save">${usd(d)} a year</b>.`:'You may already have a good deal; the top plan here is about the same.'} <span class="note">Bills include taxes and fees, so this is a rough comparison.</span></p>`})():''}
  ${reveal}
  <div class="utilpick"><label for="tdu">Your utility</label><select id="tdu">${(u.tdus.length>1?u.tdus:[TDU]).concat(Object.keys(TDUN).filter(k=>!(u.tdus.length>1?u.tdus:[TDU]).includes(k))).map(k=>`<option value="${k}"${k===TDU?' selected':''}>${TDUN[k]}</option>`).join('')}</select><span class="note">${u.tdus.length>1?'Your zip is split between utilities. Pick the one printed on your bill.':'Based on your zip. It\'s also printed on your bill.'}</span></div>
