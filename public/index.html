@@ -76,6 +76,8 @@ input[type=range]{width:100%;min-height:36px;padding:0;border:0;background:none;
 .cur{font-size:17px;margin:0 0 18px}.cur .save{color:var(--blue)}.cur .note{display:block;margin-top:4px}
 #how .split:has(#remindbox[hidden]){grid-template-columns:minmax(0,1fr);max-width:760px}
 .utilpick{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 14px;font-size:15px}.utilpick select{width:auto;min-height:40px;padding:6px 10px}
+.signup{order:9;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:10px;background:var(--sun);color:#0f2d52;font-weight:800;text-decoration:none;text-align:center;line-height:1.2}
+.signup:hover{filter:brightness(.95)}.signup::after{content:" →";margin-left:4px}
 .filt .n{opacity:.6;font-weight:500;margin-left:6px}
 details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 details summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--blue);min-height:32px}
@@ -385,10 +387,10 @@ function render(){
    <div style="margin-top:8px"><span class="tag${tagOf(pl)[1]?' warn':''}">${tagOf(pl)[0]}</span>${pl.m==='efl'?'<span class="tag ok2">✓ Fact sheet checked</span>':''}</div>
    <div class="verdict">${verdict(pl,use,r.y,i===0)}</div>
    ${REMIND&&!core(pl)?`<button type="button" class="remindme" data-t="${pl.rt==='Fixed'?pl.t:0}">${pl.rt==='Fixed'?`${pl.t}-month plan? We'll remind you before it ends`:`Variable rate? We'll remind you to re-check it`}</button>`:''}
-   <div class="links">${pl.efl?`<a href="${esc(pl.efl)}">Fact sheet</a>`:''}${pl.tos?`<a href="${esc(pl.tos)}">Terms</a>`:''}${pl.enroll?`<a href="/go/${encodeURIComponent(pl.id)}?r=${i+1}">Sign up with ${esc(pl.rep)}</a>`:''}</div></div>
+   <div class="links">${pl.efl?`<a target="_blank" rel="noopener" href="${esc(pl.efl)}">Fact sheet</a>`:''}${pl.tos?`<a target="_blank" rel="noopener" href="${esc(pl.tos)}">Terms</a>`:''}</div></div>
   <div class="cost"><div class="big">${usd(r.y/12)}<span style="font-size:16px;font-weight:600"> /mo</span></div><div class="sub">average · ${usd(r.y)} a year${core(pl)?'':' if today\'s price held'}</div>
    <div class="rate">Your real rate <b>${c1(r.real)}</b><br>Advertised at 1,000 kWh ${c1(r.adv)}</div></div>
-  <div class="graph mh">${[['Mild month',lo],['Hot month',hi]].map(([l,k])=>{const c=credit(pl,k);return `<div class="mr"><div><b>${l}</b><span>${k.toLocaleString()} kWh</span></div><div class="mb">${usd(bill(pl,k))}</div>${pl.cr?`<div class="st ${c?'yes':'no'}">${c?'Gets the $'+c+' credit':'Misses the credit'}</div>`:''}</div>`}).join('')}</div>
+  <div class="graph mh">${pl.enroll?`<a class="signup" target="_blank" rel="noopener" href="/go/${encodeURIComponent(pl.id)}?r=${i+1}" aria-label="Sign up with ${esc(pl.rep)} (opens in a new tab)">Sign up</a>`:''}${[['Mild month',lo],['Hot month',hi]].map(([l,k])=>{const c=credit(pl,k);return `<div class="mr"><div><b>${l}</b><span>${k.toLocaleString()} kWh</span></div><div class="mb">${usd(bill(pl,k))}</div>${pl.cr?`<div class="st ${c?'yes':'no'}">${c?'Gets the $'+c+' credit':'Misses the credit'}</div>`:''}</div>`}).join('')}</div>
  </article>`}).join('')}</div>
  <button class="more" type="button" id="more">${showAll?'Show top 5':'Show all '+rows.length+' plans'}</button>`;
  $('#more').onclick=()=>{showAll=!showAll;render()};
