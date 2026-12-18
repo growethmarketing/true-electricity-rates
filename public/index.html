@@ -78,6 +78,10 @@ input[type=range]{width:100%;min-height:36px;padding:0;border:0;background:none;
 .utilpick{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 14px;font-size:15px}.utilpick select{width:auto;min-height:40px;padding:6px 10px}
 .signup{order:9;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:10px;background:var(--sun);color:#0f2d52;font-weight:800;text-decoration:none;text-align:center;line-height:1.2}
 .signup:hover{filter:brightness(.95)}.signup::after{content:" →";margin-left:4px}
+.pc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:14.5px}
+.pc li{position:relative;padding-left:22px;line-height:1.35}
+.pc li::before{position:absolute;left:0;top:0;font-weight:800}
+.pc .pro::before{content:"✓";color:var(--blue)}.pc .con::before{content:"✕";color:var(--alert)}
 .filt .n{opacity:.6;font-weight:500;margin-left:6px}
 details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 details summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--blue);min-height:32px}
@@ -339,16 +343,21 @@ function usage(){
 const tagOf=pl=>pl.cr?['Bill credit',1]:pl.m==='efl'&&pl.e.energy_tiers.length>1?['Tiered price',1]:pl.rt==='Variable'?['Variable rate',1]:pl.ren>=100?['100% renewable',0]:['Fixed rate',0];
 const term=pl=>pl.t>1?pl.t+' months':'month to month';
 function verdict(pl,u,cost,best){
- const out=[];
- if(pl.rt==='Variable')out.push('Price can change every month.');
- if(pl.p[0]-pl.p[1]>5&&!pl.cr)out.push('Expensive in low-usage months.');
+ const pro=[],con=[],vari=pl.rt!=='Fixed',short=!vari&&pl.t<12;
+ if(best)pro.push(vari||short?'Lowest cost for your home at today\'s price':'Lowest cost for your home');
+ if(!vari&&pl.t>=12)pro.push(`Price locked for ${pl.t} months`);
  if(pl.cr){const miss=u.filter(k=>!credit(pl,k)).length,top=Math.max(...pl.cr.map(r=>r[1]));
-  if(miss)out.push(`Misses its bill credit (up to $${top}) in ${miss} of 12 months.`);else out.push(`Your usage earns the credit every month.`)}
- if(pl.t>1&&pl.t<12)out.push(`Only ${pl.t} months, so you'll shop again sooner.`);
- if(pl.newonly)out.push('New customers only.');
- if(pl.catch)out.push(esc(pl.catch));
- if(pl.etf===0)out.push('No early cancellation fee.');
- return (best?'<b>Cheapest for your home.</b> ':'')+out.join(' ');
+  if(miss)con.push(`Misses the $${top} bill credit in ${miss} of 12 months`);else pro.push(`Earns its $${top} credit every month at your usage`)}
+ if(vari){con.push('Variable rate: the price can go up any month, often after the first');con.push('Yearly cost assumes today\'s price holds')}
+ if(short){con.push(`Price only locked for ${pl.t} month${pl.t>1?'s':''}, then it usually rises`);con.push('Yearly cost assumes today\'s price holds')}
+ if(pl.m==='efl'&&pl.e.energy_tiers.length>1){const t=pl.e.energy_tiers;t[t.length-1].cents<t[0].cents?pro.push('Cheaper per kWh in big months'):con.push('Pricier per kWh in big months')}
+ if(pl.m==='efl'&&pl.e.min_usage_fee)con.push(`$${Math.round(pl.e.min_usage_fee.amount)} fee in months under ${pl.e.min_usage_fee.below_kwh.toLocaleString()} kWh`);
+ if(pl.p[0]-pl.p[1]>5&&!pl.cr)con.push('Pricey in low-usage months');
+ if(pl.etf===0)pro.push('No cancellation fee');else if(pl.etf)con.push(`$${Math.round(pl.etf)} fee to cancel early`);
+ if(pl.ren>=100)pro.push('100% renewable');
+ if(pl.newonly)con.push('New customers only');
+ const li=(a,c)=>a.slice(0,3).map(x=>`<li class="${c}">${x}</li>`).join('');
+ return `<ul class="pc">${li(pro,'pro')}${li(con,'con')}</ul>`;
 }
 
 let showAll=false,filt='all';const REMIND=false;
@@ -385,7 +394,7 @@ function render(){
   <div class="rank">${i+1}</div>
   <div><h3>${esc(pl.n)}</h3><div class="meta">${esc(pl.rep)} · ${term(pl)} · ${pl.etf?'$'+Math.round(pl.etf)+' cancel fee':'no cancel fee'}</div>
    <div style="margin-top:8px"><span class="tag${tagOf(pl)[1]?' warn':''}">${tagOf(pl)[0]}</span>${pl.m==='efl'?'<span class="tag ok2">✓ Fact sheet checked</span>':''}</div>
-   <div class="verdict">${verdict(pl,use,r.y,i===0)}</div>
+   ${verdict(pl,use,r.y,i===0)}
    ${REMIND&&!core(pl)?`<button type="button" class="remindme" data-t="${pl.rt==='Fixed'?pl.t:0}">${pl.rt==='Fixed'?`${pl.t}-month plan? We'll remind you before it ends`:`Variable rate? We'll remind you to re-check it`}</button>`:''}
    <div class="links">${pl.efl?`<a target="_blank" rel="noopener" href="${esc(pl.efl)}">Fact sheet</a>`:''}${pl.tos?`<a target="_blank" rel="noopener" href="${esc(pl.tos)}">Terms</a>`:''}</div></div>
   <div class="cost"><div class="big">${usd(r.y/12)}<span style="font-size:16px;font-weight:600"> /mo</span></div><div class="sub">average · ${usd(r.y)} a year${core(pl)?'':' if today\'s price held'}</div>
