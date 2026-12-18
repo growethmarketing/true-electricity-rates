@@ -1,10 +1,10 @@
 # Fact sheet check
-2026-12-18 18:51 UTC · 877 plans in, 876 shown
+2026-12-18 20:16 UTC · 877 plans in, 876 shown
 
-- verified: 672
+- verified: 675
 - no fact sheet: 135
-- mismatch: 59
-- not read yet: 11
+- mismatch: 57
+- not read yet: 10
 
 Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611¢ + $4.9, lpl 6.008¢ + $2.5, oncor 6.8673¢ + $4.06, tnmp 7.771¢ + $7.56
 
@@ -28,10 +28,10 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Amigo Energy | Sustainable Lifestyle - 3 | verified |
 | aepc | Atlantex Power | Luminous 36 | verified |
 | aepc | Atlantex Power | Luminous 6 | verified |
-| aepc | BKV Energy | Daisy 12 | verified |
+| aepc | BKV Energy | Daisy 12 | mismatch |
 | aepc | BKV Energy | Daisy 13 | verified |
 | aepc | BKV Energy | Daisy 18 | mismatch |
-| aepc | BKV Energy | Daisy 24 | verified |
+| aepc | BKV Energy | Daisy 24 | mismatch |
 | aepc | BKV Energy | Daisy 4 | mismatch |
 | aepc | Budget Power | No Gimmicks 12 | verified |
 | aepc | Budget Power | No Gimmicks 18 | verified |
@@ -182,10 +182,10 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Amigo Energy | Sustainable Lifestyle - 3 | mismatch |
 | aepn | Atlantex Power | Luminous 36 | verified |
 | aepn | Atlantex Power | Luminous 6 | verified |
-| aepn | BKV Energy | Daisy 12 | verified |
-| aepn | BKV Energy | Daisy 13 | verified |
+| aepn | BKV Energy | Daisy 12 | mismatch |
+| aepn | BKV Energy | Daisy 13 | mismatch |
 | aepn | BKV Energy | Daisy 18 | mismatch |
-| aepn | BKV Energy | Daisy 24 | verified |
+| aepn | BKV Energy | Daisy 24 | mismatch |
 | aepn | BKV Energy | Daisy 6 | mismatch |
 | aepn | Budget Power | No Gimmicks 12 | verified |
 | aepn | Budget Power | No Gimmicks 18 | verified |
@@ -335,10 +335,10 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Amigo Energy | Sustainable Lifestyle - 3 | verified |
 | cnp | Atlantex Power | Luminous 36 | verified |
 | cnp | Atlantex Power | Luminous 6 | verified |
-| cnp | BKV Energy | Daisy 12 | mismatch |
-| cnp | BKV Energy | Daisy 13 | mismatch |
+| cnp | BKV Energy | Daisy 12 | verified |
+| cnp | BKV Energy | Daisy 13 | verified |
 | cnp | BKV Energy | Daisy 18 | verified |
-| cnp | BKV Energy | Daisy 24 | mismatch |
+| cnp | BKV Energy | Daisy 24 | verified |
 | cnp | BKV Energy | Daisy 4 | verified |
 | cnp | Budget Power | No Gimmicks 12 | verified |
 | cnp | Budget Power | No Gimmicks 18 | verified |
@@ -494,11 +494,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | lpl | Amigo Energy | Sustainable Lifestyle - 3 | verified |
 | lpl | Atlantex Power | Luminous 36 | verified |
 | lpl | Atlantex Power | Luminous 6 | verified |
-| lpl | BKV Energy | Daisy 12 | mismatch |
-| lpl | BKV Energy | Daisy 13 | mismatch |
+| lpl | BKV Energy | Daisy 12 | verified |
+| lpl | BKV Energy | Daisy 13 | verified |
 | lpl | BKV Energy | Daisy 18 | verified |
-| lpl | BKV Energy | Daisy 24 | mismatch |
-| lpl | BKV Energy | Daisy 6 | mismatch |
+| lpl | BKV Energy | Daisy 24 | verified |
+| lpl | BKV Energy | Daisy 6 | verified |
 | lpl | Champion Energy Services | Champ Saver-12 | verified |
 | lpl | Champion Energy Services | Champ Saver-24 | verified |
 | lpl | Chariot Energy | Chariot Freedom | verified |
@@ -591,10 +591,10 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Amigo Energy | Sustainable Lifestyle - 3 | verified |
 | oncor | Atlantex Power | Luminous 36 | verified |
 | oncor | Atlantex Power | Luminous 6 | verified |
-| oncor | BKV Energy | Daisy 12 | verified |
-| oncor | BKV Energy | Daisy 13 | verified |
+| oncor | BKV Energy | Daisy 12 | mismatch |
+| oncor | BKV Energy | Daisy 13 | mismatch |
 | oncor | BKV Energy | Daisy 18 | mismatch |
-| oncor | BKV Energy | Daisy 24 | verified |
+| oncor | BKV Energy | Daisy 24 | mismatch |
 | oncor | BKV Energy | Daisy 6 | mismatch |
 | oncor | Budget Power | No Gimmicks 12 | verified |
 | oncor | Budget Power | No Gimmicks 18 | verified |
@@ -751,10 +751,10 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Amigo Energy | Sustainable Lifestyle - 3 | mismatch |
 | tnmp | Atlantex Power | Luminous 36 | verified |
 | tnmp | Atlantex Power | Luminous 6 | verified |
-| tnmp | BKV Energy | Daisy 12 | mismatch |
-| tnmp | BKV Energy | Daisy 13 | mismatch |
+| tnmp | BKV Energy | Daisy 12 | verified |
+| tnmp | BKV Energy | Daisy 13 | verified |
 | tnmp | BKV Energy | Daisy 18 | verified |
-| tnmp | BKV Energy | Daisy 24 | mismatch |
+| tnmp | BKV Energy | Daisy 24 | verified |
 | tnmp | BKV Energy | Daisy 4 | verified |
 | tnmp | Budget Power | No Gimmicks 12 | verified |
 | tnmp | Budget Power | No Gimmicks 18 | verified |
@@ -777,7 +777,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Companion Energy | Companion + Perks 6 | verified |
 | tnmp | Companion Energy | Companion Pro + Perks 3 | verified |
 | tnmp | Constellation Newenergy | 12 Month Usage Bill Credit | verified |
-| tnmp | Constellation Newenergy | Simple Switch 7 | not read yet |
+| tnmp | Constellation Newenergy | Simple Switch 7 | verified |
 | tnmp | Direct Energy | Autopay Texas 12 | verified |
 | tnmp | Direct Energy | Autopay Texas 13 | verified |
 | tnmp | Direct Energy | Autopay Texas 18 | verified |
