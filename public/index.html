@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>True Electricity Rates</title>
-<meta name="claude:search" content="Prototype of a Texas electricity plan finder. A compact three-step form asks for a zip code, then a photo of your bill that is read for its usage history, or hot-month and mild-month usage on sliders, or your home size, and it ranks real Oncor plans from the Power to Choose list by what you would actually pay over a year, with fixed-rate and all-plan filters. Navy, blue and white comparison tool with a yellow action button, with plan cards, monthly bill bars and plain-English warnings about bill credit plans. Similar to an electricity rate comparison or shopping site.">
+<meta name="claude:search" content="Prototype of a Texas electricity plan finder. A compact three-step form asks for a zip code, then a photo of your bill that is read for its usage history, or hot-month and mild-month usage on sliders, or your home size, and it ranks real plans in every Texas utility area from the Power to Choose list by what you would actually pay over a year, with fixed-rate and all-plan filters. Navy, blue and white comparison tool with a yellow action button, with plan cards, monthly bill bars and plain-English warnings about bill credit plans. Similar to an electricity rate comparison or shopping site.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -74,6 +74,8 @@ input[type=range]{width:100%;min-height:36px;padding:0;border:0;background:none;
 @media(max-width:700px){.reveal{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);justify-self:center}}
 .billnote{margin:0 0 12px;padding:12px 16px;border-radius:12px;background:light-dark(#fff4cc,#3a3010);font-size:15px}
 .cur{font-size:17px;margin:0 0 18px}.cur .save{color:var(--blue)}.cur .note{display:block;margin-top:4px}
+#how .split:has(#remindbox[hidden]){grid-template-columns:minmax(0,1fr);max-width:760px}
+.utilpick{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 14px;font-size:15px}.utilpick select{width:auto;min-height:40px;padding:6px 10px}
 .filt .n{opacity:.6;font-weight:500;margin-left:6px}
 details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 details summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--blue);min-height:32px}
@@ -203,7 +205,7 @@ footer p{margin:0 0 6px}
      <button class="linkbtn" type="button" id="tonums">Found your numbers? Enter them instead</button>
      <button class="back" type="button" data-to="2">Back</button>
     </div>
-    <p class="note">Real Oncor plans from the Power to Choose export of Dec 15, 2026. Refreshes hourly once live.</p>
+    <p class="note">Every plan listed on Power to Choose, refreshed every 3 hours.</p>
    </form>
   </div>
  </div>
@@ -228,7 +230,7 @@ footer p{margin:0 0 6px}
 </div></section>
 
 <section class="band" id="how"><div class="wrap split">
- <div>
+ <div id="remindbox" hidden>
   <h2>Get a reminder before your contract ends</h2>
   <p>Most people get burned at renewal, when an expired plan rolls onto a pricey month-to-month rate. Tell us when yours ends and we'll send your best options a month ahead.</p>
   <form class="remind" id="rf" novalidate>
@@ -239,6 +241,7 @@ footer p{margin:0 0 6px}
   <div id="rmsg" aria-live="polite"></div>
  </div>
  <div class="faq" id="faq">
+  <h2>Questions</h2>
   <details open><summary>How do you make money?</summary><p>Comparing is free. We don't earn a commission on the plans you see. Providers can pay for a clearly labeled featured spot; it never changes the ranking.</p></details>
   <details><summary>Where do the plans come from?</summary><p>Every plan listed on the state's Power to Choose site, refreshed hourly, with each plan's Electricity Facts Label read for its credits, tiers and fees.</p></details>
   <details><summary>Will my power go off if I switch?</summary><p>No. Your utility keeps delivering power over the same lines. Only the company that bills you changes.</p></details>
@@ -248,7 +251,7 @@ footer p{margin:0 0 6px}
 
 <footer class="band"><div class="wrap">
  <p><b>True Electricity Rates</b> · Prototype, December 2026</p>
- <p>Plans and prices from the Power to Choose export of Dec 15, 2026, residential Oncor plans, English listings, no prepaid or time-of-use plans. Costs include Oncor delivery as each plan lists it and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p>
+ <p>Plans and prices from Power to Choose, refreshed every 3 hours: residential plans for Oncor, CenterPoint, AEP Texas Central and North, TNMP and Lubbock Power & Light, without prepaid or time-of-use plans. Costs include utility delivery charges and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p>
 </div></footer>
 
 <script>
@@ -267,20 +270,22 @@ window.TER={bill,get PLANS(){return PLANS}};
 const $=s=>document.querySelector(s),usd=n=>'$'+Math.round(n).toLocaleString(),c1=n=>n.toFixed(1)+'¢';
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
+const TDUN={oncor:'Oncor',cnp:'CenterPoint',aepc:'AEP Texas Central',aepn:'AEP Texas North',tnmp:'TNMP',lpl:'Lubbock Power & Light'};
+const ZIPS={oncor:'750 751 752 753 754 756 757 760 761 762 763 764 765 766 767 768 797',cnp:'770 772 773 774 775',aepc:'779 780 783 784 785 788',aepn:'795 796 769',lpl:'794',tnmp:'750 760 763 775 797'};
+let TDU='oncor';
 function util(z){
  if(!/^\d{5}$/.test(z))return{msg:'Enter a 5-digit zip code',bad:1};
  const p=z.slice(0,3);
  if(['786','787'].includes(p))return{msg:'Austin Energy serves most of this area, so there is no choice of provider here.',bad:1,none:1};
  if(['781','782'].includes(p))return{msg:'CPS Energy (San Antonio) serves this area, so there is no choice of provider here.',bad:1,none:1};
  if(['798','799'].includes(p))return{msg:'El Paso Electric serves this area, so there is no choice of provider here.',bad:1,none:1};
- if(['770','772','773','774','775'].includes(p))return{msg:'CenterPoint (Houston). Coming soon in this prototype.',bad:1};
- if(['780','783','784','785'].includes(p))return{msg:'AEP Texas Central. Coming soon in this prototype.',bad:1};
- if(['794'].includes(p))return{msg:'Lubbock Power & Light. Coming soon in this prototype.',bad:1};
- if(['795','796'].includes(p))return{msg:'AEP Texas North. Coming soon in this prototype.',bad:1};
- if(['750','751','752','753','754','756','757','760','761','762','763','765','766','767','797'].includes(p))return{msg:'Oncor delivers power here. You can shop.',ok:1};
- return{msg:"We couldn't place this zip yet. It may be a co-op area.",bad:1};
+ if(['776','777'].includes(p))return{msg:'Entergy serves most of this area, so there is no choice of provider here.',bad:1,none:1};
+ if(['790','791','792','793'].includes(p))return{msg:'Xcel Energy serves most of the Panhandle, so there is no choice of provider here.',bad:1,none:1};
+ const t=Object.keys(ZIPS).filter(k=>ZIPS[k].split(' ').includes(p));
+ if(t.length)return{ok:1,tdus:t,msg:''};
+ return{msg:"We couldn't place this zip yet. It may be a co-op or city-owned utility area.",bad:1};
 }
-const showUtil=()=>{const u=util($('#zip').value.trim());const el=$('#util');el.textContent=u.msg;el.className='util'+(u.bad?' bad':'');el.hidden=!!u.ok;return u};
+const showUtil=()=>{const u=util($('#zip').value.trim());if(u.ok&&!u.tdus.includes(TDU))TDU=u.tdus[0];const el=$('#util');el.textContent=u.msg;el.className='util'+(u.bad?' bad':'');el.hidden=!!u.ok;return u};
 
 let step=1,mode='two';
 $('#months').innerHTML=MO.map((m,i)=>`<div><label for="m${i}">${m}</label><input id="m${i}" inputmode="numeric" placeholder="kWh"></div>`).join('');
@@ -298,7 +303,7 @@ let BILL=null;
 const shrink=f=>new Promise(res=>{if(!/^image\//.test(f.type)||f.type==='image/gif'){res(f);return}
  const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,1800/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b?new File([b],'bill.jpg',{type:'image/jpeg'}):f),'image/jpeg',0.85)};img.onerror=()=>{URL.revokeObjectURL(u);res(f)};img.src=u});
 function applyBill(b){
- BILL=b;const h=b.usage_history||[];let used='',est=b.usage_estimated?' (read from your bill\'s chart, so check the sliders)':'';
+ BILL=b;if(b.utility){const U=b.utility.toLowerCase();TDU=U.includes('oncor')?'oncor':U.includes('centerpoint')?'cnp':U.includes('aep')?(U.includes('north')?'aepn':'aepc'):(U.includes('tnmp')||U.includes('new mexico'))?'tnmp':U.includes('lubbock')?'lpl':TDU}const h=b.usage_history||[];let used='',est=b.usage_estimated?' (read from your bill\'s chart, so check the sliders)':'';
  const byMo={};for(const x of h)byMo[+x.month.slice(5,7)-1]=x.kwh;
  if(b.this_bill_month&&b.this_bill_kwh&&!b.this_bill_month.startsWith('0000'))byMo[+b.this_bill_month.slice(5,7)-1]??=b.this_bill_kwh;
  const got=Object.keys(byMo).length;
@@ -344,7 +349,7 @@ function verdict(pl,u,cost,best){
  return (best?'<b>Cheapest for your home.</b> ':'')+out.join(' ');
 }
 
-let showAll=false,filt='all';
+let showAll=false,filt='all';const REMIND=false;
 const core=pl=>pl.rt==='Fixed'&&pl.t>=12;
 const FILTERS=[['all','All plans',()=>true],['long','Fixed, 12+ months',core],['short','Under 12 months',pl=>pl.rt==='Fixed'&&pl.t<12],['var','Variable',pl=>pl.rt!=='Fixed']];
 function render(){
@@ -355,7 +360,8 @@ function render(){
  if(!use){o.innerHTML='<div class="empty">Bill reading is coming with the AI coach. Pick "Type 12 months", "Summer + winter" or "Home size" to see your costs now.</div>';return}
  const tot=use.reduce((a,b)=>a+b,0);
  if(!tot){o.innerHTML='<div class="empty">Add your monthly kWh to see your costs.</div>';return}
- const pool=PLANS.filter(FILTERS.find(f=>f[0]===filt)[2]);
+ const pool=PLANS.filter(p=>(p.tdu||'oncor')===TDU).filter(FILTERS.find(f=>f[0]===filt)[2]);
+ if(!pool.length){o.innerHTML=`<div class="empty">No ${esc(TDUN[TDU])} plans match this filter right now.</div>`;return}
  const rows=pool.map(pl=>{const m=use.map(k=>bill(pl,k)),y=m.reduce((a,b)=>a+b,0);return{pl,m,y,real:y/tot*100,adv:pl.p[1]}}).sort((a,b)=>a.y-b.y);
  const lo=Math.min(...use),hi=Math.max(...use);
  const best=rows[0].y,worst=rows[rows.length-1].y,med=rows[Math.floor(rows.length/2)].y,mx=Math.max(...use),advBest=[...rows].sort((a,b)=>a.adv-b.adv)[0];
@@ -367,18 +373,19 @@ function render(){
   <div class="rv good"><p class="rk">Sorted by your real cost · <b>#1</b></p><h3>${esc(Bst.pl.n)}</h3><p class="who">${esc(Bst.pl.rep)}</p><p class="adv">Advertised ${c1(Bst.adv)}</p><p class="you">For your home: <b>${usd(Bst.y/12)}/mo</b></p></div>
   <p class="diff">Picking the lowest advertised rate would cost you <b>${usd(A.y-Bst.y)} more a year</b>. Advertised rates assume exactly 1,000 kWh every month; yours changes with the seasons.</p>
  </div>`:'';
- o.innerHTML=`<div class="res-head"><div><h2>${ai>0?`The lowest advertised rate ranks #${ai+1} for you`:'The lowest advertised rate is also your best plan'}</h2><p>${tot.toLocaleString()} kWh a year · ${rows.length} Oncor plans · ranked by what you'd actually pay each month</p></div><div><div class="usage" aria-label="Your monthly usage">${use.map(k=>`<div style="height:${k/mx*100}%" title="${k} kWh"></div>`).join('')}</div><div class="sparkl" style="width:min(320px,100%)"><span>Jan</span><span>Your usage</span><span>Dec</span></div></div></div>
+ o.innerHTML=`<div class="res-head"><div><h2>${ai>0?`The lowest advertised rate ranks #${ai+1} for you`:'The lowest advertised rate is also your best plan'}</h2><p>${tot.toLocaleString()} kWh a year · ${rows.length} ${TDUN[TDU]} plans · ranked by what you'd actually pay each month</p></div><div><div class="usage" aria-label="Your monthly usage">${use.map(k=>`<div style="height:${k/mx*100}%" title="${k} kWh"></div>`).join('')}</div><div class="sparkl" style="width:min(320px,100%)"><span>Jan</span><span>Your usage</span><span>Dec</span></div></div></div>
  ${BILL&&BILL.price_per_kwh_cents?(()=>{const cur=BILL.price_per_kwh_cents/100*tot,d=cur-Bst.y;return `<p class="cur">At the ${BILL.price_per_kwh_cents.toFixed(1)}¢ per kWh on your bill, your year costs about <b>${usd(cur)}</b>. ${d>25?`The top plan here would save you about <b class="save">${usd(d)} a year</b>.`:'You may already have a good deal; the top plan here is about the same.'} <span class="note">Bills include taxes and fees, so this is a rough comparison.</span></p>`})():''}
  ${reveal}
- <div class="filt" role="group" aria-label="Which plans">${FILTERS.map(([k,l,f])=>`<button type="button" data-f="${k}" aria-pressed="${filt===k}">${l}<span class="n">${PLANS.filter(f).length}</span></button>`).join('')}<span>${filt==='long'?'Price locked for a year or more.':'Short-term and variable prices can change after the first months. Costs assume today\'s price holds.'}</span></div>
+ <div class="utilpick"><label for="tdu">Your utility</label><select id="tdu">${(u.tdus.length>1?u.tdus:[TDU]).concat(Object.keys(TDUN).filter(k=>!(u.tdus.length>1?u.tdus:[TDU]).includes(k))).map(k=>`<option value="${k}"${k===TDU?' selected':''}>${TDUN[k]}</option>`).join('')}</select><span class="note">${u.tdus.length>1?'Your zip is split between utilities. Pick the one printed on your bill.':'Based on your zip. It\'s also printed on your bill.'}</span></div>
+ <div class="filt" role="group" aria-label="Which plans">${FILTERS.map(([k,l,f])=>`<button type="button" data-f="${k}" aria-pressed="${filt===k}">${l}<span class="n">${PLANS.filter(p=>(p.tdu||'oncor')===TDU).filter(f).length}</span></button>`).join('')}<span>${filt==='long'?'Price locked for a year or more.':'Short-term and variable prices can change after the first months. Costs assume today\'s price holds.'}</span></div>
  <div class="feat"><span>Featured plan spot</span><span>Empty in the prototype · always labeled, never changes the ranking</span></div>
  <div class="cards">${list.map((r,i)=>{const pl=r.pl,mm=Math.max(...r.m);return `<article class="plan${i===0?' best':''}">
   <div class="rank">${i+1}</div>
   <div><h3>${esc(pl.n)}</h3><div class="meta">${esc(pl.rep)} · ${term(pl)} · ${pl.etf?'$'+Math.round(pl.etf)+' cancel fee':'no cancel fee'}</div>
    <div style="margin-top:8px"><span class="tag${tagOf(pl)[1]?' warn':''}">${tagOf(pl)[0]}</span>${pl.m==='efl'?'<span class="tag ok2">✓ Fact sheet checked</span>':''}</div>
    <div class="verdict">${verdict(pl,use,r.y,i===0)}</div>
-   ${core(pl)?'':`<button type="button" class="remindme" data-t="${pl.rt==='Fixed'?pl.t:0}">${pl.rt==='Fixed'?`${pl.t}-month plan? We'll remind you before it ends`:`Variable rate? We'll remind you to re-check it`}</button>`}
-   <div class="links">${pl.efl?`<a href="${esc(pl.efl)}">Fact sheet</a>`:''}${pl.tos?`<a href="${esc(pl.tos)}">Terms</a>`:''}${pl.enroll?`<a href="${esc(pl.enroll)}">Sign up with ${esc(pl.rep)}</a>`:''}</div></div>
+   ${REMIND&&!core(pl)?`<button type="button" class="remindme" data-t="${pl.rt==='Fixed'?pl.t:0}">${pl.rt==='Fixed'?`${pl.t}-month plan? We'll remind you before it ends`:`Variable rate? We'll remind you to re-check it`}</button>`:''}
+   <div class="links">${pl.efl?`<a href="${esc(pl.efl)}">Fact sheet</a>`:''}${pl.tos?`<a href="${esc(pl.tos)}">Terms</a>`:''}${pl.enroll?`<a href="/go/${encodeURIComponent(pl.id)}?r=${i+1}">Sign up with ${esc(pl.rep)}</a>`:''}</div></div>
   <div class="cost"><div class="big">${usd(r.y/12)}<span style="font-size:16px;font-weight:600"> /mo</span></div><div class="sub">average · ${usd(r.y)} a year${core(pl)?'':' if today\'s price held'}</div>
    <div class="rate">Your real rate <b>${c1(r.real)}</b><br>Advertised at 1,000 kWh ${c1(r.adv)}</div></div>
   <div class="graph mh">${[['Mild month',lo],['Hot month',hi]].map(([l,k])=>{const c=credit(pl,k);return `<div class="mr"><div><b>${l}</b><span>${k.toLocaleString()} kWh</span></div><div class="mb">${usd(bill(pl,k))}</div>${pl.cr?`<div class="st ${c?'yes':'no'}">${c?'Gets the $'+c+' credit':'Misses the credit'}</div>`:''}</div>`}).join('')}</div>
@@ -387,13 +394,14 @@ function render(){
  $('#more').onclick=()=>{showAll=!showAll;render()};
 
 }
+$('#out').addEventListener('change',e=>{if(e.target.id==='tdu'){TDU=e.target.value;showAll=false;render()}});
 $('#out').addEventListener('click',e=>{const m=e.target.closest('.remindme');if(m){const t=+m.dataset.t,d=new Date();d.setMonth(d.getMonth()+(t||1));$('#end').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');$('#how').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#em').focus({preventScroll:true}),400);return}
  const b=e.target.closest('[data-f]');if(b){filt=b.dataset.f;showAll=false;render()}});
 $('#f').addEventListener('submit',e=>{e.preventDefault();render();$('#results').scrollIntoView({behavior:'smooth'})});
 $('#zip').addEventListener('input',showUtil);
 
 function drawCmp(){
-const B=PLANS.find(p=>p.cr&&p.cr[0][1]===125)||PLANS.find(p=>p.cr);if(!B)return;
+const B=PLANS.find(p=>p.tdu==='oncor'&&p.cr&&p.cr[0][1]===125)||PLANS.find(p=>p.cr);if(!B)return;
 $('#cplan').textContent=`${B.rep} ${B.n}`;$('#cadv').textContent=c1(B.p[1]);$('#cmild').textContent=c1(bill(B,950)/9.5);
 const cm=[[950,bill(B,950)],[1000,bill(B,1000)],[1500,bill(B,1500)],[2050,bill(B,2050)]],cmx=Math.max(...cm.map(x=>x[1]));
 $('#cmp').innerHTML=cm.map(([k,b])=>`<div class="r"><span>${k.toLocaleString()} kWh</span><div class="t${credit(B,k)?'':' c'}" style="width:${b/cmx*100}%"></div><b>${usd(b)}</b></div>`).join('')+`<p class="note">Pink bars miss the $125 credit. 950 kWh costs ${usd(cm[0][1]-cm[1][1])} more than 1,000 kWh.</p>`;

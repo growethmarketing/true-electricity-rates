@@ -15,6 +15,7 @@ def tag(url):
 def money(s):
     try: return float(s)
     except: return 0.0
+TDUS=[('ONCOR','oncor'),('CENTERPOINT','cnp'),('AEP TEXAS CENTRAL','aepc'),('AEP TEXAS NORTH','aepn'),('TEXAS-NEW MEXICO','tnmp'),('LUBBOCK','lpl')]
 plans=[]; seen=set(); flagged=[]
 def clean(n):
     n=re.sub(r'\s*\(TX\)|,?\s+(LLC|INC|L\.P\.|LP)\.?$','',n.strip(),flags=re.I).strip()
@@ -22,16 +23,17 @@ def clean(n):
     if n==n.upper(): n=' '.join(w if w in ('AP','TXU','4CHANGE') else w.capitalize() for w in n.split())
     return n
 for x in rows:
-    if 'ONCOR' not in x['TduCompanyName'] or x['Language']!='English': continue
+    tdu=next((v for k,v in TDUS if k in x['TduCompanyName'].upper()),None)
+    if not tdu or x['Language']!='English': continue
     if x['PrePaid']=='True' or x['TimeOfUse']=='True': continue
     p5,p10,p20=(money(x[k]) for k in ('kwh500','kwh1000','kwh2000'))
     if not (p5 and p10 and p20): continue
-    key=(x['RepCompany'].strip().lower(),x['Product'].strip().lower(),p5,p10,p20,x['TermValue'])
+    key=(tdu,x['RepCompany'].strip().lower(),x['Product'].strip().lower(),p5,p10,p20,x['TermValue'])
     if key in seen: continue
     seen.add(key)
     E5,E10,E20=p5*500,p10*1000,p20*2000
     txt=x['Fees/Credits'] or ''
-    plan=dict(id=x['idKey'],rep=clean(x['RepCompany']),n=x['Product'].strip(),t=int(x['TermValue'] or 0),
+    plan=dict(id=x['idKey'],tdu=tdu,rep=clean(x['RepCompany']),n=x['Product'].strip(),t=int(x['TermValue'] or 0),
               rt=x['RateType'],ren=int(float(x['Renewable'] or 0)),etf=money(x['CancelFee']),
               rating=int(x['Rating'] or 0) if x['Rating'].isdigit() else 0,
               efl=x['FactsURL'],tos=x['TermsURL'],enroll=tag(x['EnrollURL'] or x['Website']),phone=x['EnrollPhone'],

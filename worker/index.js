@@ -75,9 +75,34 @@ async function readBill(request, env) {
   });
 }
 
+let PLAN_CACHE = null, PLAN_AT = 0;
+async function planById(request, env, id) {
+  if (!PLAN_CACHE || Date.now() - PLAN_AT > 10 * 60 * 1000) {
+    const r = await env.ASSETS.fetch(new Request(new URL("/plans.json", request.url)));
+    PLAN_CACHE = new Map((await r.json()).map((p) => [String(p.id), p])); PLAN_AT = Date.now();
+  }
+  return PLAN_CACHE.get(String(id));
+}
+
+// /go/<planId>?r=<rank>&f=1 : count the click, then send the shopper to the provider's own signup page.
+async function go(request, env, ctx, id) {
+  const p = await planById(request, env, id).catch(() => null);
+  if (!p || !/^https?:\/\//.test(p.enroll || "")) return Response.redirect(new URL("/", request.url).toString(), 302);
+  const q = new URL(request.url).searchParams;
+  if (env.DB && !/bot|crawl|spider|preview/i.test(request.headers.get("user-agent") || "")) {
+    ctx.waitUntil(env.DB.prepare("INSERT INTO clicks (plan_id, provider, plan, tdu, rank, featured, country, referrer) VALUES (?,?,?,?,?,?,?,?)")
+      .bind(String(p.id), p.rep, p.n, p.tdu || "oncor", parseInt(q.get("r") || "0", 10) || null, q.get("f") === "1" ? 1 : 0,
+            (request.cf && request.cf.country) || null, (request.headers.get("referer") || "").slice(0, 200))
+      .run().catch(() => {}));
+  }
+  return new Response(null, { status: 302, headers: { location: p.enroll, "cache-control": "no-store", "referrer-policy": "no-referrer-when-downgrade" } });
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const m = url.pathname.match(/^\/go\/([\w-]+)$/);
+    if (m) return go(request, env, ctx, m[1]);
     if (url.pathname === "/api/read-bill") {
       try { return await readBill(request, env); }
       catch { return json({ error: "Something went wrong reading that bill. Enter your usage instead." }, 500); }

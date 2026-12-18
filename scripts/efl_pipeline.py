@@ -84,18 +84,19 @@ def bill(e, k):
     cred = sum(c["amount"] for c in e["credits"] if k >= c["min_kwh"] and (c["max_kwh"] is None or k <= c["max_kwh"]))
     return e["base_monthly"] + e["tdu_monthly"] + energy + e["tdu_cents_per_kwh"] * k / 100 + fee - cred
 
-ONCOR = (6.8673, 4.06)  # Oncor residential delivery: cents/kWh and $/month (update when Oncor's tariff changes)
+# Delivery charges per utility, learned each run from the fact sheets that list them (most common pair wins).
+DELIVERY = {"oncor": (6.8673, 4.06)}
 
 def check(e, p):
     got = [round(bill(e, k) / k * 100, 3) for k in (500, 1000, 2000)]
     return all(abs(g - want) <= TOL for g, want in zip(got, p["p"])), got
 
-def verify(e, p):
+def verify(e, p, delivery=None):
     """Try the label as read; then with Oncor delivery added when the label only says 'passed through';
     then with a constant monthly amount (autopay credit, missed base charge) that explains all three prices."""
     tries = [("", e)]
-    if not e["tdu_cents_per_kwh"] and not e["tdu_monthly"]:
-        tries.append(("Oncor delivery added", dict(e, tdu_cents_per_kwh=ONCOR[0], tdu_monthly=ONCOR[1])))
+    if not e["tdu_cents_per_kwh"] and not e["tdu_monthly"] and delivery:
+        tries.append(("utility delivery added", dict(e, tdu_cents_per_kwh=delivery[0], tdu_monthly=delivery[1])))
     for note, x in list(tries):
         d = [(want - g) * k / 100 for g, want, k in zip(check(x, p)[1], p["p"], (500, 1000, 2000))]
         if max(d) - min(d) <= 1.2 and abs(sum(d) / 3) <= 25:
@@ -121,6 +122,15 @@ def work(p):
 
 plans = json.load(open(PLANS))
 with ThreadPoolExecutor(6) as ex: results = list(ex.map(work, plans))
+from collections import Counter
+seen_d = {}
+for p, c in results:
+    try:
+        f = clean(c["fields"])
+        if f["tdu_cents_per_kwh"] > 1 and f["tdu_monthly"] > 0:
+            seen_d.setdefault(p.get("tdu", "oncor"), Counter())[(round(f["tdu_cents_per_kwh"], 4), round(f["tdu_monthly"], 2))] += 1
+    except Exception: pass
+for t, cnt in seen_d.items(): DELIVERY[t] = cnt.most_common(1)[0][0]
 keep, stats, rows = [], {}, []
 for p, c in results:
     status = "no fact sheet" if c.get("fetch_error") or not c.get("text") else "not read yet" if "fields" not in c else ""
@@ -130,7 +140,7 @@ for p, c in results:
         if e is None: status = "unreadable"
         elif e["time_of_use"]: status = "time of use"
         else:
-            ok, e, note, got = verify(e, p)
+            ok, e, note, got = verify(e, p, DELIVERY.get(p.get("tdu", "oncor")))
             if note: p["efl_note"] = note
             if ok:
                 status = "verified"
@@ -146,9 +156,9 @@ for p, c in results:
     # (bill credit plans our 3-price model could not explain, or prices that jump around between usage levels).
     tricky = (p["m"] == "pts") and (abs(p["p"][0] - p["p"][1]) > 3 or abs(p["p"][1] - p["p"][2]) > 3)
     stats[status] = stats.get(status, 0) + 1
-    rows.append(f"| {p['rep']} | {p['n']} | {status}{' · dropped (tricky, unverified)' if tricky and status != 'verified' else ''} |")
+    rows.append(f"| {p.get('tdu','oncor')} | {p['rep']} | {p['n']} | {status}{' · dropped (tricky, unverified)' if tricky and status != 'verified' else ''} |")
     if status == "verified" or not tricky: keep.append(p)
 json.dump(keep, open(PLANS, "w"), separators=(",", ":"))
 rep = [f"# Fact sheet check", f"{datetime.datetime.utcnow():%Y-%m-%d %H:%M} UTC · {len(plans)} plans in, {len(keep)} shown", ""]
-rep += [f"- {k}: {v}" for k, v in sorted(stats.items(), key=lambda x: -x[1])] + ["", "| Provider | Plan | Fact sheet |", "|---|---|---|"] + sorted(rows)
+rep += [f"- {k}: {v}" for k, v in sorted(stats.items(), key=lambda x: -x[1])] + ["", "Delivery charges used: " + ", ".join(f"{k} {v[0]}¢ + ${v[1]}" for k, v in sorted(DELIVERY.items())), "", "| Utility | Provider | Plan | Fact sheet |", "|---|---|---|---|"] + sorted(rows)
 open(os.path.join(OUT, "REPORT.md"), "w").write("\n".join(rep) + "\n"); print("\n".join(rep[:10]))

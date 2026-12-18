@@ -2,8 +2,10 @@
   "name": "true-electricity-rates",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/go/*"] },
   // Each visitor can send at most 5 bills a minute (protects the API credits).
   "unsafe": { "bindings": [ { "name": "BILL_LIMITER", "type": "ratelimit", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } } ] },
+  // Sign-up click counter (see the "clicks" table in Cloudflare > Storage & databases > D1)
+  "d1_databases": [ { "binding": "DB", "database_name": "true-electricity-rates-clicks", "database_id": "c97fa25c-add1-454f-9e86-23c77237a6d5" } ],
   "observability": { "enabled": false }
 }
