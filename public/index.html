@@ -360,9 +360,9 @@ function verdict(pl,u,cost,best){
  return `<ul class="pc">${li(pro,'pro')}${li(con,'con')}</ul>`;
 }
 
-let showAll=false,filt='all';const REMIND=false;
+let showAll=false,filt='fixed';const REMIND=false;
 const core=pl=>pl.rt==='Fixed'&&pl.t>=12;
-const FILTERS=[['all','All plans',()=>true],['long','Fixed, 12+ months',core],['short','Under 12 months',pl=>pl.rt==='Fixed'&&pl.t<12],['var','Variable',pl=>pl.rt!=='Fixed']];
+const FILTERS=[['fixed','Fixed rate',pl=>pl.rt==='Fixed'],['long','Fixed, 12+ months',core],['short','Under 12 months',pl=>pl.rt==='Fixed'&&pl.t<12],['var','Variable',pl=>pl.rt!=='Fixed'],['all','All plans',()=>true]];
 function render(){
  const u=showUtil(),o=$('#out');
  if(!u.ok){o.innerHTML=`<div class="empty">${esc(u.msg)}${u.none?'':' Try a Dallas–Fort Worth zip like 75034 to see the prototype.'}</div>`;return}
@@ -388,7 +388,7 @@ function render(){
  ${BILL&&BILL.price_per_kwh_cents?(()=>{const cur=BILL.price_per_kwh_cents/100*tot,d=cur-Bst.y;return `<p class="cur">At the ${BILL.price_per_kwh_cents.toFixed(1)}¢ per kWh on your bill, your year costs about <b>${usd(cur)}</b>. ${d>25?`The top plan here would save you about <b class="save">${usd(d)} a year</b>.`:'You may already have a good deal; the top plan here is about the same.'} <span class="note">Bills include taxes and fees, so this is a rough comparison.</span></p>`})():''}
  ${reveal}
  <div class="utilpick"><label for="tdu">Your utility</label><select id="tdu">${(u.tdus.length>1?u.tdus:[TDU]).concat(Object.keys(TDUN).filter(k=>!(u.tdus.length>1?u.tdus:[TDU]).includes(k))).map(k=>`<option value="${k}"${k===TDU?' selected':''}>${TDUN[k]}</option>`).join('')}</select><span class="note">${u.tdus.length>1?'Your zip is split between utilities. Pick the one printed on your bill.':'Based on your zip. It\'s also printed on your bill.'}</span></div>
- <div class="filt" role="group" aria-label="Which plans">${FILTERS.map(([k,l,f])=>`<button type="button" data-f="${k}" aria-pressed="${filt===k}">${l}<span class="n">${PLANS.filter(p=>(p.tdu||'oncor')===TDU).filter(f).length}</span></button>`).join('')}<span>${filt==='long'?'Price locked for a year or more.':'Short-term and variable prices can change after the first months. Costs assume today\'s price holds.'}</span></div>
+ <div class="filt" role="group" aria-label="Which plans">${FILTERS.map(([k,l,f])=>`<button type="button" data-f="${k}" aria-pressed="${filt===k}">${l}<span class="n">${PLANS.filter(p=>(p.tdu||'oncor')===TDU).filter(f).length}</span></button>`).join('')}<span>${{fixed:'Variable-rate plans are hidden, since their price can change any month.',long:'Price locked for a year or more.',short:'These prices are only locked for a few months, then usually rise.',var:'Variable prices can change any month. Costs assume today\'s price holds.',all:'Includes variable and short-term plans. Costs assume today\'s price holds.'}[filt]}</span></div>
  <div class="feat"><span>Featured plan spot</span><span>Empty in the prototype · always labeled, never changes the ranking</span></div>
  <div class="cards">${list.map((r,i)=>{const pl=r.pl,mm=Math.max(...r.m);return `<article class="plan${i===0?' best':''}">
   <div class="rank">${i+1}</div>
