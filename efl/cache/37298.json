@@ -1,0 +1,4 @@
+{
+ "url": "https://octopusenergy.com/efl?productId=OCTO-SIMPLE-6&serviceProvider=LPL&loadZone=LZ_WEST",
+ "fetch_error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

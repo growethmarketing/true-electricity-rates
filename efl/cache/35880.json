@@ -1,0 +1,14 @@
+{
+ "url": "https://eflviewer.frontierutilities.com/eflviewer.aspx?lang=EN&prodcode=FPOWSVR12&tdspcode=AEP_CENT",
+ "text": "\r\n\r\n \r\n\r\n \r\n \r\n\r\n \r\n \r\n \r\n \r\n \r\n \r\n\r\n \r\n\r\n \r\n \r\n \r\n \r\n \r\n \r\n \r\n \r\n",
+ "fields": {
+  "energy_tiers": [],
+  "base_monthly": null,
+  "tdu_cents_per_kwh": null,
+  "tdu_monthly": null,
+  "credits": [],
+  "min_usage_fee": null,
+  "time_of_use": null,
+  "catch": "No EFL text was included after the 'EFL TEXT:' line, so no plan details could be extracted."
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "url": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBBUC_CTP_NA_NA_RES_F125M_SD0_T12_NEW",
+ "text": "                                                 ELECTRICITY FACTS LABEL (EFL)\n                                                 AP GAS & ELECTRIC (TX), LLC (APG&E)\n                                                           SimpleSaver 12\n                                                             CenterPoint\n                                                             2026-12-18\n             Average Monthly Usage                    500 kWh                     1,000 kWh                    2,000 kWh\n             Average Price in \u00a2 per kWh                 19.3 \u00a2                       6.3 \u00a2                       12.3 \u00a2\n            This price disclosure is based on the following components:\n\n            1) Energy Rate (\u00a2) per kWh: 11.749\u00a2        Energy Rate is listed as \u201cContract Price\u201d on Schedule A\n            2) Base Charge ($) per month: $0.00\n            3) Energy Delivery Charges: 6.56110\u00a2 per kWh and $4.90 per month\n            4) $125 credit when usage is >= 1,000 kWh in a billing cycle\n\nElectricity TDSP Delivery Charges include all recurring charges from TDU passed through without mark-up. This price\n  Price     disclosure is an example based on average prices - your average price for electricity service will vary according\n            to your usage. The price you pay each month will consist of the Energy Rate (Contract Price), Base Charge and\n            TDSP Energy Delivery Charges. The average price per kWh includes the PUC Assessment. Prices are\n            exclusive of state and local sales taxes, the Gross Receipts Reimbursement, and any other nonrecurring\n            charges.\n\n\n\n\nOther Key\nTerms and See Terms of Service for a full listing of fees, deposit policy, and other terms.\nQuestions\n          Type of Product                                      Fixed Rate\n          Contract Term                                        12 months\n                                                                   Yes; $150.00\n             Do I have a termination fee or any fee\n             associated with terminating service?\n\n             Can my price change during the contract period? Yes \u2013 See below.\n                                                                   Your price may change only to reflect actual changes in\n                                                                   TDSP charges, changes to the Electric Reliability Council of\n                                                                   Texas or Texas Regional Entity administrative fees charged\n           If my price can change, how will it change              to loads, or changes resulting from federal, state or local laws\nDisclosure and by how much?\n                                                                   or regulatory actions that impose new or modified fees or\n  Chart\n                                                                   costs on us that are beyond our control.\n\n\n                                                                   For more information, please refer to the following sections\n             What other fees may I be charged?                     within your Terms of Service: 7, 8, 11-14.\n\n             Is this a pre-pay or pay-in-advance product?          No.\n             Does APG&E purchase excess distributed\n                                                                   No.\n             renewable generation?\n             Renewable Content                               This product is 5.85 % renewable.\n             The statewide average for renewable content is: 37.2 %\n Customer Service Hours (CST):                                     Website: www.apge.com\n Mon-Thu 8am-7pm; Fri 8am-5pm; Sat 9am-1pm                         Address: 6161 Savoy Drive, Suite 700, Houston, TX 77036\n Phone: 1-877-544-4857 (toll free)                                 Office Hours: 8am - 5pm Mon-Fri CST\n E-mail: customer@apge.com                                         PUCT License: #10105\n\n\n  Ph. 1-877-544-4857 / PUCT License #10105   |                   EFL                    |              RESFIXEN73.376\n\f",
+ "fields": {
+  "energy_tiers": [
+   {
+    "from_kwh": 0,
+    "to_kwh": null,
+    "cents": 11.749
+   }
+  ],
+  "base_monthly": 0,
+  "tdu_cents_per_kwh": 6.5611,
+  "tdu_monthly": 4.9,
+  "credits": [
+   {
+    "min_kwh": 1000,
+    "max_kwh": null,
+    "amount": 125
+   }
+  ],
+  "min_usage_fee": null,
+  "time_of_use": false,
+  "catch": "The $125 credit only applies when usage is at least 1,000 kWh in a billing cycle, and early termination costs $150."
+ }
+}
