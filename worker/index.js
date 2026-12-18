@@ -101,6 +101,11 @@ async function go(request, env, ctx, id) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // One address for Google: send www and the old workers.dev link to trueelectricityrates.com
+    if (url.hostname === "www.trueelectricityrates.com" || url.hostname.endsWith(".workers.dev")) {
+      url.hostname = "trueelectricityrates.com";
+      return Response.redirect(url.toString(), 301);
+    }
     const m = url.pathname.match(/^\/go\/([\w-]+)$/);
     if (m) return go(request, env, ctx, m[1]);
     if (url.pathname === "/api/read-bill") {
