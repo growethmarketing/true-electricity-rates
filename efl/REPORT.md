@@ -1,10 +1,10 @@
 # Fact sheet check
-2026-12-18 18:24 UTC · 877 plans in, 875 shown
+2026-12-18 18:51 UTC · 877 plans in, 876 shown
 
-- verified: 669
+- verified: 672
 - no fact sheet: 135
-- mismatch: 56
-- not read yet: 17
+- mismatch: 59
+- not read yet: 11
 
 Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611¢ + $4.9, lpl 6.008¢ + $2.5, oncor 6.8673¢ + $4.06, tnmp 7.771¢ + $7.56
 
@@ -30,9 +30,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Atlantex Power | Luminous 6 | verified |
 | aepc | BKV Energy | Daisy 12 | verified |
 | aepc | BKV Energy | Daisy 13 | verified |
-| aepc | BKV Energy | Daisy 18 | verified |
+| aepc | BKV Energy | Daisy 18 | mismatch |
 | aepc | BKV Energy | Daisy 24 | verified |
-| aepc | BKV Energy | Daisy 4 | verified |
+| aepc | BKV Energy | Daisy 4 | mismatch |
 | aepc | Budget Power | No Gimmicks 12 | verified |
 | aepc | Budget Power | No Gimmicks 18 | verified |
 | aepc | Budget Power | No Gimmicks 24 | verified |
@@ -133,7 +133,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Rhythm | Digital Choice 3 | verified |
 | aepc | Rhythm | Digital Choice 36 | verified |
 | aepc | Rhythm | Digital Choice 6 | verified |
-| aepc | Smartenergy Holdings | SmartGreen 12 $200 Bill Credit | not read yet |
+| aepc | Smartenergy Holdings | SmartGreen 12 $200 Bill Credit | mismatch |
 | aepc | Smartenergy Holdings | SmartGreen 24 $200 Bill Credit | verified |
 | aepc | Smartenergy Holdings | SmartGreen 3 | verified |
 | aepc | Smartenergy Holdings | SmartGreen 9 $200 Bill Credit | mismatch |
@@ -184,9 +184,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Atlantex Power | Luminous 6 | verified |
 | aepn | BKV Energy | Daisy 12 | verified |
 | aepn | BKV Energy | Daisy 13 | verified |
-| aepn | BKV Energy | Daisy 18 | verified |
+| aepn | BKV Energy | Daisy 18 | mismatch |
 | aepn | BKV Energy | Daisy 24 | verified |
-| aepn | BKV Energy | Daisy 6 | verified |
+| aepn | BKV Energy | Daisy 6 | mismatch |
 | aepn | Budget Power | No Gimmicks 12 | verified |
 | aepn | Budget Power | No Gimmicks 18 | verified |
 | aepn | Budget Power | No Gimmicks 24 | verified |
@@ -295,7 +295,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Southern Federal Power | SoFed Digital Saver Plus - 12 | verified |
 | aepn | Southern Federal Power | SoFed Easy Out Fixed - 6 | verified |
 | aepn | Southern Federal Power | SoFed Try Us Out - 3 | verified |
-| aepn | Southern Federal Power | Variable Advantage | not read yet |
+| aepn | Southern Federal Power | Variable Advantage | verified |
 | aepn | Spark Energy | Choose 12 | no fact sheet |
 | aepn | Spark Energy | Choose 15 | no fact sheet |
 | aepn | Spark Energy | Choose 3 | no fact sheet |
@@ -308,7 +308,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Tara Energy | Value Choice - 12 | no fact sheet |
 | aepn | Texans Choice Power | Choose 12 | verified |
 | aepn | Texans Choice Power | Choose 6 | verified |
-| aepn | Texans Choice Power | Texas Instant 12 | not read yet · dropped (tricky, unverified) |
+| aepn | Texans Choice Power | Texas Instant 12 | verified |
 | aepn | Think Energy | Think Clean 12 | verified |
 | aepn | Think Energy | Think Clean 24 | verified |
 | aepn | Trieagle Energy | Simple Savings 12 | verified |
@@ -337,9 +337,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Atlantex Power | Luminous 6 | verified |
 | cnp | BKV Energy | Daisy 12 | mismatch |
 | cnp | BKV Energy | Daisy 13 | mismatch |
-| cnp | BKV Energy | Daisy 18 | mismatch |
+| cnp | BKV Energy | Daisy 18 | verified |
 | cnp | BKV Energy | Daisy 24 | mismatch |
-| cnp | BKV Energy | Daisy 4 | mismatch |
+| cnp | BKV Energy | Daisy 4 | verified |
 | cnp | Budget Power | No Gimmicks 12 | verified |
 | cnp | Budget Power | No Gimmicks 18 | verified |
 | cnp | Budget Power | No Gimmicks 24 | verified |
@@ -421,9 +421,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Ranchero Power | No Contract Advantage | verified |
 | cnp | Ranchero Power | Ranchero Cheapskate - 3 | verified |
 | cnp | Ranchero Power | Ranchero Fixed Prime - 48 | verified |
-| cnp | Ranchero Power | Ranchero No Worries - 6 | not read yet |
+| cnp | Ranchero Power | Ranchero No Worries - 6 | verified |
 | cnp | Ranchero Power | Ranchero Smart & Fixed - 12 | verified |
-| cnp | Ranchero Power | Smart & Fixed - 36 | not read yet |
+| cnp | Ranchero Power | Smart & Fixed - 36 | verified |
 | cnp | Reliant | Reliant Power On 12 Plan | verified |
 | cnp | Reliant | Reliant Power On 13 | verified |
 | cnp | Reliant | Reliant Power On 18 | verified |
@@ -496,7 +496,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | lpl | Atlantex Power | Luminous 6 | verified |
 | lpl | BKV Energy | Daisy 12 | mismatch |
 | lpl | BKV Energy | Daisy 13 | mismatch |
-| lpl | BKV Energy | Daisy 18 | mismatch |
+| lpl | BKV Energy | Daisy 18 | verified |
 | lpl | BKV Energy | Daisy 24 | mismatch |
 | lpl | BKV Energy | Daisy 6 | mismatch |
 | lpl | Champion Energy Services | Champ Saver-12 | verified |
@@ -593,9 +593,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Atlantex Power | Luminous 6 | verified |
 | oncor | BKV Energy | Daisy 12 | verified |
 | oncor | BKV Energy | Daisy 13 | verified |
-| oncor | BKV Energy | Daisy 18 | verified |
+| oncor | BKV Energy | Daisy 18 | mismatch |
 | oncor | BKV Energy | Daisy 24 | verified |
-| oncor | BKV Energy | Daisy 6 | verified |
+| oncor | BKV Energy | Daisy 6 | mismatch |
 | oncor | Budget Power | No Gimmicks 12 | verified |
 | oncor | Budget Power | No Gimmicks 18 | verified |
 | oncor | Budget Power | No Gimmicks 24 | verified |
@@ -753,9 +753,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Atlantex Power | Luminous 6 | verified |
 | tnmp | BKV Energy | Daisy 12 | mismatch |
 | tnmp | BKV Energy | Daisy 13 | mismatch |
-| tnmp | BKV Energy | Daisy 18 | mismatch |
+| tnmp | BKV Energy | Daisy 18 | verified |
 | tnmp | BKV Energy | Daisy 24 | mismatch |
-| tnmp | BKV Energy | Daisy 4 | mismatch |
+| tnmp | BKV Energy | Daisy 4 | verified |
 | tnmp | Budget Power | No Gimmicks 12 | verified |
 | tnmp | Budget Power | No Gimmicks 18 | verified |
 | tnmp | Budget Power | No Gimmicks 24 | verified |
@@ -831,7 +831,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Payless Power | PTC 12 Month - Postpaid | verified |
 | tnmp | Payless Power | PTC 3 Month - Postpaid | verified |
 | tnmp | Payless Power | PTC 6 Month - Postpaid | verified |
-| tnmp | Ranchero Power | No Contract Advantage | not read yet |
+| tnmp | Ranchero Power | No Contract Advantage | mismatch |
 | tnmp | Ranchero Power | Ranchero Cheapskate - 3 | mismatch |
 | tnmp | Ranchero Power | Ranchero Fixed Prime - 48 | mismatch |
 | tnmp | Ranchero Power | Ranchero No Worries - 6 | mismatch |
