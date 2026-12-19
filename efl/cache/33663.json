@@ -1,4 +1,16 @@
 {
  "url": "https://neccoopenergy.com/wp-content/uploads/2026/11/EFL-12-1-26-RESIDENTIAL-LUBBOCK.pdf",
- "fetch_error": "RemoteDisconnected: Remote end closed connection without response"
+ "fetch_error": "RemoteDisconnected: Remote end closed connection without response",
+ "text": " ",
+ "fields": {
+  "error": "No EFL text was provided after 'EFL TEXT:'. Please paste the label text to extract the fields.",
+  "energy_tiers": [],
+  "base_monthly": null,
+  "tdu_cents_per_kwh": null,
+  "tdu_monthly": null,
+  "credits": [],
+  "min_usage_fee": null,
+  "time_of_use": null,
+  "catch": ""
+ }
 }

@@ -1,4 +1,15 @@
 {
  "url": "https://neccoopenergy.com/wp-content/uploads/2026/11/EFL-12-1-26-RESIDENTIAL-AEP-North.pdf",
- "fetch_error": "RemoteDisconnected: Remote end closed connection without response"
+ "fetch_error": "RemoteDisconnected: Remote end closed connection without response",
+ "text": " ",
+ "fields": {
+  "energy_tiers": [],
+  "base_monthly": 0,
+  "tdu_cents_per_kwh": 0,
+  "tdu_monthly": 0,
+  "credits": [],
+  "min_usage_fee": null,
+  "time_of_use": false,
+  "catch": "No EFL text was included after 'EFL TEXT:', so no plan terms could be extracted; please paste the label text and resubmit."
+ }
 }
