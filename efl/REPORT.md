@@ -1,10 +1,10 @@
 # Fact sheet check
-2026-12-18 22:02 UTC · 877 plans in, 877 shown
+2026-12-19 01:06 UTC · 877 plans in, 877 shown
 
 - verified: 661
 - no fact sheet: 135
-- mismatch: 73
-- not read yet: 8
+- mismatch: 75
+- not read yet: 6
 
 Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611¢ + $4.9, lpl 6.008¢ + $2.5, oncor 6.8673¢ + $4.06, tnmp 7.771¢ + $7.56
 
@@ -551,8 +551,8 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | lpl | Reliant | Reliant Power On 18 | verified |
 | lpl | Reliant | Reliant Power On 7 Plan | verified |
 | lpl | Reliant | Reliant Power on 24 Plan | verified |
-| lpl | Southern Federal Power | SoFed Better Rate - 18 | not read yet |
-| lpl | Southern Federal Power | SoFed Better Rate - 36 | not read yet |
+| lpl | Southern Federal Power | SoFed Better Rate - 18 | mismatch |
+| lpl | Southern Federal Power | SoFed Better Rate - 36 | mismatch |
 | lpl | Southern Federal Power | SoFed Digital Saver Plus - 12 | mismatch |
 | lpl | Southern Federal Power | SoFed Easy Out Fixed - 6 | mismatch |
 | lpl | Southern Federal Power | SoFed Try Us Out - 3 | not read yet |
