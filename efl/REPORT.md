@@ -1,10 +1,10 @@
 # Fact sheet check
-2026-12-20 05:43 UTC · 877 plans in, 877 shown
+2026-12-20 13:01 UTC · 877 plans in, 877 shown
 
 - verified: 661
 - no fact sheet: 135
-- mismatch: 75
-- not read yet: 6
+- mismatch: 76
+- not read yet: 5
 
 Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611¢ + $4.9, lpl 6.008¢ + $2.5, oncor 6.8673¢ + $4.06, tnmp 7.771¢ + $7.56
 
@@ -668,7 +668,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | NEC Co-op Energy | Residential Electricity... Plain and simple. | mismatch |
 | oncor | Octopus Energy | Octo Simple 12 | not read yet |
 | oncor | Octopus Energy | Octo Simple 14 | not read yet |
-| oncor | Octopus Energy | Octo Simple 18 | not read yet |
+| oncor | Octopus Energy | Octo Simple 18 | mismatch |
 | oncor | Octopus Energy | Octo Simple 3 | not read yet |
 | oncor | Octopus Energy | Octo Simple 6 | not read yet |
 | oncor | Payless Power | PTC 12 Month - Postpaid | verified |
