@@ -95,12 +95,94 @@ for code, u in U.items():
 <section class="band"><div class="wrap faq"><h2>{e(u["name"])} questions</h2>{fq}</div></section>
 <section class="band alt"><div class="wrap"><h2>Other Texas utility areas</h2><div class="others">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for k, v in allu if k != code)}</div></div></section>
 </main>
-<footer class="band"><div class="wrap"><p><b>True Electricity Rates</b></p><p>Plans and prices from Power to Choose, refreshed every 3 hours. Costs include {e(u["name"])} delivery charges and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p></div></footer>
+<footer class="band"><div class="wrap"><p><b>True Electricity Rates</b> · <a href="/texas-electricity-rate-report/">Texas Advertised Rate Report</a></p><p>Plans and prices from Power to Choose, refreshed every 3 hours. Costs include {e(u["name"])} delivery charges and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p></div></footer>
 </body></html>'''
     os.makedirs(os.path.join(OUT, u["slug"]), exist_ok=True)
     open(os.path.join(OUT, u["slug"], "index.html"), "w").write(page)
     urls.append(f"{SITE}/{u['slug']}/")
     print(u["name"], len(plans), "plans; lowest advertised ranks", ai)
+# ---------- Texas Advertised Rate Report: one data page reporters can cite, rebuilt with every refresh ----------
+def build_report():
+    slug = "texas-electricity-rate-report"
+    real = lambda p, k: bill(p, k) / k * 100
+    has_cr = lambda p: bool((p.get("e") or {}).get("credits") or p.get("cr"))
+    fx = [p for p in PLANS if p["rt"] == "Fixed" and p["t"] >= 12]
+    if not fx: return
+    top20 = sorted(fx, key=lambda p: p["p"][1])[:20]
+    n_cr20 = sum(1 for p in top20 if has_cr(p))
+    n_30 = sum(1 for p in top20 if real(p, 500) >= 1.3 * p["p"][1])
+    mult = sorted(real(p, 500) / p["p"][1] for p in top20)[len(top20) // 2]
+    apt = months(450, 900); avg = months(850, 1800)
+    rows, csv, apt_ranks, extras = [], ["utility,fixed_12mo_plans,lowest_advertised_plan,provider,advertised_cents_1000kwh,real_cents_500kwh,real_cents_2000kwh,apartment_rank,apartment_extra_per_year,best_apartment_plan,best_apartment_provider,average_home_rank"], [], []
+    for code, u in U.items():
+        f = [p for p in fx if p.get("tdu", "oncor") == code]
+        if not f: continue
+        adv = min(f, key=lambda p: p["p"][1])
+        ra = sorted(f, key=lambda p: yearly(p, apt)); rv = sorted(f, key=lambda p: yearly(p, avg))
+        ar, ex, vr = ra.index(adv) + 1, yearly(adv, apt) - yearly(ra[0], apt), rv.index(adv) + 1
+        apt_ranks.append((ar, len(f))); extras.append(ex)
+        rows.append(f'<tr><td><a href="/{u["slug"]}/">{e(u["name"])}</a></td><td>{e(adv["n"])}<small>{e(adv["rep"])}</small></td><td>{adv["p"][1]:.1f}¢</td>'
+                    f'<td class="hot">{real(adv, 500):.1f}¢</td><td>#{ar} of {len(f)}</td><td class="hot">{usd(ex)}</td><td>#{vr} of {len(f)}</td></tr>')
+        csv.append(",".join(['"%s"' % x.replace('"', "'") if isinstance(x, str) else str(x) for x in
+                    [u["name"], len(f), adv["n"], adv["rep"], round(adv["p"][1], 1), round(real(adv, 500), 1), round(real(adv, 2000), 1), ar, round(ex), ra[0]["n"], ra[0]["rep"], vr]]))
+    lead = top20[0]; cr_list = (lead.get("e") or {}).get("credits") or [{"min_kwh": m, "amount": a} for m, a in (lead.get("cr") or [])]
+    cliff = None
+    if cr_list:
+        th = int(min(c["min_kwh"] for c in cr_list if c["amount"] > 0))
+        cliff = (th, bill(lead, th - 1), bill(lead, th))
+    lo_ex, hi_ex = min(extras), max(extras)
+    worst_rank = max(apt_ranks, key=lambda x: x[0] / x[1])
+    h1 = f"The ${round(cliff[1] - cliff[2])} kilowatt-hour: what Texas's cheapest-looking electricity plans really cost" if cliff else "What Texas's cheapest-looking electricity plans really cost"
+    stats = [
+        (f"{n_cr20} of 20", "of the cheapest advertised fixed-rate plans get their low price from a bill credit"),
+        (f"{mult:.1f}×", "their advertised price per kWh, for a home using 500 kWh in a month (median of the 20)"),
+        (f"#{worst_rank[0]} of {worst_rank[1]}", "where the lowest advertised plan can rank for a small apartment"),
+        (f"{usd(lo_ex)}–{usd(hi_ex)}", "a year more than the best plan for that apartment, depending on the utility area"),
+    ]
+    sx = "".join(f'<div><b>{a}</b><span>{e(b)}</span></div>' for a, b in stats)
+    cl = (f'<p>Take <b>{e(lead["n"])}</b> from {e(lead["rep"])}, the lowest advertised fixed-rate plan in Texas today at {lead["p"][1]:.1f}¢ per kWh. '
+          f'Use {cliff[0]:,} kWh in a month and the bill is about <b>{usd(cliff[2])}</b>. Use {cliff[0] - 1:,} kWh, one less, and it is about <b>{usd(cliff[1])}</b>. '
+          f'The credit is all or nothing.</p>') if cliff else ""
+    title = f"Texas Electricity Advertised Rate Report ({now:%B %Y})"
+    desc = f"{n_cr20} of the 20 cheapest advertised Texas electricity plans depend on a bill credit. For a small apartment they cost {mult:.1f}× their advertised rate. Data updated {stamp}."
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Dataset", "name": title, "description": desc, "url": f"{SITE}/{slug}/",
+                     "dateModified": now.date().isoformat(), "creator": {"@type": "Organization", "name": "True Electricity Rates", "url": SITE},
+                     "isBasedOn": "https://www.powertochoose.org/", "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{SITE}/{slug}/data.csv"}})
+    page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}/{slug}/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css"><script type="application/ld+json">{ld}</script>
+<style>.rt{{width:100%;border-collapse:collapse;font-size:15px;margin:18px 0}}.rt th,.rt td{{text-align:left;padding:10px 8px;border-bottom:1px solid #e3e8ef;vertical-align:top}}.rt th{{font-size:13px;color:#5b6b80;font-weight:600}}.rt small{{display:block;color:#5b6b80}}.rt .hot{{color:#d6336c;font-weight:700}}.tw{{overflow-x:auto}}.cite{{background:#f4f7fb;border-left:4px solid #1668d9;padding:14px 16px;border-radius:6px}}.prose p,.prose li{{max-width:720px;line-height:1.6}}</style></head><body>
+<header class="band"><div class="wrap"><div class="top"><a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ffc933"/><path d="M16.5 5 8 17h6l-1.5 8L22 13h-6.2z" fill="#0f2d52"/></svg>True Electricity Rates</a><nav><a href="/">Find my plan</a></nav></div>
+<p class="note" style="color:#ffc933;font-weight:700;margin:0">Texas Advertised Rate Report · updated {stamp}</p>
+<h1>{e(h1)}</h1>
+<p class="lede">Power to Choose ranks plans by their price at exactly 1,000 kWh a month. We priced all {len(fx)} fixed-rate plans of 12 months or more at real Texas usage. The cheapest-looking plans are a great deal for some homes and one of the worst for others.</p>
+<div class="facts">{sx}</div></div></header>
+<main>
+<section class="band"><div class="wrap prose"><h2>The bill-credit cliff</h2>
+<p>Most of the lowest advertised prices come from a bill credit: a flat discount that only kicks in once you use a set amount of power, usually 1,000 kWh. Because Power to Choose shows the price at exactly 1,000 kWh, those plans land at the top of the list.</p>{cl}
+<p>Bigger homes that stay above the line every month do well on these plans. Apartments and small homes rarely reach 1,000 kWh, so they pay the full price month after month.</p></div></section>
+<section class="band alt"><div class="wrap"><h2>By utility area</h2><p class="sub">The lowest advertised fixed-rate plan in each area, what it really costs a small apartment (450–900 kWh a month), and how it ranks for an average home (850–1,800 kWh).</p>
+<div class="tw"><table class="rt"><thead><tr><th>Utility area</th><th>Lowest advertised plan</th><th>Advertised</th><th>Real price at 500 kWh</th><th>Apartment rank</th><th>Extra per year, apartment</th><th>Average home rank</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<p class="note"><a href="/{slug}/data.csv">Download this table (CSV)</a></p></div></section>
+<section class="band"><div class="wrap prose"><h2>How we did this</h2><ul>
+<li>Plans and prices come from the public Power to Choose export, refreshed every 3 hours. This page rebuilds itself each time.</li>
+<li>We read each plan's Electricity Facts Label (the provider's official price sheet) to get its energy charges, base fees, bill credits and delivery charges, and checked our math against the prices Power to Choose publishes at 500, 1,000 and 2,000 kWh.</li>
+<li>Yearly costs use a Texas seasonal pattern between a mild month and a hot month. Prices include delivery charges and exclude taxes.</li>
+<li>Only fixed-rate, English-language residential plans of 12 months or more are included. Prepaid and time-of-use plans are left out.</li></ul>
+<div class="cite"><b>Citing this report:</b> Source: True Electricity Rates analysis of Power to Choose data, {stamp}. {SITE}/{slug}/</div>
+<p style="margin-top:22px"><a class="cta" href="/">See where every plan ranks for your own usage →</a></p></div></section>
+<section class="band alt"><div class="wrap"><h2>Utility areas</h2><div class="others">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for k, v in allu)}</div></div></section>
+</main>
+<footer class="band"><div class="wrap"><p><b>True Electricity Rates</b></p><p>Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p></div></footer>
+</body></html>'''
+    os.makedirs(os.path.join(OUT, slug), exist_ok=True)
+    open(os.path.join(OUT, slug, "index.html"), "w").write(page)
+    open(os.path.join(OUT, slug, "data.csv"), "w").write("\n".join(csv) + "\n")
+    urls.append(f"{SITE}/{slug}/")
+    print("Report:", n_cr20, "of top 20 use credits;", f"{mult:.1f}x at 500 kWh; cliff", cliff and round(cliff[1] - cliff[2]))
+build_report()
+
 today = now.date().isoformat()
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{x}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq></url>\n" for x in urls) + "</urlset>\n")
