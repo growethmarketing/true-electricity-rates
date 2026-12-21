@@ -89,11 +89,23 @@ async function go(request, env, ctx, id) {
   const p = await planById(request, env, id).catch(() => null);
   if (!p || !/^https?:\/\//.test(p.enroll || "")) return Response.redirect(new URL("/", request.url).toString(), 302);
   const q = new URL(request.url).searchParams;
-  if (env.DB && !/bot|crawl|spider|preview/i.test(request.headers.get("user-agent") || "")) {
-    ctx.waitUntil(env.DB.prepare("INSERT INTO clicks (plan_id, provider, plan, tdu, rank, featured, country, referrer) VALUES (?,?,?,?,?,?,?,?)")
-      .bind(String(p.id), p.rep, p.n, p.tdu || "oncor", parseInt(q.get("r") || "0", 10) || null, q.get("f") === "1" ? 1 : 0,
-            (request.cf && request.cf.country) || null, (request.headers.get("referer") || "").slice(0, 200))
-      .run().catch(() => {}));
+  const ua = request.headers.get("user-agent") || "";
+  const ref = request.headers.get("referer") || "";
+  // Count only real shoppers: a browser that came from one of our own pages, not a crawler.
+  const fromUs = /^https:\/\/(www\.)?trueelectricityrates\.com\//.test(ref);
+  if (env.DB && fromUs && !/bot|crawl|spider|preview|headless/i.test(ua)) {
+    ctx.waitUntil((async () => {
+      // Anonymous visitor tag (hashed IP + browser + day; the IP itself is never stored) to drop bursts:
+      // a person clicks one Sign up button, a robot clicks them all in the same second.
+      const day = new Date().toISOString().slice(0, 10);
+      const raw = new TextEncoder().encode((request.headers.get("cf-connecting-ip") || "") + "|" + ua + "|" + day);
+      const vh = [...new Uint8Array(await crypto.subtle.digest("SHA-256", raw))].slice(0, 8).map(b => b.toString(16).padStart(2, "0")).join("");
+      const recent = await env.DB.prepare("SELECT count(*) AS n FROM clicks WHERE vh = ? AND ts > datetime('now', '-10 seconds')").bind(vh).first();
+      if (recent && recent.n > 0) return;
+      await env.DB.prepare("INSERT INTO clicks (plan_id, provider, plan, tdu, rank, featured, country, referrer, vh) VALUES (?,?,?,?,?,?,?,?,?)")
+        .bind(String(p.id), p.rep, p.n, p.tdu || "oncor", parseInt(q.get("r") || "0", 10) || null, q.get("f") === "1" ? 1 : 0,
+              (request.cf && request.cf.country) || null, ref.slice(0, 200), vh).run();
+    })().catch(() => {}));
   }
   return new Response(null, { status: 302, headers: { location: p.enroll, "cache-control": "no-store", "referrer-policy": "no-referrer-when-downgrade" } });
 }
