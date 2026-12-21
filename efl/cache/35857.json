@@ -2,5 +2,21 @@
  "url": "https://octopusenergy.com/efl/OCTO-SIMPLE-3-CENTERPOINT-LZ_HOUSTON-202612010000/",
  "fetch_error": "HTTPError: HTTP Error 429: Too Many Requests",
  "text": " (function () {\n try {\n var location = window.location;\n if (/^(\\/es)?\\/payments\\/broker\\/?$/.test(location.pathname) && location.hash.length > 1) {\n window.__brokerPaymentLinkToken = location.hash.slice(1);\n history.replaceState(history.state, \"\", location.pathname + location.search);\n }\n } catch (error) {}\n})(); \n html,\n body,\n #__next {\n height: 100%;\n min-height: 100%;\n }\n body {\n margin: 0;\n padding: 0;\n box-sizing: border-box;\n}\n img[src*=\"arttrk.com\"] {\n width: 1px !important;\n height: 1px !important;\n display: inline !important;\n }\n {\"props\":{\"pageProps\":{\"eflSnapshot\":{\"id\":\"147533\",\"loadZone\":\"LZ_HOUSTON\",\"serviceProvider\":\"CENTERPOINT\",\"version\":\"OCTO-SIMPLE-3-CENTERPOINT-LZ_HOUSTON-202612010000\",\"templateVersion\":\"v7\",\"activeFrom\":\"2026-12-01T06:00:00+00:00\",\"activeTo\":null,\"productCode\":\"OCTO-SIMPLE-3\",\"snapshotData\":{\"productDetails\":{\"name\":\"Octo Simple 3\",\"code\":\"OCTO-SIMPLE-3\",\"contractTerm\":3,\"cancellationFee\":\"15000\",\"generationCredit\":true,\"isPrepay\":false,\"basedOnTimeOfUse\":false,\"isMtmProduct\":false,\"isFixedRateProduct\":true},\"rates\":{\"energyCharge\":\"3.78060\",\"serviceProviderConsumptionRate\":\"6.56110\",\"serviceProviderStandingRate\":\"490.00000\",\"monthlySubscriptionFees\":\"0\",\"discountedRates\":null,\"ioDiscountedRates\":null,\"penaltyRates\":\"0\",\"usageDiscountAmount\":null},\"averagePrices\":{\"500_kwh\":\"10.32170\",\"1000_kwh\":\"10.33170\",\"2000_kwh\":\"10.33670\"},\"securitizationFee\":\"0.001960\",\"statewideRenewableAverage\":\"37.2\"}}},\"__N_SSP\":true},\"page\":\"/efl/[version]\",\"query\":{\"version\":\"OCTO-SIMPLE-3-CENTERPOINT-LZ_HOUSTON-202612010000\"},\"buildId\":\"4cOB4p0mCplfWrXUl8wOv\",\"isFallback\":false,\"isExperimentalCompile\":false,\"gssp\":true,\"locale\":\"en\",\"locales\":[\"en\",\"es\"],\"defaultLocale\":\"en\",\"scriptLoader\":[{\"type\":\"text/javascript\",\"src\":\"//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js\",\"async\":true,\"strategy\":\"afterInteractive\"},{\"src\":\"https://www.dwin1.com/67000.js\",\"type\":\"text/javascript\",\"defer\":\"defer\",\"strategy\":\"lazyOnload\"}]} ",
- "extract_error": "no JSON in reply: "
+ "extract_error": "no JSON in reply: ",
+ "fields": {
+  "energy_tiers": [
+   {
+    "from_kwh": 0,
+    "to_kwh": null,
+    "cents": 3.7806
+   }
+  ],
+  "base_monthly": 0,
+  "tdu_cents_per_kwh": 6.5611,
+  "tdu_monthly": 4.9,
+  "credits": [],
+  "min_usage_fee": null,
+  "time_of_use": false,
+  "catch": "This is a 3-month fixed-rate plan with a $150 cancellation fee, and the CenterPoint delivery charges of 6.5611 cents per kWh plus $4.90 per month are added on top of the energy rate."
+ }
 }
