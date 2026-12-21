@@ -1,9 +1,9 @@
 # Fact sheet check
-2026-12-21 20:59 UTC · 877 plans in, 877 shown
+2026-12-21 21:36 UTC · 877 plans in, 877 shown
 
-- verified: 644
+- verified: 643
 - no fact sheet: 135
-- mismatch: 93
+- mismatch: 94
 - not read yet: 5
 
 Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611¢ + $4.9, lpl 6.008¢ + $2.5, oncor 6.8673¢ + $4.06, tnmp 7.771¢ + $7.56
@@ -318,7 +318,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Veteran Energy | Basic 11 | verified |
 | aepn | Veteran Energy | Basic 12 | verified |
 | cnp | AP Gas & Electric | Simple Saver 3 | verified |
-| cnp | AP Gas & Electric | SimpleSaver 12 | verified |
+| cnp | AP Gas & Electric | SimpleSaver 12 | mismatch |
 | cnp | AP Gas & Electric | True Classic 14 | mismatch |
 | cnp | AP Gas & Electric | TrueClassic 12 | verified |
 | cnp | AP Gas & Electric | TrueClassic 24 | verified |
