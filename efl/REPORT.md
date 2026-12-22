@@ -1,10 +1,10 @@
 # Fact sheet check
-2026-12-22 19:52 UTC · 872 plans in, 872 shown
+2026-12-22 20:38 UTC · 877 plans in, 877 shown
 
-- verified: 616
+- verified: 613
 - no fact sheet: 135
-- mismatch: 116
-- not read yet: 5
+- mismatch: 123
+- not read yet: 6
 
 Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611¢ + $4.9, lpl 6.008¢ + $2.5, oncor 6.8673¢ + $4.06, tnmp 7.771¢ + $7.56
 
@@ -141,6 +141,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Southern Federal Power | SoFed Better Rate - 36 | verified |
 | aepc | Southern Federal Power | SoFed Digital Saver Plus - 12 | verified |
 | aepc | Southern Federal Power | SoFed Easy Out Fixed - 6 | verified |
+| aepc | Southern Federal Power | SoFed Try Us Out - 3 | verified |
 | aepc | Southern Federal Power | Variable Advantage | verified |
 | aepc | Spark Energy | Choose 12 | no fact sheet |
 | aepc | Spark Energy | Choose 15 | no fact sheet |
@@ -152,7 +153,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Tara Energy | Basics PTC - 36 | no fact sheet |
 | aepc | Tara Energy | Sustainable Home Bundle - 3 | verified |
 | aepc | Tara Energy | Value Choice - 12 | no fact sheet |
-| aepc | Texans Choice Power | Choose 12 | verified |
+| aepc | Texans Choice Power | Choose 12 | mismatch |
 | aepc | Texans Choice Power | Choose 6 | verified |
 | aepc | Texans Choice Power | Texas Instant 12 | verified |
 | aepc | Think Energy | Think Clean 12 | verified |
@@ -293,6 +294,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Southern Federal Power | SoFed Better Rate - 18 | verified |
 | aepn | Southern Federal Power | SoFed Digital Saver Plus - 12 | verified |
 | aepn | Southern Federal Power | SoFed Easy Out Fixed - 6 | verified |
+| aepn | Southern Federal Power | SoFed Try Us Out - 3 | verified |
 | aepn | Southern Federal Power | Variable Advantage | verified |
 | aepn | Spark Energy | Choose 12 | no fact sheet |
 | aepn | Spark Energy | Choose 15 | no fact sheet |
@@ -304,7 +306,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Tara Energy | Basics PTC - 36 | no fact sheet |
 | aepn | Tara Energy | Sustainable Home Bundle - 3 | mismatch |
 | aepn | Tara Energy | Value Choice - 12 | no fact sheet |
-| aepn | Texans Choice Power | Choose 12 | verified |
+| aepn | Texans Choice Power | Choose 12 | mismatch |
 | aepn | Texans Choice Power | Choose 6 | verified |
 | aepn | Texans Choice Power | Texas Instant 12 | verified |
 | aepn | Think Energy | Think Clean 12 | verified |
@@ -417,7 +419,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Payless Power | PTC 3 Month - Postpaid | verified |
 | cnp | Payless Power | PTC 6 Month - Postpaid | verified |
 | cnp | Ranchero Power | No Contract Advantage | verified |
-| cnp | Ranchero Power | Ranchero Cheapskate - 3 | verified |
+| cnp | Ranchero Power | Ranchero Cheapskate - 3 | not read yet |
 | cnp | Ranchero Power | Ranchero Fixed Prime - 48 | verified |
 | cnp | Ranchero Power | Ranchero No Worries - 6 | verified |
 | cnp | Ranchero Power | Ranchero Smart & Fixed - 12 | verified |
@@ -449,6 +451,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Southern Federal Power | SoFed Better Rate - 36 | verified |
 | cnp | Southern Federal Power | SoFed Digital Saver Plus - 12 | verified |
 | cnp | Southern Federal Power | SoFed Easy Out Fixed - 6 | verified |
+| cnp | Southern Federal Power | SoFed Try Us Out - 3 | verified |
 | cnp | Southern Federal Power | Variable Advantage | verified |
 | cnp | Spark Energy | Choose 12 | no fact sheet |
 | cnp | Spark Energy | Choose 15 | no fact sheet |
@@ -459,7 +462,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Tara Energy | Basics PTC - 36 | no fact sheet |
 | cnp | Tara Energy | Sustainable Home Bundle - 3 | verified |
 | cnp | Tara Energy | Value Choice - 12 | no fact sheet |
-| cnp | Texans Choice Power | Choose 12 | verified |
+| cnp | Texans Choice Power | Choose 12 | mismatch |
 | cnp | Texans Choice Power | Choose 6 | verified |
 | cnp | Texans Choice Power | Texas Instant 12 | verified |
 | cnp | Think Energy | Think Basic 3 | verified |
@@ -562,7 +565,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | lpl | Tara Energy | Basics PTC - 36 | no fact sheet |
 | lpl | Tara Energy | Sustainable Home Bundle - 3 | verified |
 | lpl | Tara Energy | Value Choice - 12 | no fact sheet |
-| lpl | Texans Choice Power | Choose 12 | verified |
+| lpl | Texans Choice Power | Choose 12 | mismatch |
 | lpl | Texans Choice Power | Choose 6 | verified |
 | lpl | Texans Choice Power | Texas Instant 12 | verified |
 | lpl | Think Energy | Think Clean 12 | verified |
@@ -704,6 +707,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Southern Federal Power | SoFed Better Rate - 36 | verified |
 | oncor | Southern Federal Power | SoFed Digital Saver Plus - 12 | verified |
 | oncor | Southern Federal Power | SoFed Easy Out Fixed - 6 | verified |
+| oncor | Southern Federal Power | SoFed Try Us Out - 3 | verified |
 | oncor | Southern Federal Power | Variable Advantage | verified |
 | oncor | Spark Energy | Choose 12 | no fact sheet |
 | oncor | Spark Energy | Choose 15 | no fact sheet |
@@ -715,7 +719,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Tara Energy | Basics PTC - 36 | no fact sheet |
 | oncor | Tara Energy | Sustainable Home Bundle - 3 | verified |
 | oncor | Tara Energy | Value Choice - 12 | no fact sheet |
-| oncor | Texans Choice Power | Choose 12 | verified |
+| oncor | Texans Choice Power | Choose 12 | mismatch |
 | oncor | Texans Choice Power | Choose 6 | verified |
 | oncor | Texans Choice Power | Texas Instant 12 | verified |
 | oncor | Think Energy | Think Basic 3 | verified |
@@ -860,6 +864,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Southern Federal Power | SoFed Better Rate - 36 | mismatch |
 | tnmp | Southern Federal Power | SoFed Digital Saver Plus - 12 | mismatch |
 | tnmp | Southern Federal Power | SoFed Easy Out Fixed - 6 | mismatch |
+| tnmp | Southern Federal Power | SoFed Try Us Out- 3 | mismatch |
 | tnmp | Southern Federal Power | Variable Advantage | mismatch |
 | tnmp | Spark Energy | Choose 12 | no fact sheet |
 | tnmp | Spark Energy | Choose 15 | no fact sheet |
@@ -871,7 +876,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Tara Energy | Basics PTC - 36 | no fact sheet |
 | tnmp | Tara Energy | Sustainable Home Bundle - 3 | mismatch |
 | tnmp | Tara Energy | Value Choice - 12 | no fact sheet |
-| tnmp | Texans Choice Power | Choose 12 | verified |
+| tnmp | Texans Choice Power | Choose 12 | mismatch |
 | tnmp | Texans Choice Power | Choose 6 | verified |
 | tnmp | Texans Choice Power | Texas Instant 12 | verified |
 | tnmp | Think Energy | Think Clean 12 | verified |
