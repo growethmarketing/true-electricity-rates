@@ -104,7 +104,7 @@ for code, u in U.items():
 {f'<section class="band"><div class="wrap"><h2>Cities</h2><p class="sub">Local plan rankings for cities {e(u["name"])} serves.</p><div class="others">{city_links(code)}</div></div></section>' if city_links(code) else ''}
 <section class="band alt"><div class="wrap"><h2>Other Texas utility areas</h2><div class="others">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for k, v in allu if k != code)}</div></div></section>
 </main>
-<footer class="band"><div class="wrap"><p><b>True Electricity Rates</b> · <a href="/texas-electricity-rate-report/">Texas Advertised Rate Report</a></p><p>Plans and prices from Power to Choose, refreshed every 3 hours. Costs include {e(u["name"])} delivery charges and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p></div></footer>
+<footer class="band"><div class="wrap"><p><b>True Electricity Rates</b> · <a href="/texas-electricity-rate-report/">Texas Advertised Rate Report</a> · <a href="/texas-bill-credit-electricity-plans/">Bill-credit plans guide</a></p><p>Plans and prices from Power to Choose, refreshed every 3 hours. Costs include {e(u["name"])} delivery charges and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p></div></footer>
 </body></html>'''
     os.makedirs(os.path.join(OUT, u["slug"]), exist_ok=True)
     open(os.path.join(OUT, u["slug"], "index.html"), "w").write(page)
@@ -142,7 +142,7 @@ for c in CITIES:
 <section class="band"><div class="wrap faq"><h2>{e(cn)} electricity questions</h2>{fq}</div></section>
 <section class="band alt"><div class="wrap"><h2>More local rates</h2><div class="others"><a href="/{u["slug"]}/">{e(u["name"])} area</a>{others}</div></div></section>
 </main>
-<footer class="band"><div class="wrap"><p><b>True Electricity Rates</b> · <a href="/texas-electricity-rate-report/">Texas Advertised Rate Report</a></p><p>Plans and prices from Power to Choose, refreshed every 3 hours. Costs include {e(u["name"])} delivery charges and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p></div></footer>
+<footer class="band"><div class="wrap"><p><b>True Electricity Rates</b> · <a href="/texas-electricity-rate-report/">Texas Advertised Rate Report</a> · <a href="/texas-bill-credit-electricity-plans/">Bill-credit plans guide</a></p><p>Plans and prices from Power to Choose, refreshed every 3 hours. Costs include {e(u["name"])} delivery charges and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p></div></footer>
 </body></html>'''
     os.makedirs(os.path.join(OUT, slug), exist_ok=True)
     open(os.path.join(OUT, slug, "index.html"), "w").write(page)
@@ -209,7 +209,7 @@ def build_report():
 <main>
 <section class="band"><div class="wrap prose"><h2>The bill-credit cliff</h2>
 <p>Most of the lowest advertised prices come from a bill credit: a flat discount that only kicks in once you use a set amount of power, usually 1,000 kWh. Because Power to Choose shows the price at exactly 1,000 kWh, those plans land at the top of the list.</p>{cl}
-<p>Bigger homes that stay above the line every month do well on these plans. Apartments and small homes rarely reach 1,000 kWh, so they pay the full price month after month.</p></div></section>
+<p>Bigger homes that stay above the line every month do well on these plans. Apartments and small homes rarely reach 1,000 kWh, so they pay the full price month after month. <a href="/texas-bill-credit-electricity-plans/">See who saves and who gets burned on bill-credit plans.</a></p></div></section>
 <section class="band alt"><div class="wrap"><h2>By utility area</h2><p class="sub">The lowest advertised fixed-rate plan in each area, what it really costs a small apartment (450–900 kWh a month), and how it ranks for an average home (850–1,800 kWh).</p>
 <div class="tw"><table class="rt"><thead><tr><th>Utility area</th><th>Lowest advertised plan</th><th>Advertised</th><th>Real price at 500 kWh</th><th>Apartment rank</th><th>Extra per year, apartment</th><th>Average home rank</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <p class="note"><a href="/{slug}/data.csv">Download this table (CSV)</a></p></div></section>
@@ -230,6 +230,92 @@ def build_report():
     urls.append(f"{SITE}/{slug}/")
     print("Report:", n_cr20, "of top 20 use credits;", f"{mult:.1f}x at 500 kWh; cliff", cliff and round(cliff[1] - cliff[2]))
 build_report()
+
+# ---------- Guide: bill-credit plans, who saves and who gets burned (all numbers live from plans.json) ----------
+def build_guide():
+    slug = "texas-bill-credit-electricity-plans"
+    real = lambda p, k: bill(p, k) / k * 100
+    crs = lambda p: (p.get("e") or {}).get("credits") or [{"min_kwh": m, "amount": a} for m, a in (p.get("cr") or [])]
+    fx = [p for p in PLANS if p["rt"] == "Fixed" and p["t"] >= 12]
+    cp = [p for p in fx if any(c["amount"] > 0 for c in crs(p))]
+    if not cp: return
+    seen, top = set(), []
+    for p in sorted(cp, key=lambda p: p["p"][1]):
+        if (p["rep"], p["n"]) in seen: continue
+        seen.add((p["rep"], p["n"])); top.append(p)
+        if len(top) == 8: break
+    lead = top[0]; th = int(min(c["min_kwh"] for c in crs(lead) if c["amount"] > 0)); amt = max(c["amount"] for c in crs(lead))
+    under, over = bill(lead, th - 1), bill(lead, th)
+    top20 = sorted(fx, key=lambda p: p["p"][1])[:20]; n20 = sum(1 for p in top20 if p in cp)
+    hot = lambda p, k: ' class="hot"' if real(p, k) >= 1.3 * p["p"][1] else ""
+    rows = "".join(f'<tr><td>{e(p["n"])}<small>{e(p["rep"])} · {e(U.get(p.get("tdu", "oncor"), {}).get("name", ""))}</small></td><td>{p["p"][1]:.1f}¢</td>'
+                   + "".join(f'<td{hot(p, k)}>{real(p, k):.1f}¢</td>' for k in (500, 750, th - 1, th, 2000)) + "</tr>" for p in top)
+    wrows, wins = [], {h[0]: [0, 0] for h in HOMES}
+    for code, u in U.items():
+        f = [p for p in fx if p.get("tdu", "oncor") == code]
+        fc, fn = [p for p in f if p in cp], [p for p in f if p not in cp]
+        if not fc or not fn: continue
+        cells = []
+        for label, lo, hi in HOMES:
+            use = months(lo, hi)
+            bc, bn = min(fc, key=lambda p: yearly(p, use)), min(fn, key=lambda p: yearly(p, use))
+            d = yearly(bn, use) - yearly(bc, use); w = wins[label]
+            if d > 0: w[0] += 1; cells.append(f'<td class="win">Credit plan, by {usd(d)}/yr<small>{e(bc["n"])}</small></td>')
+            else: w[1] += 1; cells.append(f'<td class="hot">No-credit plan, by {usd(-d)}/yr<small>{e(bn["n"])}</small></td>')
+        wrows.append(f'<tr><td><a href="/{u["slug"]}/">{e(u["name"])}</a></td>{"".join(cells)}</tr>')
+    na = len(wrows)
+    def say(label):
+        c, n = wins[label]
+        return "credit plans win in every area" if n == 0 else "no-credit plans win in every area" if c == 0 else f"credit plans win in {c} of {na} areas"
+    faq = [("What is a bill credit on an electricity plan?", f"It's a flat discount the provider takes off your bill only in months when you use at least a set amount of power. On the cheapest-looking plan in Texas today, that's ${amt:.0f} off once you hit {th:,} kWh. Miss the line by even 1 kWh and you get nothing."),
+           ("Why do bill-credit plans look so cheap on Power to Choose?", "Power to Choose sorts plans by their price at exactly 1,000 kWh a month, which is usually right where the credit kicks in. So the credit is baked into the headline number, even though many homes won't get it most months."),
+           ("Is a bill-credit plan a good idea for me?", f"It depends on your usage. Right now, for average homes {say('Average Texas home')}; for apartments and small homes {say('Apartment or small home')}; and for large homes {say('Large home')}. A credit pays off when you clear {th:,} kWh nearly every month but don't use so much that a lower per-kWh price wins anyway."),
+           ("How do I know if a plan has a bill credit?", "Open the plan's Electricity Facts Label and look for words like \"bill credit\" or \"usage credit.\" A faster tell: compare the 500 kWh and 1,000 kWh prices on Power to Choose. If the 500 kWh price is two or three times higher, there's almost certainly a credit.")]
+    fq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)
+    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+    title = f"Texas Bill-Credit Electricity Plans: Who Saves and Who Gets Burned ({now:%B %Y})"
+    desc = f"{n20} of the 20 cheapest-looking Texas electricity plans use a bill credit. See who actually saves, who pays 2-3x the advertised rate, and how to tell before you sign. Updated {stamp}."
+    stats = [(f"{n20} of 20", "cheapest advertised fixed plans rely on a bill credit"), (f"{len(cp)}", f"fixed 12+ month plans with a credit, out of {len(fx)}"),
+             (f"{usd(under - over)}", f"more on {lead['n']} at {th - 1:,} kWh than at {th:,} kWh"), (stamp, "numbers last updated")]
+    sx = "".join(f'<div><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in stats)
+    page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}/{slug}/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css"><script type="application/ld+json">{ld}</script>
+<style>.rt{{width:100%;border-collapse:collapse;font-size:15px;margin:18px 0}}.rt th,.rt td{{text-align:left;padding:10px 8px;border-bottom:1px solid #e3e8ef;vertical-align:top}}.rt th{{font-size:13px;color:#5b6b80;font-weight:600}}.rt small{{display:block;color:#5b6b80;font-weight:400}}.rt .hot{{color:#d6336c;font-weight:700}}.rt .win{{color:#1a7f37;font-weight:700}}.tw{{overflow-x:auto}}.prose p,.prose li{{max-width:720px;line-height:1.6}}</style></head><body>
+<header class="band"><div class="wrap"><div class="top"><a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ffc933"/><path d="M16.5 5 8 17h6l-1.5 8L22 13h-6.2z" fill="#0f2d52"/></svg>True Electricity Rates</a><nav><a href="/">Find my plan</a></nav></div>
+<p class="note" style="color:#ffc933;font-weight:700;margin:0">Guide · numbers update every 3 hours</p>
+<h1>Bill-credit electricity plans: who saves and who gets burned</h1>
+<p class="lede">Most of the cheapest-looking plans on Power to Choose get their low price from a bill credit. For some Texas homes that's a real deal. For others it's one of the most expensive plans on the list. Here's how to tell which one you are.</p>
+<div class="facts">{sx}</div></div></header>
+<main>
+<section class="band"><div class="wrap prose"><h2>How a bill credit works</h2>
+<p>A bill credit is a flat amount knocked off your bill, but only in months when you use at least a set amount of power. Take <b>{e(lead["n"])}</b> from {e(lead["rep"])}, the lowest advertised fixed-rate plan in Texas right now at {lead["p"][1]:.1f}¢ per kWh. It takes ${amt:.0f} off once you reach {th:,} kWh.</p>
+<p>Use {th:,} kWh in a month and the bill is about <b>{usd(over)}</b>. Use {th - 1:,} kWh, one less, and it's about <b>{usd(under)}</b>. Same house, same month, {usd(under - over)} difference. The credit is all or nothing.</p>
+<p>Power to Choose ranks plans by their price at exactly 1,000 kWh, right where most credits kick in. That's why these plans float to the top, even though plenty of homes won't earn the credit most months.</p></div></section>
+<section class="band alt"><div class="wrap"><h2>What the cheapest-looking credit plans really cost</h2><p class="sub">Real price per kWh at different monthly usage, delivery included, before taxes. Red means at least 30% above the advertised rate.</p>
+<div class="tw"><table class="rt"><thead><tr><th>Plan</th><th>Advertised</th><th>500 kWh</th><th>750 kWh</th><th>{th - 1:,} kWh</th><th>{th:,} kWh</th><th>2,000 kWh</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>
+<section class="band"><div class="wrap"><h2>Who saves and who gets burned</h2><p class="sub">For each utility area and home size: the best credit plan against the best plan without a credit, over a full year of Texas weather.</p>
+<div class="tw"><table class="rt"><thead><tr><th>Utility area</th><th>Apartment or small home<small>450–900 kWh a month</small></th><th>Average home<small>850–1,800 kWh a month</small></th><th>Large home<small>1,300–2,900 kWh a month</small></th></tr></thead><tbody>{"".join(wrows)}</tbody></table></div>
+<div class="prose"><p><b>Average homes:</b> right now {say("Average Texas home")}. These homes clear {th:,} kWh in most months, and a ${amt:.0f} credit is a big chunk of their bill.</p>
+<p><b>Apartments and small homes:</b> right now {say("Apartment or small home")}. In mild months they fall short of {th:,} kWh, pay the full higher energy rate, and never see the credit.</p>
+<p><b>Large homes:</b> right now {say("Large home")}. They always earn the credit, but at high usage a low price per kWh adds up to more than a flat ${amt:.0f}.</p></div></div></section>
+<section class="band alt"><div class="wrap prose"><h2>How to check before you sign</h2><ol>
+<li><b>Look at your last 12 bills,</b> not just one. Find your lowest month. That's the month that decides whether a credit plan works for you.</li>
+<li><b>Compare the 500 and 1,000 kWh prices</b> on Power to Choose. If the 500 kWh price is two or three times higher, the plan has a credit.</li>
+<li><b>Read the Electricity Facts Label</b> for "bill credit" or "usage credit" and the exact kWh it needs.</li>
+<li><b>Or skip the math:</b> <a href="/">enter your usage or snap a photo of your bill</a> and we'll rank every plan by what you'd actually pay.</li></ol></div></section>
+<section class="band"><div class="wrap faq"><h2>Bill-credit plan questions</h2>{fq}</div></section>
+<section class="band alt"><div class="wrap"><h2>Rates by utility area</h2><div class="others">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for k, v in allu)}<a href="/texas-electricity-rate-report/">Advertised Rate Report</a></div></div></section>
+</main>
+<footer class="band"><div class="wrap"><p><b>True Electricity Rates</b> · <a href="/texas-electricity-rate-report/">Texas Advertised Rate Report</a></p><p>Plans and prices from Power to Choose, refreshed every 3 hours. Costs include delivery charges and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p></div></footer>
+</body></html>'''
+    os.makedirs(os.path.join(OUT, slug), exist_ok=True)
+    open(os.path.join(OUT, slug, "index.html"), "w").write(page)
+    urls.append(f"{SITE}/{slug}/")
+    print("Guide:", len(cp), "credit plans;", {k: v for k, v in wins.items()})
+build_guide()
 
 today = now.date().isoformat()
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
