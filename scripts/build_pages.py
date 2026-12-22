@@ -17,6 +17,8 @@ U = {
    cities="League City, Texas City, Dickinson, Alvin, Pecos and Fort Stockton"),
  "lpl": dict(slug="lubbock-electricity-rates", name="Lubbock Power & Light", area="Lubbock", zip="79401", cities="Lubbock"),
 }
+_CJ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cities.json")
+CITIES = json.load(open(_CJ)) if os.path.exists(_CJ) else []
 ART = {"Apartment or small home": "an apartment or small home", "Average Texas home": "an average Texas home", "Large home": "a large home"}
 HOMES = [("Apartment or small home", 450, 900), ("Average Texas home", 850, 1800), ("Large home", 1300, 2900)]
 e = html.escape
@@ -43,6 +45,9 @@ now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-6)))
 stamp = now.strftime("%B %-d, %Y")
 urls = [SITE + "/"]
 allu = list(U.items())
+CTX = {}
+def city_links(code=None, skip=None):
+    return "".join(f'<a href="/{c["slug"]}/">{e(c["name"])}</a>' for c in CITIES if (code is None or c["tdu"] == code) and c["slug"] != skip)
 for code, u in U.items():
     plans = [p for p in PLANS if p.get("tdu", "oncor") == code]
     fixed12 = [p for p in plans if p["rt"] == "Fixed" and p["t"] >= 12]
@@ -73,6 +78,9 @@ for code, u in U.items():
            (f"Can I choose my electricity provider in {u['name']}'s area?", f"Yes. Homes served by {u['name']} can pick from {len(plans)} residential plans listed on Power to Choose today. Switching doesn't change who delivers your power."),
            (f"What are {u['name']}'s delivery charges?", dtext),
            ("Why is the advertised rate different from what I pay?", "Advertised rates assume you use exactly 1,000 kWh every month. Bill credits, base charges and tiers make your real price higher or lower depending on how much you actually use each month.")]
+    trap_sec = lambda place: f'<section class="band alt"><div class="wrap"><h2>The lowest advertised rate ranks #{ai} here</h2><p class="sub">For {ART[hlabel]} ({hlo:,}–{hhi:,} kWh a month) in {e(place)}, here is what the cheapest-looking plan really costs.</p>{trap}</div></section>' if trap else ''
+    CTX[code] = dict(cards=cards, trap_sec=trap_sec, n=len(plans), n12=len(fixed12), dl=dl, dtext=dtext,
+                     avg_best=sorted(fixed12, key=lambda p: yearly(p, months(850, 1800)))[0], avg_use=months(850, 1800))
     fq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)
     ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
@@ -91,8 +99,9 @@ for code, u in U.items():
 <main>
 <section class="band"><div class="wrap"><h2>Cheapest {e(u["name"])} plans by home size</h2><p class="sub">Fixed-rate plans of 12 months or more, ranked by average monthly cost over a full year of Texas weather, delivery included, before taxes.</p><div class="tabs">{"".join(cards)}</div>
 <p class="note">Ranks use a typical North Texas seasonal pattern between the mild and hot months shown. Your own bills will differ. <a href="/?zip={u["zip"]}&amp;tdu={code}">Enter your usage or snap your bill</a> for your exact ranking.</p></div></section>
-{f'<section class="band alt"><div class="wrap"><h2>The lowest advertised rate ranks #{ai} here</h2><p class="sub">For {ART[hlabel]} ({hlo:,}–{hhi:,} kWh a month) in {e(u["name"])}\'s area, here is what the cheapest-looking plan really costs.</p>{trap}</div></section>' if trap else ''}
+{trap_sec(u["name"] + "'s area")}
 <section class="band"><div class="wrap faq"><h2>{e(u["name"])} questions</h2>{fq}</div></section>
+{f'<section class="band"><div class="wrap"><h2>Cities</h2><p class="sub">Local plan rankings for cities {e(u["name"])} serves.</p><div class="others">{city_links(code)}</div></div></section>' if city_links(code) else ''}
 <section class="band alt"><div class="wrap"><h2>Other Texas utility areas</h2><div class="others">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for k, v in allu if k != code)}</div></div></section>
 </main>
 <footer class="band"><div class="wrap"><p><b>True Electricity Rates</b> · <a href="/texas-electricity-rate-report/">Texas Advertised Rate Report</a></p><p>Plans and prices from Power to Choose, refreshed every 3 hours. Costs include {e(u["name"])} delivery charges and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p></div></footer>
@@ -101,6 +110,45 @@ for code, u in U.items():
     open(os.path.join(OUT, u["slug"], "index.html"), "w").write(page)
     urls.append(f"{SITE}/{u['slug']}/")
     print(u["name"], len(plans), "plans; lowest advertised ranks", ai)
+# ---------- City pages: one per entry in scripts/cities.json, same live rankings as the city's utility page ----------
+for c in CITIES:
+    code = c["tdu"]; u = U[code]; x = CTX.get(code)
+    if not x: continue
+    cn = c["name"]; slug = c["slug"]; go = f'/?zip={c["zip"]}&amp;tdu={code}'
+    faq = [(f"Who delivers electricity in {cn}?", f"{u['name']} owns the poles and wires in {cn} and handles outages. You buy the electricity itself from a retail provider you choose, and switching providers doesn't change who delivers it."),
+           (f"Can I choose my electricity provider in {cn}?", f"Yes. {cn} is in Texas's competitive market, so you can pick from {x['n']} residential plans listed on Power to Choose for {u['name']}'s area today."),
+           (f"What is the cheapest electricity plan in {cn}?", f"It depends on how much power you use. Right now, for an average home using 850–1,800 kWh a month, the cheapest fixed plan of 12 months or more is {x['avg_best']['n']} from {x['avg_best']['rep']}, at about {usd(yearly(x['avg_best'], x['avg_use']) / 12)} a month over a full year. Smaller and larger homes get different winners, shown above."),
+           ("Why is the advertised rate different from what I pay?", "Advertised rates assume you use exactly 1,000 kWh every month. Bill credits, base charges and tiers make your real price higher or lower depending on how much you actually use each month.")]
+    fq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)
+    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+    title = f"{cn} Electricity Rates: Real Costs for Your Usage ({now:%B %Y})"
+    desc = f"Compare {x['n']} electricity plans in {cn} by what you'd actually pay at your usage, not the advertised 1,000 kWh rate. {u['name']} delivery included. Updated {stamp}."
+    others = city_links(skip=slug)
+    page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}/{slug}/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css"><script type="application/ld+json">{ld}</script></head><body>
+<header class="band"><div class="wrap"><div class="top"><a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ffc933"/><path d="M16.5 5 8 17h6l-1.5 8L22 13h-6.2z" fill="#0f2d52"/></svg>True Electricity Rates</a><nav><a href="/">Find my plan</a></nav></div>
+<h1>{e(title)}</h1>
+<p class="lede">{e(c["intro"])}</p>
+<a class="cta" href="{go}">See {e(cn)} plans for your exact usage →</a>
+<div class="facts"><div><b>{x["n"]}</b><span>residential plans</span></div><div><b>{x["n12"]}</b><span>fixed for 12+ months</span></div>{f'<div><b>{x["dl"][0]:.2f}¢ + ${x["dl"][1]:.2f}</b><span>{e(u["name"])} delivery per kWh + per month</span></div>' if x["dl"] else ''}<div><b>{stamp}</b><span>prices last updated</span></div></div>
+</div></header>
+<main>
+<section class="band"><div class="wrap"><h2>Cheapest {e(cn)} electricity plans by home size</h2><p class="sub">Fixed-rate plans of 12 months or more available in {e(cn)}, ranked by average monthly cost over a full year of Texas weather, {e(u["name"])} delivery included, before taxes.</p><div class="tabs">{"".join(x["cards"])}</div>
+<p class="note">Your own bills will differ. <a href="{go}">Enter your usage or snap your bill</a> for your exact ranking. See all of <a href="/{u["slug"]}/">{e(u["name"])}'s electricity rates</a>.</p></div></section>
+{x["trap_sec"](cn)}
+<section class="band"><div class="wrap faq"><h2>{e(cn)} electricity questions</h2>{fq}</div></section>
+<section class="band alt"><div class="wrap"><h2>More local rates</h2><div class="others"><a href="/{u["slug"]}/">{e(u["name"])} area</a>{others}</div></div></section>
+</main>
+<footer class="band"><div class="wrap"><p><b>True Electricity Rates</b> · <a href="/texas-electricity-rate-report/">Texas Advertised Rate Report</a></p><p>Plans and prices from Power to Choose, refreshed every 3 hours. Costs include {e(u["name"])} delivery charges and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p></div></footer>
+</body></html>'''
+    os.makedirs(os.path.join(OUT, slug), exist_ok=True)
+    open(os.path.join(OUT, slug, "index.html"), "w").write(page)
+    urls.append(f"{SITE}/{slug}/")
+    print("City:", cn, x["n"], "plans; avg-home top:", x["avg_best"]["n"], "-", x["avg_best"]["rep"], usd(yearly(x["avg_best"], x["avg_use"]) / 12) + "/mo")
+
 # ---------- Texas Advertised Rate Report: one data page reporters can cite, rebuilt with every refresh ----------
 def build_report():
     slug = "texas-electricity-rate-report"
