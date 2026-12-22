@@ -1,9 +1,9 @@
 # Fact sheet check
-2026-12-22 10:54 UTC · 877 plans in, 877 shown
+2026-12-22 19:52 UTC · 872 plans in, 872 shown
 
-- verified: 643
+- verified: 616
 - no fact sheet: 135
-- mismatch: 94
+- mismatch: 116
 - not read yet: 5
 
 Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611¢ + $4.9, lpl 6.008¢ + $2.5, oncor 6.8673¢ + $4.06, tnmp 7.771¢ + $7.56
@@ -29,7 +29,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Atlantex Power | Luminous 36 | verified |
 | aepc | Atlantex Power | Luminous 6 | verified |
 | aepc | BKV Energy | Daisy 12 | mismatch |
-| aepc | BKV Energy | Daisy 13 | verified |
+| aepc | BKV Energy | Daisy 13 | mismatch |
 | aepc | BKV Energy | Daisy 18 | mismatch |
 | aepc | BKV Energy | Daisy 24 | mismatch |
 | aepc | BKV Energy | Daisy 4 | mismatch |
@@ -51,7 +51,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | CleanSky Energy | Embrace Green 24 - New Customer Special | verified |
 | aepc | CleanSky Energy | Embrace Green 6 - New Customer Special | verified |
 | aepc | Companion Energy | Companion + Perks 12 | verified |
-| aepc | Companion Energy | Companion + Perks 6 | verified |
+| aepc | Companion Energy | Companion + Perks 6 | mismatch |
 | aepc | Companion Energy | Companion Pro + Perks 3 | verified |
 | aepc | Constellation Newenergy | 12 Month Usage Bill Credit | verified |
 | aepc | Constellation Newenergy | Simple Switch 7 | verified |
@@ -76,11 +76,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Express Energy | Speedy 13 | verified |
 | aepc | Frontier Utilities | Frontier Power Saver 12 | mismatch |
 | aepc | Frontier Utilities | Frontier Power Saver 3 | verified |
-| aepc | Frontier Utilities | Frontier Power Saver 6 | verified |
+| aepc | Frontier Utilities | Frontier Power Saver 6 | mismatch |
 | aepc | Gexa Energy | Gexa Choice Plus 12 | verified |
 | aepc | Gexa Energy | Gexa Eco Choice 12 | verified |
 | aepc | Gexa Energy | Gexa Eco Choice 3 | verified |
-| aepc | Gexa Energy | Gexa Eco Choice 6 | verified |
+| aepc | Gexa Energy | Gexa Eco Choice 6 | mismatch |
 | aepc | Green Mountain Energy Company | Pollution Free e-Plus 12 Choice | no fact sheet |
 | aepc | Green Mountain Energy Company | Pollution Free e-Plus 13 Choice | no fact sheet |
 | aepc | Green Mountain Energy Company | Pollution Free e-Plus 18 Choice | no fact sheet |
@@ -141,7 +141,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Southern Federal Power | SoFed Better Rate - 36 | verified |
 | aepc | Southern Federal Power | SoFed Digital Saver Plus - 12 | verified |
 | aepc | Southern Federal Power | SoFed Easy Out Fixed - 6 | verified |
-| aepc | Southern Federal Power | SoFed Try Us Out - 3 | verified |
 | aepc | Southern Federal Power | Variable Advantage | verified |
 | aepc | Spark Energy | Choose 12 | no fact sheet |
 | aepc | Spark Energy | Choose 15 | no fact sheet |
@@ -206,7 +205,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | CleanSky Energy | Embrace Green 6 - New Customer Special | verified |
 | aepn | Companion Energy | Companion + Perks 12 | verified |
 | aepn | Companion Energy | Companion + Perks 6 | verified |
-| aepn | Companion Energy | Companion Pro + Perks 3 | verified |
+| aepn | Companion Energy | Companion Pro + Perks 3 | mismatch |
 | aepn | Constellation Newenergy | 12 Month Usage Bill Credit | verified |
 | aepn | Constellation Newenergy | Simple Switch 7 | verified |
 | aepn | Direct Energy | Autopay Texas 12 | verified |
@@ -229,11 +228,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Express Energy | Speedy 12 | verified |
 | aepn | Express Energy | Speedy 13 | verified |
 | aepn | Frontier Utilities | Frontier Power Saver 12 | verified |
-| aepn | Frontier Utilities | Frontier Power Saver 3 | verified |
+| aepn | Frontier Utilities | Frontier Power Saver 3 | mismatch |
 | aepn | Frontier Utilities | Frontier Power Saver 6 | verified |
 | aepn | Gexa Energy | Gexa Choice Plus 12 | verified |
 | aepn | Gexa Energy | Gexa Eco Choice 12 | verified |
-| aepn | Gexa Energy | Gexa Eco Choice 3 | verified |
+| aepn | Gexa Energy | Gexa Eco Choice 3 | mismatch |
 | aepn | Gexa Energy | Gexa Eco Choice 6 | verified |
 | aepn | Green Mountain Energy Company | Pollution Free e-Plus 12 Choice | no fact sheet |
 | aepn | Green Mountain Energy Company | Pollution Free e-Plus 13 Choice | no fact sheet |
@@ -294,7 +293,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Southern Federal Power | SoFed Better Rate - 18 | verified |
 | aepn | Southern Federal Power | SoFed Digital Saver Plus - 12 | verified |
 | aepn | Southern Federal Power | SoFed Easy Out Fixed - 6 | verified |
-| aepn | Southern Federal Power | SoFed Try Us Out - 3 | verified |
 | aepn | Southern Federal Power | Variable Advantage | verified |
 | aepn | Spark Energy | Choose 12 | no fact sheet |
 | aepn | Spark Energy | Choose 15 | no fact sheet |
@@ -335,11 +333,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Amigo Energy | Sustainable Lifestyle - 3 | verified |
 | cnp | Atlantex Power | Luminous 36 | verified |
 | cnp | Atlantex Power | Luminous 6 | verified |
-| cnp | BKV Energy | Daisy 12 | verified |
-| cnp | BKV Energy | Daisy 13 | verified |
-| cnp | BKV Energy | Daisy 18 | verified |
-| cnp | BKV Energy | Daisy 24 | verified |
-| cnp | BKV Energy | Daisy 4 | verified |
+| cnp | BKV Energy | Daisy 12 | mismatch |
+| cnp | BKV Energy | Daisy 13 | mismatch |
+| cnp | BKV Energy | Daisy 18 | mismatch |
+| cnp | BKV Energy | Daisy 24 | mismatch |
+| cnp | BKV Energy | Daisy 4 | mismatch |
 | cnp | Budget Power | No Gimmicks 12 | verified |
 | cnp | Budget Power | No Gimmicks 18 | verified |
 | cnp | Budget Power | No Gimmicks 24 | verified |
@@ -451,7 +449,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Southern Federal Power | SoFed Better Rate - 36 | verified |
 | cnp | Southern Federal Power | SoFed Digital Saver Plus - 12 | verified |
 | cnp | Southern Federal Power | SoFed Easy Out Fixed - 6 | verified |
-| cnp | Southern Federal Power | SoFed Try Us Out - 3 | verified |
 | cnp | Southern Federal Power | Variable Advantage | verified |
 | cnp | Spark Energy | Choose 12 | no fact sheet |
 | cnp | Spark Energy | Choose 15 | no fact sheet |
@@ -616,7 +613,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | CleanSky Energy | Embrace Green 24 - New Customer Special | verified |
 | oncor | CleanSky Energy | Embrace Green 6 - New Customer Special | verified |
 | oncor | Companion Energy | Companion + Perks 12 | verified |
-| oncor | Companion Energy | Companion + Perks 6 | verified |
+| oncor | Companion Energy | Companion + Perks 6 | mismatch |
 | oncor | Companion Energy | Companion Pro + Perks 3 | verified |
 | oncor | Constellation Newenergy | 12 Month A/C Protect Plus for 2 Units | verified |
 | oncor | Constellation Newenergy | 36 Month Usage Bill Credit | verified |
@@ -642,11 +639,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Express Energy | Speedy 13 | verified |
 | oncor | Frontier Utilities | Frontier Power Saver 12 | verified |
 | oncor | Frontier Utilities | Frontier Power Saver 3 | verified |
-| oncor | Frontier Utilities | Frontier Power Saver 6 | verified |
+| oncor | Frontier Utilities | Frontier Power Saver 6 | mismatch |
 | oncor | Gexa Energy | Gexa Choice Plus 12 | verified |
 | oncor | Gexa Energy | Gexa Eco Choice 12 | verified |
 | oncor | Gexa Energy | Gexa Eco Choice 3 | verified |
-| oncor | Gexa Energy | Gexa Eco Choice 6 | verified |
+| oncor | Gexa Energy | Gexa Eco Choice 6 | mismatch |
 | oncor | Green Mountain Energy Company | Pollution Free e-Plus 12 Choice | no fact sheet |
 | oncor | Green Mountain Energy Company | Pollution Free e-Plus 13 Choice | no fact sheet |
 | oncor | Green Mountain Energy Company | Pollution Free e-Plus 18 Choice | no fact sheet |
@@ -707,7 +704,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Southern Federal Power | SoFed Better Rate - 36 | verified |
 | oncor | Southern Federal Power | SoFed Digital Saver Plus - 12 | verified |
 | oncor | Southern Federal Power | SoFed Easy Out Fixed - 6 | verified |
-| oncor | Southern Federal Power | SoFed Try Us Out - 3 | verified |
 | oncor | Southern Federal Power | Variable Advantage | verified |
 | oncor | Spark Energy | Choose 12 | no fact sheet |
 | oncor | Spark Energy | Choose 15 | no fact sheet |
@@ -751,11 +747,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Amigo Energy | Sustainable Lifestyle - 3 | mismatch |
 | tnmp | Atlantex Power | Luminous 36 | verified |
 | tnmp | Atlantex Power | Luminous 6 | verified |
-| tnmp | BKV Energy | Daisy 12 | verified |
-| tnmp | BKV Energy | Daisy 13 | verified |
-| tnmp | BKV Energy | Daisy 18 | verified |
-| tnmp | BKV Energy | Daisy 24 | verified |
-| tnmp | BKV Energy | Daisy 4 | verified |
+| tnmp | BKV Energy | Daisy 12 | mismatch |
+| tnmp | BKV Energy | Daisy 13 | mismatch |
+| tnmp | BKV Energy | Daisy 18 | mismatch |
+| tnmp | BKV Energy | Daisy 24 | mismatch |
+| tnmp | BKV Energy | Daisy 4 | mismatch |
 | tnmp | Budget Power | No Gimmicks 12 | verified |
 | tnmp | Budget Power | No Gimmicks 18 | verified |
 | tnmp | Budget Power | No Gimmicks 24 | verified |
@@ -774,7 +770,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | CleanSky Energy | Embrace Green 24 - New Customer Special | verified |
 | tnmp | CleanSky Energy | Embrace Green 6 - New Customer Special | verified |
 | tnmp | Companion Energy | Companion + Perks 12 | verified |
-| tnmp | Companion Energy | Companion + Perks 6 | verified |
+| tnmp | Companion Energy | Companion + Perks 6 | mismatch |
 | tnmp | Companion Energy | Companion Pro + Perks 3 | verified |
 | tnmp | Constellation Newenergy | 12 Month Usage Bill Credit | verified |
 | tnmp | Constellation Newenergy | Simple Switch 7 | verified |
@@ -799,11 +795,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Express Energy | Speedy 13 | verified |
 | tnmp | Frontier Utilities | Frontier Power Saver 12 | verified |
 | tnmp | Frontier Utilities | Frontier Power Saver 3 | verified |
-| tnmp | Frontier Utilities | Frontier Power Saver 6 | verified |
+| tnmp | Frontier Utilities | Frontier Power Saver 6 | mismatch |
 | tnmp | Gexa Energy | Gexa Choice Plus 12 | verified |
 | tnmp | Gexa Energy | Gexa Eco Choice 12 | verified |
 | tnmp | Gexa Energy | Gexa Eco Choice 3 | verified |
-| tnmp | Gexa Energy | Gexa Eco Choice 6 | verified |
+| tnmp | Gexa Energy | Gexa Eco Choice 6 | mismatch |
 | tnmp | Green Mountain Energy Company | Pollution Free e-Plus 12 Choice | no fact sheet |
 | tnmp | Green Mountain Energy Company | Pollution Free e-Plus 13 Choice | no fact sheet |
 | tnmp | Green Mountain Energy Company | Pollution Free e-Plus 18 Choice | no fact sheet |
@@ -864,7 +860,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Southern Federal Power | SoFed Better Rate - 36 | mismatch |
 | tnmp | Southern Federal Power | SoFed Digital Saver Plus - 12 | mismatch |
 | tnmp | Southern Federal Power | SoFed Easy Out Fixed - 6 | mismatch |
-| tnmp | Southern Federal Power | SoFed Try Us Out- 3 | mismatch |
 | tnmp | Southern Federal Power | Variable Advantage | mismatch |
 | tnmp | Spark Energy | Choose 12 | no fact sheet |
 | tnmp | Spark Energy | Choose 15 | no fact sheet |
