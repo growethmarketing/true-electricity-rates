@@ -1,10 +1,10 @@
 # Fact sheet check
-2026-12-22 20:38 UTC · 877 plans in, 877 shown
+2026-12-22 21:18 UTC · 877 plans in, 877 shown
 
-- verified: 613
+- verified: 614
 - no fact sheet: 135
-- mismatch: 123
-- not read yet: 6
+- mismatch: 124
+- not read yet: 4
 
 Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611¢ + $4.9, lpl 6.008¢ + $2.5, oncor 6.8673¢ + $4.06, tnmp 7.771¢ + $7.56
 
@@ -419,7 +419,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Payless Power | PTC 3 Month - Postpaid | verified |
 | cnp | Payless Power | PTC 6 Month - Postpaid | verified |
 | cnp | Ranchero Power | No Contract Advantage | verified |
-| cnp | Ranchero Power | Ranchero Cheapskate - 3 | not read yet |
+| cnp | Ranchero Power | Ranchero Cheapskate - 3 | verified |
 | cnp | Ranchero Power | Ranchero Fixed Prime - 48 | verified |
 | cnp | Ranchero Power | Ranchero No Worries - 6 | verified |
 | cnp | Ranchero Power | Ranchero Smart & Fixed - 12 | verified |
@@ -555,7 +555,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | lpl | Southern Federal Power | SoFed Better Rate - 36 | mismatch |
 | lpl | Southern Federal Power | SoFed Digital Saver Plus - 12 | mismatch |
 | lpl | Southern Federal Power | SoFed Easy Out Fixed - 6 | mismatch |
-| lpl | Southern Federal Power | SoFed Try Us Out - 3 | not read yet |
+| lpl | Southern Federal Power | SoFed Try Us Out - 3 | mismatch |
 | lpl | Southern Federal Power | Variable Advantage | mismatch |
 | lpl | Spark Energy | Choose 12 | no fact sheet |
 | lpl | Spark Energy | Choose 15 | no fact sheet |
