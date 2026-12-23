@@ -1,10 +1,10 @@
 # Fact sheet check
-2026-12-23 10:37 UTC · 877 plans in, 877 shown
+2026-12-23 19:16 UTC · 877 plans in, 877 shown
 
-- verified: 614
-- no fact sheet: 135
+- verified: 674
 - mismatch: 124
-- not read yet: 4
+- no fact sheet: 74
+- not read yet: 5
 
 Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611¢ + $4.9, lpl 6.008¢ + $2.5, oncor 6.8673¢ + $4.06, tnmp 7.771¢ + $7.56
 
@@ -22,9 +22,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Abundance Energy | Straight Forward 36 | verified |
 | aepc | Ae Texas | Smart Secure 36 | verified |
 | aepc | Ae Texas | Smart Secure 6 | verified |
-| aepc | Amigo Energy | Basics PTC - 24 | no fact sheet |
-| aepc | Amigo Energy | Basics PTC - 36 | no fact sheet |
-| aepc | Amigo Energy | Power Perks - 12 | no fact sheet |
+| aepc | Amigo Energy | Basics PTC - 24 | verified |
+| aepc | Amigo Energy | Basics PTC - 36 | verified |
+| aepc | Amigo Energy | Power Perks - 12 | verified |
 | aepc | Amigo Energy | Sustainable Lifestyle - 3 | verified |
 | aepc | Atlantex Power | Luminous 36 | verified |
 | aepc | Atlantex Power | Luminous 6 | verified |
@@ -54,7 +54,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Companion Energy | Companion + Perks 6 | mismatch |
 | aepc | Companion Energy | Companion Pro + Perks 3 | verified |
 | aepc | Constellation Newenergy | 12 Month Usage Bill Credit | verified |
-| aepc | Constellation Newenergy | Simple Switch 7 | verified |
+| aepc | Constellation Newenergy | Simple Switch 6 | verified |
 | aepc | Direct Energy | Autopay Texas 12 | verified |
 | aepc | Direct Energy | Autopay Texas 13 | verified |
 | aepc | Direct Energy | Autopay Texas 18 | verified |
@@ -81,11 +81,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Gexa Energy | Gexa Eco Choice 12 | verified |
 | aepc | Gexa Energy | Gexa Eco Choice 3 | verified |
 | aepc | Gexa Energy | Gexa Eco Choice 6 | mismatch |
-| aepc | Green Mountain Energy Company | Pollution Free e-Plus 12 Choice | no fact sheet |
-| aepc | Green Mountain Energy Company | Pollution Free e-Plus 13 Choice | no fact sheet |
-| aepc | Green Mountain Energy Company | Pollution Free e-Plus 18 Choice | no fact sheet |
-| aepc | Green Mountain Energy Company | Pollution Free e-Plus 24 Choice | no fact sheet |
-| aepc | Green Mountain Energy Company | Pollution Free e-Plus 7 Choice | no fact sheet |
+| aepc | Green Mountain Energy Company | Pollution Free e-Plus 12 Choice | verified |
+| aepc | Green Mountain Energy Company | Pollution Free e-Plus 13 Choice | verified |
+| aepc | Green Mountain Energy Company | Pollution Free e-Plus 18 Choice | verified |
+| aepc | Green Mountain Energy Company | Pollution Free e-Plus 24 Choice | verified |
+| aepc | Green Mountain Energy Company | Pollution Free e-Plus 7 Choice | verified |
 | aepc | Infuse Energy | Essential Infusion 12 | verified |
 | aepc | Infuse Energy | Essential Infusion 24 | verified |
 | aepc | Infuse Energy | Essential Infusion 3 | verified |
@@ -96,8 +96,8 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Infuse Energy | PTC Green Infusion Flex | verified |
 | aepc | Infuse Energy | PTC Infusion Flex | verified |
 | aepc | Just Energy | Basics PTC - 24 | verified |
-| aepc | Just Energy | Basics PTC - 60 | no fact sheet |
-| aepc | Just Energy | Smart Choice - 12 | no fact sheet |
+| aepc | Just Energy | Basics PTC - 60 | verified |
+| aepc | Just Energy | Smart Choice - 12 | verified |
 | aepc | Just Energy | Sustainable Living Bundle - 3 | verified |
 | aepc | NEC Co-op Energy | Residential Electricity... Plain and simple. | no fact sheet |
 | aepc | Octopus Energy | Octo Simple 12 | no fact sheet |
@@ -176,9 +176,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Abundance Energy | Straight Forward 36 | verified |
 | aepn | Ae Texas | Smart Secure 36 | verified |
 | aepn | Ae Texas | Smart Secure 6 | verified |
-| aepn | Amigo Energy | Basics PTC - 24 | no fact sheet |
-| aepn | Amigo Energy | Basics PTC - 36 | no fact sheet |
-| aepn | Amigo Energy | Power Perks - 12 | no fact sheet |
+| aepn | Amigo Energy | Basics PTC - 24 | verified |
+| aepn | Amigo Energy | Basics PTC - 36 | verified |
+| aepn | Amigo Energy | Power Perks - 12 | verified |
 | aepn | Amigo Energy | Sustainable Lifestyle - 3 | mismatch |
 | aepn | Atlantex Power | Luminous 36 | verified |
 | aepn | Atlantex Power | Luminous 6 | verified |
@@ -208,7 +208,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Companion Energy | Companion + Perks 6 | verified |
 | aepn | Companion Energy | Companion Pro + Perks 3 | mismatch |
 | aepn | Constellation Newenergy | 12 Month Usage Bill Credit | verified |
-| aepn | Constellation Newenergy | Simple Switch 7 | verified |
+| aepn | Constellation Newenergy | Simple Switch 6 | verified |
 | aepn | Direct Energy | Autopay Texas 12 | verified |
 | aepn | Direct Energy | Autopay Texas 13 | verified |
 | aepn | Direct Energy | Autopay Texas 18 | verified |
@@ -235,11 +235,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Gexa Energy | Gexa Eco Choice 12 | verified |
 | aepn | Gexa Energy | Gexa Eco Choice 3 | mismatch |
 | aepn | Gexa Energy | Gexa Eco Choice 6 | verified |
-| aepn | Green Mountain Energy Company | Pollution Free e-Plus 12 Choice | no fact sheet |
-| aepn | Green Mountain Energy Company | Pollution Free e-Plus 13 Choice | no fact sheet |
-| aepn | Green Mountain Energy Company | Pollution Free e-Plus 18 Choice | no fact sheet |
-| aepn | Green Mountain Energy Company | Pollution Free e-Plus 24 Choice | no fact sheet |
-| aepn | Green Mountain Energy Company | Pollution Free e-Plus 7 Choice | no fact sheet |
+| aepn | Green Mountain Energy Company | Pollution Free e-Plus 12 Choice | verified |
+| aepn | Green Mountain Energy Company | Pollution Free e-Plus 13 Choice | verified |
+| aepn | Green Mountain Energy Company | Pollution Free e-Plus 18 Choice | verified |
+| aepn | Green Mountain Energy Company | Pollution Free e-Plus 24 Choice | verified |
+| aepn | Green Mountain Energy Company | Pollution Free e-Plus 7 Choice | verified |
 | aepn | Infuse Energy | Essential Infusion 12 | verified |
 | aepn | Infuse Energy | Essential Infusion 24 | verified |
 | aepn | Infuse Energy | Essential Infusion 3 | verified |
@@ -250,8 +250,8 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Infuse Energy | PTC Green Infusion Flex | verified |
 | aepn | Infuse Energy | PTC Infusion Flex | verified |
 | aepn | Just Energy | Basics PTC - 24 | verified |
-| aepn | Just Energy | Basics PTC - 60 | no fact sheet |
-| aepn | Just Energy | Smart Choice - 12 | no fact sheet |
+| aepn | Just Energy | Basics PTC - 60 | verified |
+| aepn | Just Energy | Smart Choice - 12 | verified |
 | aepn | Just Energy | Sustainable Living Bundle - 3 | mismatch |
 | aepn | NEC Co-op Energy | Residential Electricity... Plain and simple. | no fact sheet |
 | aepn | Octopus Energy | Octo Simple 12 | no fact sheet |
@@ -329,9 +329,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Abundance Energy | Straight Forward 36 | verified |
 | cnp | Ae Texas | Smart Secure 36 | verified |
 | cnp | Ae Texas | Smart Secure 6 | verified |
-| cnp | Amigo Energy | Basics PTC - 24 | no fact sheet |
-| cnp | Amigo Energy | Basics PTC - 36 | no fact sheet |
-| cnp | Amigo Energy | Power Perks - 12 | no fact sheet |
+| cnp | Amigo Energy | Basics PTC - 24 | verified |
+| cnp | Amigo Energy | Basics PTC - 36 | verified |
+| cnp | Amigo Energy | Power Perks - 12 | verified |
 | cnp | Amigo Energy | Sustainable Lifestyle - 3 | verified |
 | cnp | Atlantex Power | Luminous 36 | verified |
 | cnp | Atlantex Power | Luminous 6 | verified |
@@ -361,10 +361,10 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Companion Energy | Companion + Perks 6 | verified |
 | cnp | Companion Energy | Companion Pro + Perks 3 | verified |
 | cnp | Constellation Newenergy | 12 Month A/C Protect Plus for 2 Units | verified |
-| cnp | Constellation Newenergy | 14 Month Usage Bill Credit | verified |
+| cnp | Constellation Newenergy | 14 Month Usage Bill Credit | not read yet |
 | cnp | Constellation Newenergy | 36 Month Usage Bill Credit | verified |
 | cnp | Constellation Newenergy | Simple Switch 11 | verified |
-| cnp | Constellation Newenergy | Simple Switch 7 | verified |
+| cnp | Constellation Newenergy | Simple Switch 6 | verified |
 | cnp | Direct Energy | Autopay Texas 12 | verified |
 | cnp | Direct Energy | Autopay Texas 13 | verified |
 | cnp | Direct Energy | Autopay Texas 18 | verified |
@@ -391,11 +391,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Gexa Energy | Gexa Eco Choice 12 | verified |
 | cnp | Gexa Energy | Gexa Eco Choice 3 | verified |
 | cnp | Gexa Energy | Gexa Eco Choice 6 | verified |
-| cnp | Green Mountain Energy Company | Pollution Free e-Plus 12 Choice | no fact sheet |
-| cnp | Green Mountain Energy Company | Pollution Free e-Plus 13 Choice | no fact sheet |
-| cnp | Green Mountain Energy Company | Pollution Free e-Plus 18 Choice | no fact sheet |
-| cnp | Green Mountain Energy Company | Pollution Free e-Plus 24 Choice | no fact sheet |
-| cnp | Green Mountain Energy Company | Pollution Free e-Plus 7 Choice | no fact sheet |
+| cnp | Green Mountain Energy Company | Pollution Free e-Plus 12 Choice | verified |
+| cnp | Green Mountain Energy Company | Pollution Free e-Plus 13 Choice | verified |
+| cnp | Green Mountain Energy Company | Pollution Free e-Plus 18 Choice | verified |
+| cnp | Green Mountain Energy Company | Pollution Free e-Plus 24 Choice | verified |
+| cnp | Green Mountain Energy Company | Pollution Free e-Plus 7 Choice | verified |
 | cnp | Infuse Energy | Essential Infusion 12 | verified |
 | cnp | Infuse Energy | Essential Infusion 24 | verified |
 | cnp | Infuse Energy | Essential Infusion 3 | verified |
@@ -406,8 +406,8 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Infuse Energy | PTC Green Infusion Flex | verified |
 | cnp | Infuse Energy | PTC Infusion Flex | verified |
 | cnp | Just Energy | Basics PTC - 24 | verified |
-| cnp | Just Energy | Basics PTC - 60 | no fact sheet |
-| cnp | Just Energy | Smart Choice - 12 | no fact sheet |
+| cnp | Just Energy | Basics PTC - 60 | verified |
+| cnp | Just Energy | Smart Choice - 12 | verified |
 | cnp | Just Energy | Sustainable Living Bundle - 3 | verified |
 | cnp | NEC Co-op Energy | Residential Electricity... Plain and simple. | no fact sheet |
 | cnp | Octopus Energy | Octo Simple 12 | no fact sheet |
@@ -488,9 +488,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | lpl | Abundance Energy | Straight Forward 36 | verified |
 | lpl | Ae Texas | Smart Secure 36 | verified |
 | lpl | Ae Texas | Smart Secure 6 | verified |
-| lpl | Amigo Energy | Basics PTC - 24 | no fact sheet |
-| lpl | Amigo Energy | Basics PTC - 36 | no fact sheet |
-| lpl | Amigo Energy | Power Perks - 12 | no fact sheet |
+| lpl | Amigo Energy | Basics PTC - 24 | verified |
+| lpl | Amigo Energy | Basics PTC - 36 | verified |
+| lpl | Amigo Energy | Power Perks - 12 | verified |
 | lpl | Amigo Energy | Sustainable Lifestyle - 3 | verified |
 | lpl | Atlantex Power | Luminous 36 | verified |
 | lpl | Atlantex Power | Luminous 6 | verified |
@@ -532,14 +532,14 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | lpl | Gexa Energy | Gexa Eco Choice 12 | verified |
 | lpl | Gexa Energy | Gexa Eco Choice 3 | verified |
 | lpl | Gexa Energy | Gexa Eco Choice 6 | verified |
-| lpl | Green Mountain Energy Company | Pollution Free e-Plus 12 Choice | no fact sheet |
-| lpl | Green Mountain Energy Company | Pollution Free e-Plus 13 Choice | no fact sheet |
-| lpl | Green Mountain Energy Company | Pollution Free e-Plus 18 Choice | no fact sheet |
-| lpl | Green Mountain Energy Company | Pollution Free e-Plus 24 Choice | no fact sheet |
-| lpl | Green Mountain Energy Company | Pollution Free e-Plus 7 Choice | no fact sheet |
+| lpl | Green Mountain Energy Company | Pollution Free e-Plus 12 Choice | verified |
+| lpl | Green Mountain Energy Company | Pollution Free e-Plus 13 Choice | verified |
+| lpl | Green Mountain Energy Company | Pollution Free e-Plus 18 Choice | verified |
+| lpl | Green Mountain Energy Company | Pollution Free e-Plus 24 Choice | verified |
+| lpl | Green Mountain Energy Company | Pollution Free e-Plus 7 Choice | verified |
 | lpl | Just Energy | Basics PTC - 24 | verified |
-| lpl | Just Energy | Basics PTC - 60 | no fact sheet |
-| lpl | Just Energy | Smart Choice - 12 | no fact sheet |
+| lpl | Just Energy | Basics PTC - 60 | verified |
+| lpl | Just Energy | Smart Choice - 12 | verified |
 | lpl | Just Energy | Sustainable Living Bundle - 3 | verified |
 | lpl | NEC Co-op Energy | Residential Electricity... Plain and simple. | no fact sheet |
 | lpl | Octopus Energy | Octo Simple 12 | no fact sheet |
@@ -585,9 +585,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Abundance Energy | Straight Forward 36 | verified |
 | oncor | Ae Texas | Smart Secure 36 | verified |
 | oncor | Ae Texas | Smart Secure 6 | verified |
-| oncor | Amigo Energy | Basics PTC - 24 | no fact sheet |
-| oncor | Amigo Energy | Basics PTC - 36 | no fact sheet |
-| oncor | Amigo Energy | Power Perks - 12 | no fact sheet |
+| oncor | Amigo Energy | Basics PTC - 24 | verified |
+| oncor | Amigo Energy | Basics PTC - 36 | verified |
+| oncor | Amigo Energy | Power Perks - 12 | verified |
 | oncor | Amigo Energy | Sustainable Lifestyle - 3 | verified |
 | oncor | Atlantex Power | Luminous 36 | verified |
 | oncor | Atlantex Power | Luminous 6 | verified |
@@ -620,7 +620,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Companion Energy | Companion Pro + Perks 3 | verified |
 | oncor | Constellation Newenergy | 12 Month A/C Protect Plus for 2 Units | verified |
 | oncor | Constellation Newenergy | 36 Month Usage Bill Credit | verified |
-| oncor | Constellation Newenergy | Simple Switch 7 | verified |
+| oncor | Constellation Newenergy | Simple Switch 6 | verified |
 | oncor | Direct Energy | Autopay Texas 12 | verified |
 | oncor | Direct Energy | Autopay Texas 13 | verified |
 | oncor | Direct Energy | Autopay Texas 18 | verified |
@@ -647,11 +647,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Gexa Energy | Gexa Eco Choice 12 | verified |
 | oncor | Gexa Energy | Gexa Eco Choice 3 | verified |
 | oncor | Gexa Energy | Gexa Eco Choice 6 | mismatch |
-| oncor | Green Mountain Energy Company | Pollution Free e-Plus 12 Choice | no fact sheet |
-| oncor | Green Mountain Energy Company | Pollution Free e-Plus 13 Choice | no fact sheet |
-| oncor | Green Mountain Energy Company | Pollution Free e-Plus 18 Choice | no fact sheet |
-| oncor | Green Mountain Energy Company | Pollution Free e-Plus 24 Choice | no fact sheet |
-| oncor | Green Mountain Energy Company | Pollution Free e-Plus 7 Choice | no fact sheet |
+| oncor | Green Mountain Energy Company | Pollution Free e-Plus 12 Choice | verified |
+| oncor | Green Mountain Energy Company | Pollution Free e-Plus 13 Choice | verified |
+| oncor | Green Mountain Energy Company | Pollution Free e-Plus 18 Choice | verified |
+| oncor | Green Mountain Energy Company | Pollution Free e-Plus 24 Choice | verified |
+| oncor | Green Mountain Energy Company | Pollution Free e-Plus 7 Choice | verified |
 | oncor | Infuse Energy | Essential Infusion 12 | verified |
 | oncor | Infuse Energy | Essential Infusion 24 | verified |
 | oncor | Infuse Energy | Essential Infusion 3 | verified |
@@ -662,8 +662,8 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Infuse Energy | PTC Green Infusion Flex | verified |
 | oncor | Infuse Energy | PTC Infusion Flex | verified |
 | oncor | Just Energy | Basics PTC - 24 | verified |
-| oncor | Just Energy | Basics PTC - 60 | no fact sheet |
-| oncor | Just Energy | Smart Choice - 12 | no fact sheet |
+| oncor | Just Energy | Basics PTC - 60 | verified |
+| oncor | Just Energy | Smart Choice - 12 | verified |
 | oncor | Just Energy | Sustainable Living Bundle - 3 | verified |
 | oncor | NEC Co-op Energy | Residential Electricity... Plain and simple. | mismatch |
 | oncor | Octopus Energy | Octo Simple 12 | not read yet |
@@ -745,9 +745,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Abundance Energy | Straight Forward 36 | verified |
 | tnmp | Ae Texas | Smart Secure 36 | verified |
 | tnmp | Ae Texas | Smart Secure 6 | verified |
-| tnmp | Amigo Energy | Basics PTC - 24 | no fact sheet |
-| tnmp | Amigo Energy | Basics PTC - 36 | no fact sheet |
-| tnmp | Amigo Energy | Power Perks - 12 | no fact sheet |
+| tnmp | Amigo Energy | Basics PTC - 24 | mismatch |
+| tnmp | Amigo Energy | Basics PTC - 36 | verified |
+| tnmp | Amigo Energy | Power Perks - 12 | verified |
 | tnmp | Amigo Energy | Sustainable Lifestyle - 3 | mismatch |
 | tnmp | Atlantex Power | Luminous 36 | verified |
 | tnmp | Atlantex Power | Luminous 6 | verified |
@@ -755,7 +755,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | BKV Energy | Daisy 13 | mismatch |
 | tnmp | BKV Energy | Daisy 18 | mismatch |
 | tnmp | BKV Energy | Daisy 24 | mismatch |
-| tnmp | BKV Energy | Daisy 4 | mismatch |
+| tnmp | BKV Energy | Daisy 4 | verified |
 | tnmp | Budget Power | No Gimmicks 12 | verified |
 | tnmp | Budget Power | No Gimmicks 18 | verified |
 | tnmp | Budget Power | No Gimmicks 24 | verified |
@@ -777,7 +777,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Companion Energy | Companion + Perks 6 | mismatch |
 | tnmp | Companion Energy | Companion Pro + Perks 3 | verified |
 | tnmp | Constellation Newenergy | 12 Month Usage Bill Credit | verified |
-| tnmp | Constellation Newenergy | Simple Switch 7 | verified |
+| tnmp | Constellation Newenergy | Simple Switch 6 | verified |
 | tnmp | Direct Energy | Autopay Texas 12 | verified |
 | tnmp | Direct Energy | Autopay Texas 13 | verified |
 | tnmp | Direct Energy | Autopay Texas 18 | verified |
@@ -804,11 +804,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Gexa Energy | Gexa Eco Choice 12 | verified |
 | tnmp | Gexa Energy | Gexa Eco Choice 3 | verified |
 | tnmp | Gexa Energy | Gexa Eco Choice 6 | mismatch |
-| tnmp | Green Mountain Energy Company | Pollution Free e-Plus 12 Choice | no fact sheet |
-| tnmp | Green Mountain Energy Company | Pollution Free e-Plus 13 Choice | no fact sheet |
-| tnmp | Green Mountain Energy Company | Pollution Free e-Plus 18 Choice | no fact sheet |
-| tnmp | Green Mountain Energy Company | Pollution Free e-Plus 24 Choice | no fact sheet |
-| tnmp | Green Mountain Energy Company | Pollution Free e-Plus 7 Choice | no fact sheet |
+| tnmp | Green Mountain Energy Company | Pollution Free e-Plus 12 Choice | verified |
+| tnmp | Green Mountain Energy Company | Pollution Free e-Plus 13 Choice | verified |
+| tnmp | Green Mountain Energy Company | Pollution Free e-Plus 18 Choice | verified |
+| tnmp | Green Mountain Energy Company | Pollution Free e-Plus 24 Choice | verified |
+| tnmp | Green Mountain Energy Company | Pollution Free e-Plus 7 Choice | verified |
 | tnmp | Infuse Energy | Essential Infusion 12 | verified |
 | tnmp | Infuse Energy | Essential Infusion 24 | verified |
 | tnmp | Infuse Energy | Essential Infusion 3 | verified |
@@ -818,9 +818,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Infuse Energy | Essential Infusion Green Flex | verified |
 | tnmp | Infuse Energy | PTC Green Infusion Flex | verified |
 | tnmp | Infuse Energy | PTC Infusion Flex | verified |
-| tnmp | Just Energy | Basics PTC - 24 | no fact sheet |
-| tnmp | Just Energy | Basics PTC - 60 | no fact sheet |
-| tnmp | Just Energy | Smart Choice - 12 | no fact sheet |
+| tnmp | Just Energy | Basics PTC - 24 | verified |
+| tnmp | Just Energy | Basics PTC - 60 | verified |
+| tnmp | Just Energy | Smart Choice - 12 | verified |
 | tnmp | Just Energy | Sustainable Living Bundle - 3 | mismatch |
 | tnmp | NEC Co-op Energy | Residential Electricity... Plain and simple. | no fact sheet |
 | tnmp | Octopus Energy | Octo Simple 12 | no fact sheet |

@@ -1,4 +1,29 @@
 {
- "url": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=zGBBqBsStak=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k=",
- "fetch_error": "HTTPError: HTTP Error 403: Forbidden"
+ "url": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202611030045236&lang=English",
+ "text": "                                         Electricity Facts Label (EFL)\n                                Just Energy - Smart Choice - 12\n                              For Service Area: AEP Texas Central\n                                        Date: 12/23/2026\n              Average monthly use:                 500 kWh        1000 kWh                       2000 kWh\n              Average price per kilowatt-            22.1\u00a2          9.3\u00a2                           15.4\u00a2\n              hour:\n              The average price per kWh is based on the usage levels shown above and includes the\n              following components of the price:\n              \u2022 Energy Charge: 15.8\u00a2/kWh\n              \u2022 Smart Choice Credit: $125.00 if your usage is equal or greater than 1000 kWh per bill\n              cycle.\n              \u2022 Pass-Through TDSP Distribution Charge: 5.6898\u00a2/kWh\n              \u2022 Pass-Through TDSP Customer Charge: $3 per month\n\n\nElectricity   Your average price for electric service will vary according to your monthly usage.\n              The average price per kWh does not include JustGreen charge.\nPrice\n(Residential) The Smart Choice Credit is available exclusively under this contract and applies\n              when billed usage under the terms of this contract meets or exceeds 1,000 kWh\n              during a billing cycle. The credit may not apply during billing cycles with partial\n              usage billed under this contract due to the contract\u2019s start or end dates, or partial bill\n              cycles as determined by the TDSP.\n              The price does not include federal, state, or local sales taxes or fees, reimbursement for\n              the state miscellaneous gross receipts tax, other government charges, or all other non-\n              recurring fees. Some locations may be subject to a TDSP Underground Facilities and Cost\n              Recovery Charge authorized by their city that is not included in the total average price\n              shown. For more details, see the TDSP service tariff for a listing of cities and authorized\n              charges.\n              Customers in the McAllen/Mission area formerly served by Oncor will not be assessed AEP\n              TC-2, TC-3, NDC, or SRC charges or the ADFIT credit associated with the SRC.\n              A Minimum Usage Fee of $4.99 will apply to billing cycles less than 400 kWh.\nOther Key\nTerms and     See Terms of Service statement for a full listing of fees, deposit policy, and other terms.\nQuestions\n              Type of Product                              Fixed Rate Product\n              Contract Term                                12 Months\n              Do I have a termination fee or any fees      Yes. The Exit Fee is $175 per ESI ID.\n              associated with terminating service?\n              Can my price change during the contract      Yes, but only in the limited circumstances\n              period?                                      described below.\n              If my price can change, how will it change   Your price can change to reflect changes in TDU/\n              and by how much?                             TDSP charges,changes to the ERCOT or Texas\n                                                           Regional Entity administrative fees charged to\n                                                           loads or changes resulting from federal, state, or\nDisclosure                                                 local laws that impose new or modified fees or\nChart                                                      costs on Just Energy that are beyond our control.\n              What other fees may I be charged?            Please see the \u201cSpecial Service Fees\u201d and\n                                                           \u201cJustGreen\u201d sections of the Terms of Service for more\n                                                           details.\n              Is this a pre-pay or pay in advance product? No\n              Does the REP purchase excess distributed     Yes\n              renewable generation?\n              Renewable Content                           22%\n              The statewide average for renewable content 37.2%\n              is:\n\n\n\n                                                TX_JE_SMARTCHOICE_UNB_EFL_ENG_V1.1_JUL_01_26\n\f  Just Energy Texas L.P. d/b/a Just Energy                      CustomerSupport@JustEnergy.com\n   P.O. BOX 460008, Houston, TX 77056              Monday \u2013 Friday: 8AM \u2013 7PM CST, Saturday: 9AM \u2013 6PM CST\nwww.JustEnergy.com | PUCT License # 10052                 Phone: 1-866-587-8674 | Fax: 1-888-548-7690\n\n\n\n\n                                             TX_JE_SMARTCHOICE_UNB_EFL_ENG_V1.1_JUL_01_26\n\f",
+ "fields": {
+  "energy_tiers": [
+   {
+    "from_kwh": 0,
+    "to_kwh": null,
+    "cents": 15.8
+   }
+  ],
+  "base_monthly": 0,
+  "tdu_cents_per_kwh": 5.6898,
+  "tdu_monthly": 3,
+  "credits": [
+   {
+    "min_kwh": 1000,
+    "max_kwh": null,
+    "amount": 125
+   }
+  ],
+  "min_usage_fee": {
+   "below_kwh": 400,
+   "amount": 4.99
+  },
+  "time_of_use": false,
+  "catch": "The $125 Smart Choice Credit only applies in billing cycles with at least 1,000 kWh, and bills under 400 kWh pay a $4.99 minimum usage fee, so the advertised average prices depend heavily on your usage."
+ }
 }
