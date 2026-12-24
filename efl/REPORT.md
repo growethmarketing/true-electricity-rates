@@ -1,10 +1,10 @@
 # Fact sheet check
-2026-12-24 10:39 UTC · 877 plans in, 877 shown
+2026-12-24 18:56 UTC · 812 plans in, 812 shown
 
-- verified: 704
-- mismatch: 113
+- verified: 654
+- mismatch: 94
 - no fact sheet: 56
-- not read yet: 4
+- not read yet: 8
 
 Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611¢ + $4.9, lpl 6.008¢ + $2.5, oncor 6.8673¢ + $4.06, tnmp 7.771¢ + $7.56
 
@@ -31,8 +31,8 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | BKV Energy | Daisy 10 | verified |
 | aepc | BKV Energy | Daisy 12 | mismatch |
 | aepc | BKV Energy | Daisy 15 | verified |
-| aepc | BKV Energy | Daisy 3 | verified |
 | aepc | BKV Energy | Daisy 36 | verified |
+| aepc | BKV Energy | eDaisy 4 | not read yet |
 | aepc | Budget Power | No Gimmicks 12 | verified |
 | aepc | Budget Power | No Gimmicks 18 | verified |
 | aepc | Budget Power | No Gimmicks 24 | verified |
@@ -108,12 +108,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Payless Power | PTC 12 Month - Postpaid | verified |
 | aepc | Payless Power | PTC 3 Month - Postpaid | verified |
 | aepc | Payless Power | PTC 6 Month - Postpaid | verified |
-| aepc | Ranchero Power | No Contract Advantage | verified |
-| aepc | Ranchero Power | Ranchero Cheapskate - 3 | verified |
-| aepc | Ranchero Power | Ranchero Fixed Prime - 48 | verified |
-| aepc | Ranchero Power | Ranchero No Worries - 6 | verified |
-| aepc | Ranchero Power | Ranchero Smart & Fixed - 12 | verified |
-| aepc | Ranchero Power | Smart & Fixed - 36 | verified |
 | aepc | Reliant | Reliant Power On 12 Plan | verified |
 | aepc | Reliant | Reliant Power On 13 | verified |
 | aepc | Reliant | Reliant Power On 18 | verified |
@@ -137,12 +131,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Smartenergy Holdings | SmartGreen 24 $200 Bill Credit | verified |
 | aepc | Smartenergy Holdings | SmartGreen 3 | verified |
 | aepc | Smartenergy Holdings | SmartGreen 9 $200 Bill Credit | mismatch |
-| aepc | Southern Federal Power | SoFed Better Rate - 18 | verified |
-| aepc | Southern Federal Power | SoFed Better Rate - 36 | verified |
-| aepc | Southern Federal Power | SoFed Digital Saver Plus - 12 | verified |
-| aepc | Southern Federal Power | SoFed Easy Out Fixed - 6 | verified |
-| aepc | Southern Federal Power | SoFed Try Us Out - 3 | verified |
-| aepc | Southern Federal Power | Variable Advantage | verified |
 | aepc | Spark Energy | Choose 12 | no fact sheet |
 | aepc | Spark Energy | Choose 15 | no fact sheet |
 | aepc | Spark Energy | Choose 3 | no fact sheet |
@@ -186,7 +174,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | BKV Energy | Daisy 12 | mismatch |
 | aepn | BKV Energy | Daisy 15 | verified |
 | aepn | BKV Energy | Daisy 36 | verified |
-| aepn | BKV Energy | Daisy 6 | mismatch |
+| aepn | BKV Energy | eDaisy 6 | not read yet |
 | aepn | Budget Power | No Gimmicks 12 | verified |
 | aepn | Budget Power | No Gimmicks 18 | verified |
 | aepn | Budget Power | No Gimmicks 24 | mismatch |
@@ -262,12 +250,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Payless Power | PTC 12 Month - Postpaid | verified |
 | aepn | Payless Power | PTC 3 Month - Postpaid | verified |
 | aepn | Payless Power | PTC 6 Month - Postpaid | verified |
-| aepn | Ranchero Power | No Contract Advantage | verified |
-| aepn | Ranchero Power | Ranchero Cheapskate - 3 | verified |
-| aepn | Ranchero Power | Ranchero Fixed Prime - 48 | verified |
-| aepn | Ranchero Power | Ranchero No Worries - 6 | verified |
-| aepn | Ranchero Power | Ranchero Smart & Fixed - 12 | verified |
-| aepn | Ranchero Power | Smart & Fixed - 36 | verified |
 | aepn | Reliant | Reliant Power On 12 Plan | verified |
 | aepn | Reliant | Reliant Power On 13 | verified |
 | aepn | Reliant | Reliant Power On 18 | verified |
@@ -291,11 +273,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Smartenergy Holdings | SmartGreen 24 $200 Bill Credit | mismatch |
 | aepn | Smartenergy Holdings | SmartGreen 3 | verified |
 | aepn | Smartenergy Holdings | SmartGreen 9 $200 Bill Credit | mismatch |
-| aepn | Southern Federal Power | SoFed Better Rate - 18 | verified |
-| aepn | Southern Federal Power | SoFed Digital Saver Plus - 12 | verified |
-| aepn | Southern Federal Power | SoFed Easy Out Fixed - 6 | verified |
-| aepn | Southern Federal Power | SoFed Try Us Out - 3 | verified |
-| aepn | Southern Federal Power | Variable Advantage | verified |
 | aepn | Spark Energy | Choose 12 | no fact sheet |
 | aepn | Spark Energy | Choose 15 | no fact sheet |
 | aepn | Spark Energy | Choose 3 | no fact sheet |
@@ -339,7 +316,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | BKV Energy | Daisy 12 | mismatch |
 | cnp | BKV Energy | Daisy 14 | verified |
 | cnp | BKV Energy | Daisy 36 | verified |
-| cnp | BKV Energy | Daisy 4 | mismatch |
+| cnp | BKV Energy | eDaisy 4 | not read yet |
 | cnp | Budget Power | No Gimmicks 12 | verified |
 | cnp | Budget Power | No Gimmicks 18 | verified |
 | cnp | Budget Power | No Gimmicks 24 | verified |
@@ -418,12 +395,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Payless Power | PTC 12 Month - Postpaid | verified |
 | cnp | Payless Power | PTC 3 Month - Postpaid | verified |
 | cnp | Payless Power | PTC 6 Month - Postpaid | verified |
-| cnp | Ranchero Power | No Contract Advantage | verified |
-| cnp | Ranchero Power | Ranchero Cheapskate - 3 | verified |
-| cnp | Ranchero Power | Ranchero Fixed Prime - 48 | verified |
-| cnp | Ranchero Power | Ranchero No Worries - 6 | verified |
-| cnp | Ranchero Power | Ranchero Smart & Fixed - 12 | verified |
-| cnp | Ranchero Power | Smart & Fixed - 36 | verified |
 | cnp | Reliant | Reliant Power On 12 Plan | verified |
 | cnp | Reliant | Reliant Power On 13 | verified |
 | cnp | Reliant | Reliant Power On 18 | verified |
@@ -447,12 +418,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Smartenergy Holdings | SmartGreen 24 $200 Bill Credit | mismatch |
 | cnp | Smartenergy Holdings | SmartGreen 3 | verified |
 | cnp | Smartenergy Holdings | SmartGreen 9 $200 Bill Credit | mismatch |
-| cnp | Southern Federal Power | SoFed Better Rate - 18 | verified |
-| cnp | Southern Federal Power | SoFed Better Rate - 36 | verified |
-| cnp | Southern Federal Power | SoFed Digital Saver Plus - 12 | verified |
-| cnp | Southern Federal Power | SoFed Easy Out Fixed - 6 | verified |
-| cnp | Southern Federal Power | SoFed Try Us Out - 3 | verified |
-| cnp | Southern Federal Power | Variable Advantage | verified |
 | cnp | Spark Energy | Choose 12 | no fact sheet |
 | cnp | Spark Energy | Choose 15 | no fact sheet |
 | cnp | Spark Energy | Choose 6 | no fact sheet |
@@ -497,8 +462,8 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | lpl | BKV Energy | Daisy 10 | verified |
 | lpl | BKV Energy | Daisy 12 | verified |
 | lpl | BKV Energy | Daisy 14 | verified |
-| lpl | BKV Energy | Daisy 3 | verified |
 | lpl | BKV Energy | Daisy 36 | verified |
+| lpl | BKV Energy | eDaisy 6 | mismatch |
 | lpl | Champion Energy Services | Champ Saver-12 | verified |
 | lpl | Champion Energy Services | Champ Saver-24 | verified |
 | lpl | Chariot Energy | Chariot Freedom | verified |
@@ -551,12 +516,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | lpl | Reliant | Reliant Power On 18 | verified |
 | lpl | Reliant | Reliant Power On 7 Plan | verified |
 | lpl | Reliant | Reliant Power on 24 Plan | verified |
-| lpl | Southern Federal Power | SoFed Better Rate - 18 | mismatch |
-| lpl | Southern Federal Power | SoFed Better Rate - 36 | mismatch |
-| lpl | Southern Federal Power | SoFed Digital Saver Plus - 12 | mismatch |
-| lpl | Southern Federal Power | SoFed Easy Out Fixed - 6 | mismatch |
-| lpl | Southern Federal Power | SoFed Try Us Out - 3 | mismatch |
-| lpl | Southern Federal Power | Variable Advantage | mismatch |
 | lpl | Spark Energy | Choose 12 | no fact sheet |
 | lpl | Spark Energy | Choose 15 | no fact sheet |
 | lpl | Spark Energy | Choose 6 | no fact sheet |
@@ -595,7 +554,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | BKV Energy | Daisy 12 | mismatch |
 | oncor | BKV Energy | Daisy 14 | verified |
 | oncor | BKV Energy | Daisy 36 | verified |
-| oncor | BKV Energy | Daisy 4 | verified |
+| oncor | BKV Energy | eDaisy 4 | not read yet |
 | oncor | Budget Power | No Gimmicks 12 | verified |
 | oncor | Budget Power | No Gimmicks 18 | verified |
 | oncor | Budget Power | No Gimmicks 24 | verified |
@@ -674,12 +633,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Payless Power | PTC 12 Month - Postpaid | verified |
 | oncor | Payless Power | PTC 3 Month - Postpaid | verified |
 | oncor | Payless Power | PTC 6 Month - Postpaid | verified |
-| oncor | Ranchero Power | No Contract Advantage | verified |
-| oncor | Ranchero Power | Ranchero Cheapskate - 3 | verified |
-| oncor | Ranchero Power | Ranchero Fixed Prime - 48 | verified |
-| oncor | Ranchero Power | Ranchero No Worries - 6 | verified |
-| oncor | Ranchero Power | Ranchero Smart & Fixed -12 | verified |
-| oncor | Ranchero Power | Smart & Fixed - 36 | verified |
 | oncor | Reliant | Reliant Power On 12 Plan | verified |
 | oncor | Reliant | Reliant Power On 13 | verified |
 | oncor | Reliant | Reliant Power On 18 | verified |
@@ -703,12 +656,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Smartenergy Holdings | SmartGreen 24 $200 Bill Credit | mismatch |
 | oncor | Smartenergy Holdings | SmartGreen 3 | verified |
 | oncor | Smartenergy Holdings | SmartGreen 9 $200 Bill Credit | verified |
-| oncor | Southern Federal Power | SoFed Better Rate - 18 | verified |
-| oncor | Southern Federal Power | SoFed Better Rate - 36 | verified |
-| oncor | Southern Federal Power | SoFed Digital Saver Plus - 12 | verified |
-| oncor | Southern Federal Power | SoFed Easy Out Fixed - 6 | verified |
-| oncor | Southern Federal Power | SoFed Try Us Out - 3 | verified |
-| oncor | Southern Federal Power | Variable Advantage | verified |
 | oncor | Spark Energy | Choose 12 | no fact sheet |
 | oncor | Spark Energy | Choose 15 | no fact sheet |
 | oncor | Spark Energy | Choose 3 | no fact sheet |
@@ -754,8 +701,8 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | BKV Energy | Daisy 10 | verified |
 | tnmp | BKV Energy | Daisy 12 | mismatch |
 | tnmp | BKV Energy | Daisy 14 | verified |
-| tnmp | BKV Energy | Daisy 3 | verified |
 | tnmp | BKV Energy | Daisy 36 | verified |
+| tnmp | BKV Energy | eDaisy 4 | verified |
 | tnmp | Budget Power | No Gimmicks 12 | verified |
 | tnmp | Budget Power | No Gimmicks 18 | verified |
 | tnmp | Budget Power | No Gimmicks 24 | verified |
@@ -831,12 +778,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Payless Power | PTC 12 Month - Postpaid | verified |
 | tnmp | Payless Power | PTC 3 Month - Postpaid | verified |
 | tnmp | Payless Power | PTC 6 Month - Postpaid | verified |
-| tnmp | Ranchero Power | No Contract Advantage | mismatch |
-| tnmp | Ranchero Power | Ranchero Cheapskate - 3 | mismatch |
-| tnmp | Ranchero Power | Ranchero Fixed Prime - 48 | mismatch |
-| tnmp | Ranchero Power | Ranchero No Worries - 6 | mismatch |
-| tnmp | Ranchero Power | Ranchero Smart & Fixed - 12 | mismatch |
-| tnmp | Ranchero Power | Smart & Fixed - 36 | mismatch |
 | tnmp | Reliant | Reliant Power On 12 Plan | verified |
 | tnmp | Reliant | Reliant Power On 13 | verified |
 | tnmp | Reliant | Reliant Power On 18 | verified |
@@ -860,12 +801,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Smartenergy Holdings | SmartGreen 24 $200 Bill Credit | mismatch |
 | tnmp | Smartenergy Holdings | SmartGreen 3 | verified |
 | tnmp | Smartenergy Holdings | SmartGreen 9 $200 Bill Credit | mismatch |
-| tnmp | Southern Federal Power | SoFed Better Rate - 18 | mismatch |
-| tnmp | Southern Federal Power | SoFed Better Rate - 36 | mismatch |
-| tnmp | Southern Federal Power | SoFed Digital Saver Plus - 12 | mismatch |
-| tnmp | Southern Federal Power | SoFed Easy Out Fixed - 6 | mismatch |
-| tnmp | Southern Federal Power | SoFed Try Us Out- 3 | mismatch |
-| tnmp | Southern Federal Power | Variable Advantage | mismatch |
 | tnmp | Spark Energy | Choose 12 | no fact sheet |
 | tnmp | Spark Energy | Choose 15 | no fact sheet |
 | tnmp | Spark Energy | Choose 3 | no fact sheet |
