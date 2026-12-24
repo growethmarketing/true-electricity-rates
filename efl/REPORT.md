@@ -1,10 +1,10 @@
 # Fact sheet check
-2026-12-23 19:16 UTC · 877 plans in, 877 shown
+2026-12-24 01:35 UTC · 877 plans in, 877 shown
 
-- verified: 674
-- mismatch: 124
-- no fact sheet: 74
-- not read yet: 5
+- verified: 704
+- mismatch: 113
+- no fact sheet: 56
+- not read yet: 4
 
 Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611¢ + $4.9, lpl 6.008¢ + $2.5, oncor 6.8673¢ + $4.06, tnmp 7.771¢ + $7.56
 
@@ -28,11 +28,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Amigo Energy | Sustainable Lifestyle - 3 | verified |
 | aepc | Atlantex Power | Luminous 36 | verified |
 | aepc | Atlantex Power | Luminous 6 | verified |
+| aepc | BKV Energy | Daisy 10 | verified |
 | aepc | BKV Energy | Daisy 12 | mismatch |
-| aepc | BKV Energy | Daisy 13 | mismatch |
-| aepc | BKV Energy | Daisy 18 | mismatch |
-| aepc | BKV Energy | Daisy 24 | mismatch |
-| aepc | BKV Energy | Daisy 4 | mismatch |
+| aepc | BKV Energy | Daisy 15 | verified |
+| aepc | BKV Energy | Daisy 3 | verified |
+| aepc | BKV Energy | Daisy 36 | verified |
 | aepc | Budget Power | No Gimmicks 12 | verified |
 | aepc | Budget Power | No Gimmicks 18 | verified |
 | aepc | Budget Power | No Gimmicks 24 | verified |
@@ -67,9 +67,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Discount Power | Saver 7 | verified |
 | aepc | Energy Texas | No Bull 12 | verified |
 | aepc | Energy Texas | No Bull 24 | mismatch |
-| aepc | Energy Texas | No Bull 3 | verified |
+| aepc | Energy Texas | No Bull 3 | mismatch |
 | aepc | Energy Texas | No Bull 36 | verified |
-| aepc | Energy Texas | No Bull 6 | verified |
+| aepc | Energy Texas | No Bull 6 | mismatch |
 | aepc | Express Energy | Flash Value 12 | verified |
 | aepc | Express Energy | Flash Value 18 | verified |
 | aepc | Express Energy | Speedy 12 | verified |
@@ -130,9 +130,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Revolution Energy | Stars and Stripes Green Flex | verified |
 | aepc | Rhythm | Digital Choice 12 | verified |
 | aepc | Rhythm | Digital Choice 24 | mismatch |
-| aepc | Rhythm | Digital Choice 3 | verified |
+| aepc | Rhythm | Digital Choice 3 | mismatch |
 | aepc | Rhythm | Digital Choice 36 | verified |
-| aepc | Rhythm | Digital Choice 6 | verified |
+| aepc | Rhythm | Digital Choice 6 | mismatch |
 | aepc | Smartenergy Holdings | SmartGreen 12 $200 Bill Credit | mismatch |
 | aepc | Smartenergy Holdings | SmartGreen 24 $200 Bill Credit | verified |
 | aepc | Smartenergy Holdings | SmartGreen 3 | verified |
@@ -149,10 +149,10 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Spark Energy | Choose 6 | no fact sheet |
 | aepc | Spark Energy | Sure Saver 12 | verified |
 | aepc | TXU Energy | Simple Value 12 | verified |
-| aepc | Tara Energy | Basics PTC - 24 | no fact sheet |
-| aepc | Tara Energy | Basics PTC - 36 | no fact sheet |
+| aepc | Tara Energy | Basics PTC - 24 | verified |
+| aepc | Tara Energy | Basics PTC - 36 | verified |
 | aepc | Tara Energy | Sustainable Home Bundle - 3 | verified |
-| aepc | Tara Energy | Value Choice - 12 | no fact sheet |
+| aepc | Tara Energy | Value Choice - 12 | verified |
 | aepc | Texans Choice Power | Choose 12 | mismatch |
 | aepc | Texans Choice Power | Choose 6 | verified |
 | aepc | Texans Choice Power | Texas Instant 12 | verified |
@@ -182,10 +182,10 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Amigo Energy | Sustainable Lifestyle - 3 | mismatch |
 | aepn | Atlantex Power | Luminous 36 | verified |
 | aepn | Atlantex Power | Luminous 6 | verified |
+| aepn | BKV Energy | Daisy 10 | verified |
 | aepn | BKV Energy | Daisy 12 | mismatch |
-| aepn | BKV Energy | Daisy 13 | mismatch |
-| aepn | BKV Energy | Daisy 18 | mismatch |
-| aepn | BKV Energy | Daisy 24 | mismatch |
+| aepn | BKV Energy | Daisy 15 | verified |
+| aepn | BKV Energy | Daisy 36 | verified |
 | aepn | BKV Energy | Daisy 6 | mismatch |
 | aepn | Budget Power | No Gimmicks 12 | verified |
 | aepn | Budget Power | No Gimmicks 18 | verified |
@@ -302,10 +302,10 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Spark Energy | Choose 6 | no fact sheet |
 | aepn | Spark Energy | Sure Saver 12 | verified |
 | aepn | TXU Energy | Simple Value 12 | verified |
-| aepn | Tara Energy | Basics PTC - 24 | no fact sheet |
-| aepn | Tara Energy | Basics PTC - 36 | no fact sheet |
+| aepn | Tara Energy | Basics PTC - 24 | verified |
+| aepn | Tara Energy | Basics PTC - 36 | verified |
 | aepn | Tara Energy | Sustainable Home Bundle - 3 | mismatch |
-| aepn | Tara Energy | Value Choice - 12 | no fact sheet |
+| aepn | Tara Energy | Value Choice - 12 | verified |
 | aepn | Texans Choice Power | Choose 12 | mismatch |
 | aepn | Texans Choice Power | Choose 6 | verified |
 | aepn | Texans Choice Power | Texas Instant 12 | verified |
@@ -335,10 +335,10 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Amigo Energy | Sustainable Lifestyle - 3 | verified |
 | cnp | Atlantex Power | Luminous 36 | verified |
 | cnp | Atlantex Power | Luminous 6 | verified |
+| cnp | BKV Energy | Daisy 10 | verified |
 | cnp | BKV Energy | Daisy 12 | mismatch |
-| cnp | BKV Energy | Daisy 13 | mismatch |
-| cnp | BKV Energy | Daisy 18 | mismatch |
-| cnp | BKV Energy | Daisy 24 | mismatch |
+| cnp | BKV Energy | Daisy 14 | verified |
+| cnp | BKV Energy | Daisy 36 | verified |
 | cnp | BKV Energy | Daisy 4 | mismatch |
 | cnp | Budget Power | No Gimmicks 12 | verified |
 | cnp | Budget Power | No Gimmicks 18 | verified |
@@ -361,7 +361,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Companion Energy | Companion + Perks 6 | verified |
 | cnp | Companion Energy | Companion Pro + Perks 3 | verified |
 | cnp | Constellation Newenergy | 12 Month A/C Protect Plus for 2 Units | verified |
-| cnp | Constellation Newenergy | 14 Month Usage Bill Credit | not read yet |
+| cnp | Constellation Newenergy | 14 Month Usage Bill Credit | verified |
 | cnp | Constellation Newenergy | 36 Month Usage Bill Credit | verified |
 | cnp | Constellation Newenergy | Simple Switch 11 | verified |
 | cnp | Constellation Newenergy | Simple Switch 6 | verified |
@@ -458,10 +458,10 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Spark Energy | Choose 6 | no fact sheet |
 | cnp | Spark Energy | Sure Saver 12 | verified |
 | cnp | TXU Energy | Simple Value 12 | verified |
-| cnp | Tara Energy | Basics PTC - 24 | no fact sheet |
-| cnp | Tara Energy | Basics PTC - 36 | no fact sheet |
+| cnp | Tara Energy | Basics PTC - 24 | verified |
+| cnp | Tara Energy | Basics PTC - 36 | verified |
 | cnp | Tara Energy | Sustainable Home Bundle - 3 | verified |
-| cnp | Tara Energy | Value Choice - 12 | no fact sheet |
+| cnp | Tara Energy | Value Choice - 12 | verified |
 | cnp | Texans Choice Power | Choose 12 | mismatch |
 | cnp | Texans Choice Power | Choose 6 | verified |
 | cnp | Texans Choice Power | Texas Instant 12 | verified |
@@ -494,11 +494,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | lpl | Amigo Energy | Sustainable Lifestyle - 3 | verified |
 | lpl | Atlantex Power | Luminous 36 | verified |
 | lpl | Atlantex Power | Luminous 6 | verified |
+| lpl | BKV Energy | Daisy 10 | verified |
 | lpl | BKV Energy | Daisy 12 | verified |
-| lpl | BKV Energy | Daisy 13 | verified |
-| lpl | BKV Energy | Daisy 18 | verified |
-| lpl | BKV Energy | Daisy 24 | verified |
-| lpl | BKV Energy | Daisy 6 | verified |
+| lpl | BKV Energy | Daisy 14 | verified |
+| lpl | BKV Energy | Daisy 3 | verified |
+| lpl | BKV Energy | Daisy 36 | verified |
 | lpl | Champion Energy Services | Champ Saver-12 | verified |
 | lpl | Champion Energy Services | Champ Saver-24 | verified |
 | lpl | Chariot Energy | Chariot Freedom | verified |
@@ -561,10 +561,10 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | lpl | Spark Energy | Choose 15 | no fact sheet |
 | lpl | Spark Energy | Choose 6 | no fact sheet |
 | lpl | TXU Energy | Simple Value 12 | verified |
-| lpl | Tara Energy | Basics PTC - 24 | no fact sheet |
-| lpl | Tara Energy | Basics PTC - 36 | no fact sheet |
+| lpl | Tara Energy | Basics PTC - 24 | verified |
+| lpl | Tara Energy | Basics PTC - 36 | verified |
 | lpl | Tara Energy | Sustainable Home Bundle - 3 | verified |
-| lpl | Tara Energy | Value Choice - 12 | no fact sheet |
+| lpl | Tara Energy | Value Choice - 12 | verified |
 | lpl | Texans Choice Power | Choose 12 | mismatch |
 | lpl | Texans Choice Power | Choose 6 | verified |
 | lpl | Texans Choice Power | Texas Instant 12 | verified |
@@ -591,11 +591,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Amigo Energy | Sustainable Lifestyle - 3 | verified |
 | oncor | Atlantex Power | Luminous 36 | verified |
 | oncor | Atlantex Power | Luminous 6 | verified |
+| oncor | BKV Energy | Daisy 10 | verified |
 | oncor | BKV Energy | Daisy 12 | mismatch |
-| oncor | BKV Energy | Daisy 13 | mismatch |
-| oncor | BKV Energy | Daisy 18 | mismatch |
-| oncor | BKV Energy | Daisy 24 | mismatch |
-| oncor | BKV Energy | Daisy 6 | mismatch |
+| oncor | BKV Energy | Daisy 14 | verified |
+| oncor | BKV Energy | Daisy 36 | verified |
+| oncor | BKV Energy | Daisy 4 | verified |
 | oncor | Budget Power | No Gimmicks 12 | verified |
 | oncor | Budget Power | No Gimmicks 18 | verified |
 | oncor | Budget Power | No Gimmicks 24 | verified |
@@ -635,7 +635,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Energy Texas | No Bull 24 | mismatch |
 | oncor | Energy Texas | No Bull 3 | mismatch |
 | oncor | Energy Texas | No Bull 36 | verified |
-| oncor | Energy Texas | No Bull 6 | verified |
+| oncor | Energy Texas | No Bull 6 | mismatch |
 | oncor | Express Energy | Flash Value 12 | verified |
 | oncor | Express Energy | Flash Value 18 | verified |
 | oncor | Express Energy | Speedy 12 | verified |
@@ -698,7 +698,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Rhythm | Digital Choice 24 | mismatch |
 | oncor | Rhythm | Digital Choice 3 | mismatch |
 | oncor | Rhythm | Digital Choice 36 | verified |
-| oncor | Rhythm | Digital Choice 6 | verified |
+| oncor | Rhythm | Digital Choice 6 | mismatch |
 | oncor | Smartenergy Holdings | SmartGreen 12 $200 Bill Credit | verified |
 | oncor | Smartenergy Holdings | SmartGreen 24 $200 Bill Credit | mismatch |
 | oncor | Smartenergy Holdings | SmartGreen 3 | verified |
@@ -715,10 +715,10 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Spark Energy | Choose 6 | no fact sheet |
 | oncor | Spark Energy | Sure Saver 12 | verified |
 | oncor | TXU Energy | Simple Value 12 | verified |
-| oncor | Tara Energy | Basics PTC - 24 | no fact sheet |
-| oncor | Tara Energy | Basics PTC - 36 | no fact sheet |
+| oncor | Tara Energy | Basics PTC - 24 | verified |
+| oncor | Tara Energy | Basics PTC - 36 | verified |
 | oncor | Tara Energy | Sustainable Home Bundle - 3 | verified |
-| oncor | Tara Energy | Value Choice - 12 | no fact sheet |
+| oncor | Tara Energy | Value Choice - 12 | verified |
 | oncor | Texans Choice Power | Choose 12 | mismatch |
 | oncor | Texans Choice Power | Choose 6 | verified |
 | oncor | Texans Choice Power | Texas Instant 12 | verified |
@@ -751,11 +751,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Amigo Energy | Sustainable Lifestyle - 3 | mismatch |
 | tnmp | Atlantex Power | Luminous 36 | verified |
 | tnmp | Atlantex Power | Luminous 6 | verified |
+| tnmp | BKV Energy | Daisy 10 | verified |
 | tnmp | BKV Energy | Daisy 12 | mismatch |
-| tnmp | BKV Energy | Daisy 13 | mismatch |
-| tnmp | BKV Energy | Daisy 18 | mismatch |
-| tnmp | BKV Energy | Daisy 24 | mismatch |
-| tnmp | BKV Energy | Daisy 4 | verified |
+| tnmp | BKV Energy | Daisy 14 | verified |
+| tnmp | BKV Energy | Daisy 3 | verified |
+| tnmp | BKV Energy | Daisy 36 | verified |
 | tnmp | Budget Power | No Gimmicks 12 | verified |
 | tnmp | Budget Power | No Gimmicks 18 | verified |
 | tnmp | Budget Power | No Gimmicks 24 | verified |
@@ -872,10 +872,10 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Spark Energy | Choose 6 | no fact sheet |
 | tnmp | Spark Energy | Sure Saver 12 | verified |
 | tnmp | TXU Energy | Simple Value 12 | verified |
-| tnmp | Tara Energy | Basics PTC - 24 | no fact sheet |
-| tnmp | Tara Energy | Basics PTC - 36 | no fact sheet |
+| tnmp | Tara Energy | Basics PTC - 24 | verified |
+| tnmp | Tara Energy | Basics PTC - 36 | verified |
 | tnmp | Tara Energy | Sustainable Home Bundle - 3 | mismatch |
-| tnmp | Tara Energy | Value Choice - 12 | no fact sheet |
+| tnmp | Tara Energy | Value Choice - 12 | verified |
 | tnmp | Texans Choice Power | Choose 12 | mismatch |
 | tnmp | Texans Choice Power | Choose 6 | verified |
 | tnmp | Texans Choice Power | Texas Instant 12 | verified |
