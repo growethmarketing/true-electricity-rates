@@ -1,5 +1,5 @@
 # Fact sheet check
-2026-12-25 10:47 UTC · 812 plans in, 812 shown
+2026-12-25 18:49 UTC · 812 plans in, 812 shown
 
 - verified: 655
 - mismatch: 94
