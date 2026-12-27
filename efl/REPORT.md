@@ -1,10 +1,10 @@
 # Fact sheet check
-2026-12-27 13:36 UTC · 812 plans in, 812 shown
+2026-12-27 19:52 UTC · 812 plans in, 812 shown
 
 - verified: 657
-- mismatch: 94
+- mismatch: 95
 - no fact sheet: 56
-- not read yet: 5
+- not read yet: 4
 
 Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611¢ + $4.9, lpl 6.008¢ + $2.5, oncor 6.8673¢ + $4.06, tnmp 7.771¢ + $7.56
 
@@ -554,7 +554,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | BKV Energy | Daisy 12 | mismatch |
 | oncor | BKV Energy | Daisy 14 | verified |
 | oncor | BKV Energy | Daisy 36 | verified |
-| oncor | BKV Energy | eDaisy 4 | not read yet |
+| oncor | BKV Energy | eDaisy 4 | mismatch |
 | oncor | Budget Power | No Gimmicks 12 | verified |
 | oncor | Budget Power | No Gimmicks 18 | verified |
 | oncor | Budget Power | No Gimmicks 24 | verified |
