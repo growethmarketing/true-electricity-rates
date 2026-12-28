@@ -1,8 +1,8 @@
 # Fact sheet check
-2026-12-28 16:27 UTC · 810 plans in, 810 shown
+2026-12-28 22:41 UTC · 812 plans in, 812 shown
 
-- verified: 655
-- mismatch: 95
+- verified: 661
+- mismatch: 91
 - no fact sheet: 56
 - not read yet: 4
 
@@ -160,6 +160,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Abundance Energy | Confident Renter 12 | verified |
 | aepn | Abundance Energy | Confident Renter 3 | verified |
 | aepn | Abundance Energy | Straight Forward 12 | verified |
+| aepn | Abundance Energy | Straight Forward 24 | verified |
 | aepn | Abundance Energy | Straight Forward 36 | verified |
 | aepn | Ae Texas | Smart Secure 36 | verified |
 | aepn | Ae Texas | Smart Secure 6 | verified |
@@ -351,9 +352,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Discount Power | Saver 18 | verified |
 | cnp | Discount Power | Saver 24 | verified |
 | cnp | Discount Power | Saver 7 | verified |
-| cnp | Energy Texas | No Bull 12 | mismatch |
+| cnp | Energy Texas | No Bull 12 | verified |
 | cnp | Energy Texas | No Bull 24 | mismatch |
-| cnp | Energy Texas | No Bull 3 | mismatch |
+| cnp | Energy Texas | No Bull 3 | verified |
 | cnp | Energy Texas | No Bull 36 | verified |
 | cnp | Energy Texas | No Bull 6 | verified |
 | cnp | Express Energy | Flash Value 12 | verified |
@@ -408,9 +409,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Revolution Energy | Stars and Stripes 9 | verified |
 | cnp | Revolution Energy | Stars and Stripes Flex | verified |
 | cnp | Revolution Energy | Stars and Stripes Green Flex | verified |
-| cnp | Rhythm | Digital Choice 12 | mismatch |
+| cnp | Rhythm | Digital Choice 12 | verified |
 | cnp | Rhythm | Digital Choice 24 | mismatch |
-| cnp | Rhythm | Digital Choice 3 | mismatch |
+| cnp | Rhythm | Digital Choice 3 | verified |
 | cnp | Rhythm | Digital Choice 36 | verified |
 | cnp | Rhythm | Digital Choice 6 | verified |
 | cnp | Smartenergy Holdings | SmartGreen 12 $200 Bill Credit | mismatch |
@@ -446,6 +447,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | lpl | AP Gas & Electric | TrueClassic 12 | verified |
 | lpl | AP Gas & Electric | TrueClassic 24 | verified |
 | lpl | Abundance Energy | Confident Renter 12 | verified |
+| lpl | Abundance Energy | Confident Renter 3 | verified |
 | lpl | Abundance Energy | Straight Forward 12 | verified |
 | lpl | Abundance Energy | Straight Forward 24 | verified |
 | lpl | Abundance Energy | Straight Forward 36 | verified |
