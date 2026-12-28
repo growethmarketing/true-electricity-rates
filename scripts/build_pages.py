@@ -317,6 +317,14 @@ def build_guide():
     print("Guide:", len(cp), "credit plans;", {k: v for k, v in wins.items()})
 build_guide()
 
+# Homepage footer: keep the city link list in step with cities.json (index.html is hand-written, so swap between markers)
+_ix = os.path.join(OUT, "index.html")
+if os.path.exists(_ix):
+    import re as _re
+    _h = open(_ix).read()
+    _n = _re.sub(r"<!--cities-->.*?<!--/cities-->", lambda m: "<!--cities-->" + " · ".join(f'<a href="/{c["slug"]}/">{e(c["name"])}</a>' for c in CITIES) + "<!--/cities-->", _h, flags=_re.S)
+    if _n != _h: open(_ix, "w").write(_n)
+
 today = now.date().isoformat()
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{x}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq></url>\n" for x in urls) + "</urlset>\n")
