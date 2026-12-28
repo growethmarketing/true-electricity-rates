@@ -1,7 +1,7 @@
 # Fact sheet check
-2026-12-28 11:50 UTC · 812 plans in, 812 shown
+2026-12-28 16:27 UTC · 810 plans in, 810 shown
 
-- verified: 657
+- verified: 655
 - mismatch: 95
 - no fact sheet: 56
 - not read yet: 4
@@ -158,9 +158,8 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | AP Gas & Electric | TrueClassic 12 | verified |
 | aepn | AP Gas & Electric | TrueClassic 24 | verified |
 | aepn | Abundance Energy | Confident Renter 12 | verified |
-| aepn | Abundance Energy | Confident Renter 6 | verified |
+| aepn | Abundance Energy | Confident Renter 3 | verified |
 | aepn | Abundance Energy | Straight Forward 12 | verified |
-| aepn | Abundance Energy | Straight Forward 24 | verified |
 | aepn | Abundance Energy | Straight Forward 36 | verified |
 | aepn | Ae Texas | Smart Secure 36 | verified |
 | aepn | Ae Texas | Smart Secure 6 | verified |
@@ -447,7 +446,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | lpl | AP Gas & Electric | TrueClassic 12 | verified |
 | lpl | AP Gas & Electric | TrueClassic 24 | verified |
 | lpl | Abundance Energy | Confident Renter 12 | verified |
-| lpl | Abundance Energy | Confident Renter 6 | verified |
 | lpl | Abundance Energy | Straight Forward 12 | verified |
 | lpl | Abundance Energy | Straight Forward 24 | verified |
 | lpl | Abundance Energy | Straight Forward 36 | verified |
