@@ -1,8 +1,8 @@
 # Fact sheet check
-2026-12-29 17:23 UTC · 812 plans in, 812 shown
+2026-12-29 20:25 UTC · 847 plans in, 847 shown
 
-- verified: 636
-- mismatch: 116
+- verified: 669
+- mismatch: 118
 - no fact sheet: 56
 - not read yet: 4
 
@@ -99,6 +99,13 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Just Energy | Basics PTC - 60 | verified |
 | aepc | Just Energy | Smart Choice - 12 | verified |
 | aepc | Just Energy | Sustainable Living Bundle - 3 | verified |
+| aepc | LFG Power | Lets Go 12 | verified |
+| aepc | LFG Power | Lets Go 24 | verified |
+| aepc | LFG Power | Lets Go 3 | verified |
+| aepc | LFG Power | Lets Go 36 | verified |
+| aepc | LFG Power | Lets Go 6 | verified |
+| aepc | LFG Power | Lets Go Flex | verified |
+| aepc | LFG Power | Lets Go Green Flex | verified |
 | aepc | NEC Co-op Energy | Residential Electricity... Plain and simple. | no fact sheet |
 | aepc | Octopus Energy | Octo Simple 12 | no fact sheet |
 | aepc | Octopus Energy | Octo Simple 14 | no fact sheet |
@@ -241,6 +248,13 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Just Energy | Basics PTC - 60 | verified |
 | aepn | Just Energy | Smart Choice - 12 | verified |
 | aepn | Just Energy | Sustainable Living Bundle - 3 | mismatch |
+| aepn | LFG Power | Lets Go 12 | verified |
+| aepn | LFG Power | Lets Go 24 | verified |
+| aepn | LFG Power | Lets Go 3 | verified |
+| aepn | LFG Power | Lets Go 36 | verified |
+| aepn | LFG Power | Lets Go 6 | verified |
+| aepn | LFG Power | Lets Go Flex | verified |
+| aepn | LFG Power | Lets Go Green Flex | verified |
 | aepn | NEC Co-op Energy | Residential Electricity... Plain and simple. | no fact sheet |
 | aepn | Octopus Energy | Octo Simple 12 | no fact sheet |
 | aepn | Octopus Energy | Octo Simple 14 | no fact sheet |
@@ -354,7 +368,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Discount Power | Saver 7 | verified |
 | cnp | Energy Texas | No Bull 12 | verified |
 | cnp | Energy Texas | No Bull 24 | mismatch |
-| cnp | Energy Texas | No Bull 3 | verified |
+| cnp | Energy Texas | No Bull 3 | mismatch |
 | cnp | Energy Texas | No Bull 36 | verified |
 | cnp | Energy Texas | No Bull 6 | verified |
 | cnp | Express Energy | Flash Value 12 | verified |
@@ -386,6 +400,13 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Just Energy | Basics PTC - 60 | verified |
 | cnp | Just Energy | Smart Choice - 12 | verified |
 | cnp | Just Energy | Sustainable Living Bundle - 3 | verified |
+| cnp | LFG Power | Lets Go 12 | verified |
+| cnp | LFG Power | Lets Go 24 | verified |
+| cnp | LFG Power | Lets Go 3 | verified |
+| cnp | LFG Power | Lets Go 36 | verified |
+| cnp | LFG Power | Lets Go 6 | verified |
+| cnp | LFG Power | Lets Go Flex | verified |
+| cnp | LFG Power | Lets Go Green Flex | verified |
 | cnp | NEC Co-op Energy | Residential Electricity... Plain and simple. | no fact sheet |
 | cnp | Octopus Energy | Octo Simple 12 | no fact sheet |
 | cnp | Octopus Energy | Octo Simple 14 | no fact sheet |
@@ -411,7 +432,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Revolution Energy | Stars and Stripes Green Flex | verified |
 | cnp | Rhythm | Digital Choice 12 | verified |
 | cnp | Rhythm | Digital Choice 24 | mismatch |
-| cnp | Rhythm | Digital Choice 3 | verified |
+| cnp | Rhythm | Digital Choice 3 | mismatch |
 | cnp | Rhythm | Digital Choice 36 | verified |
 | cnp | Rhythm | Digital Choice 6 | verified |
 | cnp | Smartenergy Holdings | SmartGreen 12 $200 Bill Credit | mismatch |
@@ -624,6 +645,13 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Just Energy | Basics PTC - 60 | verified |
 | oncor | Just Energy | Smart Choice - 12 | verified |
 | oncor | Just Energy | Sustainable Living Bundle - 3 | verified |
+| oncor | LFG Power | Lets Go 12 | verified |
+| oncor | LFG Power | Lets Go 24 | verified |
+| oncor | LFG Power | Lets Go 3 | verified |
+| oncor | LFG Power | Lets Go 36 | verified |
+| oncor | LFG Power | Lets Go 6 | verified |
+| oncor | LFG Power | Lets Go Flex | verified |
+| oncor | LFG Power | Lets Go Green Flex | verified |
 | oncor | NEC Co-op Energy | Residential Electricity... Plain and simple. | mismatch |
 | oncor | Octopus Energy | Octo Simple 12 | not read yet |
 | oncor | Octopus Energy | Octo Simple 14 | not read yet |
@@ -769,6 +797,13 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Just Energy | Basics PTC - 60 | verified |
 | tnmp | Just Energy | Smart Choice - 12 | verified |
 | tnmp | Just Energy | Sustainable Living Bundle - 3 | mismatch |
+| tnmp | LFG Power | Lets Go 12 | verified |
+| tnmp | LFG Power | Lets Go 24 | verified |
+| tnmp | LFG Power | Lets Go 3 | verified |
+| tnmp | LFG Power | Lets Go 36 | verified |
+| tnmp | LFG Power | Lets Go 6 | verified |
+| tnmp | LFG Power | Lets Go Flex | verified |
+| tnmp | LFG Power | Lets Go Green Flex | verified |
 | tnmp | NEC Co-op Energy | Residential Electricity... Plain and simple. | no fact sheet |
 | tnmp | Octopus Energy | Octo Simple 12 | no fact sheet |
 | tnmp | Octopus Energy | Octo Simple 14 | no fact sheet |
