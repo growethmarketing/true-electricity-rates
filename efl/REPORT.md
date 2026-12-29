@@ -1,8 +1,8 @@
 # Fact sheet check
-2026-12-29 07:22 UTC · 812 plans in, 812 shown
+2026-12-29 17:23 UTC · 812 plans in, 812 shown
 
-- verified: 661
-- mismatch: 91
+- verified: 636
+- mismatch: 116
 - no fact sheet: 56
 - not read yet: 4
 
@@ -20,14 +20,14 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Abundance Energy | Straight Forward 12 | verified |
 | aepc | Abundance Energy | Straight Forward 24 | verified |
 | aepc | Abundance Energy | Straight Forward 36 | verified |
-| aepc | Ae Texas | Smart Secure 36 | verified |
-| aepc | Ae Texas | Smart Secure 6 | verified |
+| aepc | Ae Texas | Smart Secure 36 | mismatch |
+| aepc | Ae Texas | Smart Secure 6 | mismatch |
 | aepc | Amigo Energy | Basics PTC - 24 | verified |
 | aepc | Amigo Energy | Basics PTC - 36 | verified |
 | aepc | Amigo Energy | Power Perks - 12 | verified |
 | aepc | Amigo Energy | Sustainable Lifestyle - 3 | verified |
-| aepc | Atlantex Power | Luminous 36 | verified |
-| aepc | Atlantex Power | Luminous 6 | verified |
+| aepc | Atlantex Power | Luminous 36 | mismatch |
+| aepc | Atlantex Power | Luminous 6 | mismatch |
 | aepc | BKV Energy | Daisy 10 | verified |
 | aepc | BKV Energy | Daisy 12 | mismatch |
 | aepc | BKV Energy | Daisy 15 | verified |
@@ -162,14 +162,14 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Abundance Energy | Straight Forward 12 | verified |
 | aepn | Abundance Energy | Straight Forward 24 | verified |
 | aepn | Abundance Energy | Straight Forward 36 | verified |
-| aepn | Ae Texas | Smart Secure 36 | verified |
-| aepn | Ae Texas | Smart Secure 6 | verified |
+| aepn | Ae Texas | Smart Secure 36 | mismatch |
+| aepn | Ae Texas | Smart Secure 6 | mismatch |
 | aepn | Amigo Energy | Basics PTC - 24 | verified |
 | aepn | Amigo Energy | Basics PTC - 36 | verified |
 | aepn | Amigo Energy | Power Perks - 12 | verified |
 | aepn | Amigo Energy | Sustainable Lifestyle - 3 | mismatch |
-| aepn | Atlantex Power | Luminous 36 | verified |
-| aepn | Atlantex Power | Luminous 6 | verified |
+| aepn | Atlantex Power | Luminous 36 | mismatch |
+| aepn | Atlantex Power | Luminous 6 | mismatch |
 | aepn | BKV Energy | Daisy 10 | verified |
 | aepn | BKV Energy | Daisy 12 | mismatch |
 | aepn | BKV Energy | Daisy 15 | verified |
@@ -304,14 +304,14 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Abundance Energy | Straight Forward 12 | verified |
 | cnp | Abundance Energy | Straight Forward 24 | verified |
 | cnp | Abundance Energy | Straight Forward 36 | verified |
-| cnp | Ae Texas | Smart Secure 36 | verified |
-| cnp | Ae Texas | Smart Secure 6 | verified |
+| cnp | Ae Texas | Smart Secure 36 | mismatch |
+| cnp | Ae Texas | Smart Secure 6 | mismatch |
 | cnp | Amigo Energy | Basics PTC - 24 | verified |
 | cnp | Amigo Energy | Basics PTC - 36 | verified |
 | cnp | Amigo Energy | Power Perks - 12 | verified |
 | cnp | Amigo Energy | Sustainable Lifestyle - 3 | verified |
-| cnp | Atlantex Power | Luminous 36 | verified |
-| cnp | Atlantex Power | Luminous 6 | verified |
+| cnp | Atlantex Power | Luminous 36 | mismatch |
+| cnp | Atlantex Power | Luminous 6 | mismatch |
 | cnp | BKV Energy | Daisy 10 | verified |
 | cnp | BKV Energy | Daisy 12 | mismatch |
 | cnp | BKV Energy | Daisy 14 | verified |
@@ -319,7 +319,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | BKV Energy | eDaisy 4 | verified |
 | cnp | Budget Power | No Gimmicks 12 | verified |
 | cnp | Budget Power | No Gimmicks 18 | verified |
-| cnp | Budget Power | No Gimmicks 24 | verified |
+| cnp | Budget Power | No Gimmicks 24 | mismatch |
 | cnp | Budget Power | No Gimmicks 36 | verified |
 | cnp | Budget Power | Prime 12 | verified |
 | cnp | Champion Energy Services | Champ Saver-12 | verified |
@@ -451,14 +451,14 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | lpl | Abundance Energy | Straight Forward 12 | verified |
 | lpl | Abundance Energy | Straight Forward 24 | verified |
 | lpl | Abundance Energy | Straight Forward 36 | verified |
-| lpl | Ae Texas | Smart Secure 36 | verified |
-| lpl | Ae Texas | Smart Secure 6 | verified |
+| lpl | Ae Texas | Smart Secure 36 | mismatch |
+| lpl | Ae Texas | Smart Secure 6 | mismatch |
 | lpl | Amigo Energy | Basics PTC - 24 | verified |
 | lpl | Amigo Energy | Basics PTC - 36 | verified |
 | lpl | Amigo Energy | Power Perks - 12 | verified |
 | lpl | Amigo Energy | Sustainable Lifestyle - 3 | verified |
-| lpl | Atlantex Power | Luminous 36 | verified |
-| lpl | Atlantex Power | Luminous 6 | verified |
+| lpl | Atlantex Power | Luminous 36 | mismatch |
+| lpl | Atlantex Power | Luminous 6 | mismatch |
 | lpl | BKV Energy | Daisy 10 | verified |
 | lpl | BKV Energy | Daisy 12 | verified |
 | lpl | BKV Energy | Daisy 14 | verified |
@@ -542,14 +542,14 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Abundance Energy | Straight Forward 12 | verified |
 | oncor | Abundance Energy | Straight Forward 24 | verified |
 | oncor | Abundance Energy | Straight Forward 36 | verified |
-| oncor | Ae Texas | Smart Secure 36 | verified |
-| oncor | Ae Texas | Smart Secure 6 | verified |
+| oncor | Ae Texas | Smart Secure 36 | mismatch |
+| oncor | Ae Texas | Smart Secure 6 | mismatch |
 | oncor | Amigo Energy | Basics PTC - 24 | verified |
 | oncor | Amigo Energy | Basics PTC - 36 | verified |
 | oncor | Amigo Energy | Power Perks - 12 | verified |
 | oncor | Amigo Energy | Sustainable Lifestyle - 3 | verified |
-| oncor | Atlantex Power | Luminous 36 | verified |
-| oncor | Atlantex Power | Luminous 6 | verified |
+| oncor | Atlantex Power | Luminous 36 | mismatch |
+| oncor | Atlantex Power | Luminous 6 | mismatch |
 | oncor | BKV Energy | Daisy 10 | verified |
 | oncor | BKV Energy | Daisy 12 | mismatch |
 | oncor | BKV Energy | Daisy 14 | verified |
@@ -690,14 +690,14 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Abundance Energy | Straight Forward 12 | verified |
 | tnmp | Abundance Energy | Straight Forward 24 | verified |
 | tnmp | Abundance Energy | Straight Forward 36 | verified |
-| tnmp | Ae Texas | Smart Secure 36 | verified |
-| tnmp | Ae Texas | Smart Secure 6 | verified |
+| tnmp | Ae Texas | Smart Secure 36 | mismatch |
+| tnmp | Ae Texas | Smart Secure 6 | mismatch |
 | tnmp | Amigo Energy | Basics PTC - 24 | mismatch |
 | tnmp | Amigo Energy | Basics PTC - 36 | verified |
 | tnmp | Amigo Energy | Power Perks - 12 | verified |
 | tnmp | Amigo Energy | Sustainable Lifestyle - 3 | mismatch |
-| tnmp | Atlantex Power | Luminous 36 | verified |
-| tnmp | Atlantex Power | Luminous 6 | verified |
+| tnmp | Atlantex Power | Luminous 36 | mismatch |
+| tnmp | Atlantex Power | Luminous 6 | mismatch |
 | tnmp | BKV Energy | Daisy 10 | verified |
 | tnmp | BKV Energy | Daisy 12 | mismatch |
 | tnmp | BKV Energy | Daisy 14 | verified |
