@@ -19,5 +19,26 @@
     "zip": "78401",
     "tdu": "aepc",
     "intro": "Corpus Christi is served by AEP Texas Central, which delivers power across the Coastal Bend while you pick the retail plan. The city has everything from older bungalows near the bay to newer houses on the Southside, and the warm, humid coastal climate means a long cooling season. Your usage pattern, not the 1,000 kWh sticker price, decides which plan is actually cheapest."
+  },
+  {
+    "name": "McKinney",
+    "slug": "mckinney-electricity-rates",
+    "zip": "75070",
+    "tdu": "oncor",
+    "intro": "McKinney is in Oncor's territory up in Collin County, so Oncor runs the lines and handles outages while you choose who sells you the power. The city is full of family neighborhoods with good-sized single-family homes, and North Texas summers keep the AC working hard for months. Bigger houses with big summer bills are exactly where a plan's real cost and its advertised rate drift apart."
+  },
+  {
+    "name": "League City",
+    "slug": "league-city-electricity-rates",
+    "zip": "77573",
+    "tdu": "tnmp",
+    "intro": "League City, between Houston and Galveston, gets its power delivered by TNMP (Texas-New Mexico Power), not CenterPoint, so its delivery charges and plan prices differ from the Houston side. Most homes here are suburban single-family houses, and the muggy Gulf Coast heat means a long air-conditioning season. Comparing plans by what you'd actually pay at your usage beats trusting the 1,000 kWh sticker price."
+  },
+  {
+    "name": "Abilene",
+    "slug": "abilene-electricity-rates",
+    "zip": "79601",
+    "tdu": "aepn",
+    "intro": "Abilene is served by AEP Texas North, which owns the wires across West Central Texas while you pick the retail plan. The city mixes older houses near downtown with newer neighborhoods on the south side, and hot, dry summers mean the AC carries most of the bill. With usage swinging between mild and hot months, the advertised 1,000 kWh rate rarely tells the whole story."
   }
 ]
