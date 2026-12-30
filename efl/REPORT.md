@@ -1,8 +1,8 @@
 # Fact sheet check
-2026-12-30 17:08 UTC · 814 plans in, 814 shown
+2026-12-30 23:45 UTC · 814 plans in, 814 shown
 
-- verified: 636
-- mismatch: 118
+- verified: 632
+- mismatch: 122
 - no fact sheet: 56
 - not read yet: 4
 
@@ -68,7 +68,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Energy Texas | No Bull 12 | verified |
 | aepc | Energy Texas | No Bull 24 | mismatch |
 | aepc | Energy Texas | No Bull 3 | mismatch |
-| aepc | Energy Texas | No Bull 36 | verified |
+| aepc | Energy Texas | No Bull 36 | mismatch |
 | aepc | Energy Texas | No Bull 6 | mismatch |
 | aepc | Express Energy | Flash Value 12 | verified |
 | aepc | Express Energy | Flash Value 18 | verified |
@@ -125,7 +125,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Rhythm | Digital Choice 12 | verified |
 | aepc | Rhythm | Digital Choice 24 | mismatch |
 | aepc | Rhythm | Digital Choice 3 | mismatch |
-| aepc | Rhythm | Digital Choice 36 | verified |
+| aepc | Rhythm | Digital Choice 36 | mismatch |
 | aepc | Rhythm | Digital Choice 6 | mismatch |
 | aepc | Smartenergy Holdings | SmartGreen 12 $200 Bill Credit | mismatch |
 | aepc | Smartenergy Holdings | SmartGreen 24 $200 Bill Credit | verified |
@@ -352,7 +352,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Discount Power | Saver 18 | verified |
 | cnp | Discount Power | Saver 24 | verified |
 | cnp | Discount Power | Saver 7 | verified |
-| cnp | Energy Texas | No Bull 12 | verified |
+| cnp | Energy Texas | No Bull 12 | mismatch |
 | cnp | Energy Texas | No Bull 24 | mismatch |
 | cnp | Energy Texas | No Bull 3 | mismatch |
 | cnp | Energy Texas | No Bull 36 | verified |
@@ -409,7 +409,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Revolution Energy | Stars and Stripes 9 | verified |
 | cnp | Revolution Energy | Stars and Stripes Flex | verified |
 | cnp | Revolution Energy | Stars and Stripes Green Flex | verified |
-| cnp | Rhythm | Digital Choice 12 | verified |
+| cnp | Rhythm | Digital Choice 12 | mismatch |
 | cnp | Rhythm | Digital Choice 24 | mismatch |
 | cnp | Rhythm | Digital Choice 3 | mismatch |
 | cnp | Rhythm | Digital Choice 36 | verified |
