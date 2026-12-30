@@ -1,7 +1,7 @@
 # Fact sheet check
-2026-12-30 06:47 UTC · 812 plans in, 812 shown
+2026-12-30 17:08 UTC · 814 plans in, 814 shown
 
-- verified: 634
+- verified: 636
 - mismatch: 118
 - no fact sheet: 56
 - not read yet: 4
@@ -428,6 +428,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Tara Energy | Sustainable Home Bundle - 3 | verified |
 | cnp | Tara Energy | Value Choice - 12 | verified |
 | cnp | Texans Choice Power | Choose 12 | mismatch |
+| cnp | Texans Choice Power | Choose 3 | verified |
 | cnp | Texans Choice Power | Choose 6 | verified |
 | cnp | Texans Choice Power | Texas Instant 12 | verified |
 | cnp | Think Energy | Think Basic 3 | verified |
@@ -667,6 +668,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Tara Energy | Sustainable Home Bundle - 3 | verified |
 | oncor | Tara Energy | Value Choice - 12 | verified |
 | oncor | Texans Choice Power | Choose 12 | mismatch |
+| oncor | Texans Choice Power | Choose 3 | verified |
 | oncor | Texans Choice Power | Choose 6 | verified |
 | oncor | Texans Choice Power | Texas Instant 12 | verified |
 | oncor | Think Energy | Think Basic 3 | verified |
