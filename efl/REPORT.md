@@ -1,10 +1,10 @@
 # Fact sheet check
-2026-12-31 17:20 UTC · 814 plans in, 814 shown
+2026-12-31 23:43 UTC · 789 plans in, 789 shown
 
-- verified: 632
-- mismatch: 121
-- no fact sheet: 57
-- not read yet: 4
+- verified: 564
+- mismatch: 115
+- no fact sheet: 105
+- not read yet: 5
 
 Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611¢ + $4.9, lpl 6.008¢ + $2.5, oncor 6.8673¢ + $4.06, tnmp 7.771¢ + $7.56
 
@@ -15,11 +15,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | AP Gas & Electric | True Classic 14 | mismatch |
 | aepc | AP Gas & Electric | TrueClassic 12 | verified |
 | aepc | AP Gas & Electric | TrueClassic 24 | verified |
-| aepc | Abundance Energy | Confident Renter 12 | verified |
-| aepc | Abundance Energy | Confident Renter 3 | verified |
-| aepc | Abundance Energy | Straight Forward 12 | verified |
-| aepc | Abundance Energy | Straight Forward 24 | verified |
-| aepc | Abundance Energy | Straight Forward 36 | verified |
+| aepc | Abundance Energy | Confident Renter 12 | no fact sheet |
+| aepc | Abundance Energy | Confident Renter 3 | no fact sheet |
+| aepc | Abundance Energy | Straight Forward 12 | no fact sheet |
+| aepc | Abundance Energy | Straight Forward 24 | no fact sheet |
+| aepc | Abundance Energy | Straight Forward 36 | no fact sheet |
 | aepc | Ae Texas | Smart Secure 36 | mismatch |
 | aepc | Ae Texas | Smart Secure 6 | mismatch |
 | aepc | Amigo Energy | Basics PTC - 24 | verified |
@@ -66,7 +66,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Discount Power | Saver 24 | verified |
 | aepc | Discount Power | Saver 7 | verified |
 | aepc | Energy Texas | No Bull 12 | verified |
-| aepc | Energy Texas | No Bull 24 | mismatch |
+| aepc | Energy Texas | No Bull 24 | verified |
 | aepc | Energy Texas | No Bull 3 | mismatch |
 | aepc | Energy Texas | No Bull 36 | mismatch |
 | aepc | Energy Texas | No Bull 6 | mismatch |
@@ -123,7 +123,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Revolution Energy | Stars and Stripes Flex | verified |
 | aepc | Revolution Energy | Stars and Stripes Green Flex | verified |
 | aepc | Rhythm | Digital Choice 12 | verified |
-| aepc | Rhythm | Digital Choice 24 | mismatch |
+| aepc | Rhythm | Digital Choice 24 | verified |
 | aepc | Rhythm | Digital Choice 3 | mismatch |
 | aepc | Rhythm | Digital Choice 36 | mismatch |
 | aepc | Rhythm | Digital Choice 6 | mismatch |
@@ -147,9 +147,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Think Energy | Think Clean 12 | verified |
 | aepc | Think Energy | Think Clean 24 | verified |
 | aepc | Trieagle Energy | Simple Savings 12 | verified |
-| aepc | True Power | True Value 12 | verified |
-| aepc | True Power | True Value 24 | verified |
-| aepc | True Power | True Value 36 | verified |
+| aepc | True Power | True Value 12 | no fact sheet |
+| aepc | True Power | True Value 24 | no fact sheet |
+| aepc | True Power | True Value 36 | no fact sheet |
 | aepc | Veteran Energy | Basic 11 | verified |
 | aepc | Veteran Energy | Basic 12 | verified |
 | aepn | AP Gas & Electric | Simple Saver 3 | verified |
@@ -157,11 +157,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | AP Gas & Electric | True Classic 14 | mismatch |
 | aepn | AP Gas & Electric | TrueClassic 12 | verified |
 | aepn | AP Gas & Electric | TrueClassic 24 | verified |
-| aepn | Abundance Energy | Confident Renter 12 | verified |
-| aepn | Abundance Energy | Confident Renter 3 | verified |
-| aepn | Abundance Energy | Straight Forward 12 | verified |
-| aepn | Abundance Energy | Straight Forward 24 | verified |
-| aepn | Abundance Energy | Straight Forward 36 | verified |
+| aepn | Abundance Energy | Confident Renter 12 | no fact sheet |
+| aepn | Abundance Energy | Confident Renter 3 | no fact sheet |
+| aepn | Abundance Energy | Straight Forward 12 | no fact sheet |
+| aepn | Abundance Energy | Straight Forward 24 | no fact sheet |
+| aepn | Abundance Energy | Straight Forward 36 | no fact sheet |
 | aepn | Ae Texas | Smart Secure 36 | mismatch |
 | aepn | Ae Texas | Smart Secure 6 | mismatch |
 | aepn | Amigo Energy | Basics PTC - 24 | verified |
@@ -229,7 +229,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Green Mountain Energy Company | Pollution Free e-Plus 24 Choice | verified |
 | aepn | Green Mountain Energy Company | Pollution Free e-Plus 7 Choice | verified |
 | aepn | Infuse Energy | Essential Infusion 12 | verified |
-| aepn | Infuse Energy | Essential Infusion 24 | verified |
+| aepn | Infuse Energy | Essential Infusion 24 | not read yet |
 | aepn | Infuse Energy | Essential Infusion 3 | verified |
 | aepn | Infuse Energy | Essential Infusion 36 | verified |
 | aepn | Infuse Energy | Essential Infusion 6 | verified |
@@ -289,9 +289,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Think Energy | Think Clean 12 | verified |
 | aepn | Think Energy | Think Clean 24 | verified |
 | aepn | Trieagle Energy | Simple Savings 12 | verified |
-| aepn | True Power | True Value 12 | verified |
-| aepn | True Power | True Value 24 | verified |
-| aepn | True Power | True Value 36 | verified |
+| aepn | True Power | True Value 12 | no fact sheet |
+| aepn | True Power | True Value 24 | no fact sheet |
+| aepn | True Power | True Value 36 | no fact sheet |
 | aepn | Veteran Energy | Basic 11 | verified |
 | aepn | Veteran Energy | Basic 12 | verified |
 | cnp | AP Gas & Electric | Simple Saver 3 | verified |
@@ -299,11 +299,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | AP Gas & Electric | True Classic 14 | mismatch |
 | cnp | AP Gas & Electric | TrueClassic 12 | verified |
 | cnp | AP Gas & Electric | TrueClassic 24 | verified |
-| cnp | Abundance Energy | Confident Renter 12 | verified |
-| cnp | Abundance Energy | Confident Renter 3 | verified |
-| cnp | Abundance Energy | Straight Forward 12 | verified |
-| cnp | Abundance Energy | Straight Forward 24 | verified |
-| cnp | Abundance Energy | Straight Forward 36 | verified |
+| cnp | Abundance Energy | Confident Renter 12 | no fact sheet |
+| cnp | Abundance Energy | Confident Renter 3 | no fact sheet |
+| cnp | Abundance Energy | Straight Forward 12 | no fact sheet |
+| cnp | Abundance Energy | Straight Forward 24 | no fact sheet |
+| cnp | Abundance Energy | Straight Forward 36 | no fact sheet |
 | cnp | Ae Texas | Smart Secure 36 | mismatch |
 | cnp | Ae Texas | Smart Secure 6 | mismatch |
 | cnp | Amigo Energy | Basics PTC - 24 | verified |
@@ -352,8 +352,8 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Discount Power | Saver 18 | verified |
 | cnp | Discount Power | Saver 24 | verified |
 | cnp | Discount Power | Saver 7 | verified |
-| cnp | Energy Texas | No Bull 12 | mismatch |
-| cnp | Energy Texas | No Bull 24 | mismatch |
+| cnp | Energy Texas | No Bull 12 | verified |
+| cnp | Energy Texas | No Bull 24 | verified |
 | cnp | Energy Texas | No Bull 3 | mismatch |
 | cnp | Energy Texas | No Bull 36 | verified |
 | cnp | Energy Texas | No Bull 6 | verified |
@@ -409,8 +409,8 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Revolution Energy | Stars and Stripes 9 | verified |
 | cnp | Revolution Energy | Stars and Stripes Flex | verified |
 | cnp | Revolution Energy | Stars and Stripes Green Flex | verified |
-| cnp | Rhythm | Digital Choice 12 | mismatch |
-| cnp | Rhythm | Digital Choice 24 | mismatch |
+| cnp | Rhythm | Digital Choice 12 | verified |
+| cnp | Rhythm | Digital Choice 24 | verified |
 | cnp | Rhythm | Digital Choice 3 | mismatch |
 | cnp | Rhythm | Digital Choice 36 | verified |
 | cnp | Rhythm | Digital Choice 6 | verified |
@@ -435,9 +435,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Think Energy | Think Clean 12 | verified |
 | cnp | Think Energy | Think Clean 24 | verified |
 | cnp | Trieagle Energy | Simple Savings 12 | verified |
-| cnp | True Power | True Value 12 | verified |
-| cnp | True Power | True Value 24 | verified |
-| cnp | True Power | True Value 36 | verified |
+| cnp | True Power | True Value 12 | no fact sheet |
+| cnp | True Power | True Value 24 | no fact sheet |
+| cnp | True Power | True Value 36 | no fact sheet |
 | cnp | Varsity Energy | TOUCHDOWN 12 | verified |
 | cnp | Varsity Energy | TOUCHDOWN 24 | verified |
 | cnp | Veteran Energy | Basic 11 | verified |
@@ -447,11 +447,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | lpl | AP Gas & Electric | True Classic 14 | mismatch |
 | lpl | AP Gas & Electric | TrueClassic 12 | verified |
 | lpl | AP Gas & Electric | TrueClassic 24 | verified |
-| lpl | Abundance Energy | Confident Renter 12 | verified |
-| lpl | Abundance Energy | Confident Renter 3 | verified |
-| lpl | Abundance Energy | Straight Forward 12 | verified |
-| lpl | Abundance Energy | Straight Forward 24 | verified |
-| lpl | Abundance Energy | Straight Forward 36 | verified |
+| lpl | Abundance Energy | Confident Renter 12 | no fact sheet |
+| lpl | Abundance Energy | Confident Renter 3 | no fact sheet |
+| lpl | Abundance Energy | Straight Forward 12 | no fact sheet |
+| lpl | Abundance Energy | Straight Forward 24 | no fact sheet |
+| lpl | Abundance Energy | Straight Forward 36 | no fact sheet |
 | lpl | Ae Texas | Smart Secure 36 | mismatch |
 | lpl | Ae Texas | Smart Secure 6 | mismatch |
 | lpl | Amigo Energy | Basics PTC - 24 | verified |
@@ -530,19 +530,19 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | lpl | Texans Choice Power | Texas Instant 12 | verified |
 | lpl | Think Energy | Think Clean 12 | verified |
 | lpl | Think Energy | Think Clean 24 | verified |
-| lpl | True Power | True Value 12 | verified |
-| lpl | True Power | True Value 24 | verified |
-| lpl | True Power | True Value 36 | verified |
+| lpl | True Power | True Value 12 | no fact sheet |
+| lpl | True Power | True Value 24 | no fact sheet |
+| lpl | True Power | True Value 36 | no fact sheet |
 | oncor | AP Gas & Electric | Simple Saver 3 | no fact sheet |
 | oncor | AP Gas & Electric | SimpleSaver 12 | no fact sheet |
 | oncor | AP Gas & Electric | True Classic 14 | no fact sheet |
 | oncor | AP Gas & Electric | TrueClassic 12 | no fact sheet |
 | oncor | AP Gas & Electric | TrueClassic 24 | no fact sheet |
-| oncor | Abundance Energy | Confident Renter 12 | verified |
-| oncor | Abundance Energy | Confident Renter 3 | verified |
-| oncor | Abundance Energy | Straight Forward 12 | verified |
-| oncor | Abundance Energy | Straight Forward 24 | verified |
-| oncor | Abundance Energy | Straight Forward 36 | verified |
+| oncor | Abundance Energy | Confident Renter 12 | no fact sheet |
+| oncor | Abundance Energy | Confident Renter 3 | no fact sheet |
+| oncor | Abundance Energy | Straight Forward 12 | no fact sheet |
+| oncor | Abundance Energy | Straight Forward 24 | no fact sheet |
+| oncor | Abundance Energy | Straight Forward 36 | no fact sheet |
 | oncor | Ae Texas | Smart Secure 36 | mismatch |
 | oncor | Ae Texas | Smart Secure 6 | mismatch |
 | oncor | Amigo Energy | Basics PTC - 24 | verified |
@@ -567,11 +567,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Chariot Energy | Chariot Choice 36 | verified |
 | oncor | Chariot Energy | Chariot Freedom | verified |
 | oncor | Chariot Energy | GridPlus 12 | verified |
-| oncor | Cirro Energy | Smart Simple 12 | verified |
-| oncor | Cirro Energy | Smart Simple 13 | verified |
-| oncor | Cirro Energy | Smart Simple 18 | verified |
-| oncor | Cirro Energy | Smart Simple 24 | verified |
-| oncor | Cirro Energy | Smart Simple 7 | verified |
 | oncor | CleanSky Energy | Embrace Green 12 - New Customer Special | verified |
 | oncor | CleanSky Energy | Embrace Green 24 - New Customer Special | verified |
 | oncor | CleanSky Energy | Embrace Green 6 - New Customer Special | verified |
@@ -581,16 +576,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Constellation Newenergy | 12 Month A/C Protect Plus for 2 Units | verified |
 | oncor | Constellation Newenergy | 36 Month Usage Bill Credit | verified |
 | oncor | Constellation Newenergy | Simple Switch 6 | verified |
-| oncor | Direct Energy | Autopay Texas 12 | verified |
-| oncor | Direct Energy | Autopay Texas 13 | verified |
-| oncor | Direct Energy | Autopay Texas 18 | verified |
-| oncor | Direct Energy | Autopay Texas 24 | verified |
-| oncor | Direct Energy | Autopay Texas 7 | verified |
-| oncor | Discount Power | Saver 12 | verified |
-| oncor | Discount Power | Saver 13 | verified |
-| oncor | Discount Power | Saver 18 | verified |
-| oncor | Discount Power | Saver 24 | verified |
-| oncor | Discount Power | Saver 7 | verified |
 | oncor | Energy Texas | No Bull 12 | mismatch |
 | oncor | Energy Texas | No Bull 24 | mismatch |
 | oncor | Energy Texas | No Bull 3 | mismatch |
@@ -607,11 +592,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Gexa Energy | Gexa Eco Choice 12 | verified |
 | oncor | Gexa Energy | Gexa Eco Choice 3 | verified |
 | oncor | Gexa Energy | Gexa Eco Choice 6 | mismatch |
-| oncor | Green Mountain Energy Company | Pollution Free e-Plus 12 Choice | verified |
-| oncor | Green Mountain Energy Company | Pollution Free e-Plus 13 Choice | verified |
-| oncor | Green Mountain Energy Company | Pollution Free e-Plus 18 Choice | verified |
-| oncor | Green Mountain Energy Company | Pollution Free e-Plus 24 Choice | verified |
-| oncor | Green Mountain Energy Company | Pollution Free e-Plus 7 Choice | verified |
 | oncor | Infuse Energy | Essential Infusion 12 | verified |
 | oncor | Infuse Energy | Essential Infusion 24 | verified |
 | oncor | Infuse Energy | Essential Infusion 3 | verified |
@@ -634,11 +614,6 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Payless Power | PTC 12 Month - Postpaid | verified |
 | oncor | Payless Power | PTC 3 Month - Postpaid | verified |
 | oncor | Payless Power | PTC 6 Month - Postpaid | verified |
-| oncor | Reliant | Reliant Power On 12 Plan | verified |
-| oncor | Reliant | Reliant Power On 13 | verified |
-| oncor | Reliant | Reliant Power On 18 | verified |
-| oncor | Reliant | Reliant Power On 24 Plan | verified |
-| oncor | Reliant | Reliant Power On 7 Plan | verified |
 | oncor | Revolution Energy | Liberty Bell Flex | verified |
 | oncor | Revolution Energy | Liberty Bell Green Flex | verified |
 | oncor | Revolution Energy | Stars and Stripes 12 | verified |
@@ -675,9 +650,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Think Energy | Think Clean 12 | verified |
 | oncor | Think Energy | Think Clean 24 | verified |
 | oncor | Trieagle Energy | Simple Savings 12 | verified |
-| oncor | True Power | True Value 12 | verified |
-| oncor | True Power | True Value 24 | verified |
-| oncor | True Power | True Value 36 | verified |
+| oncor | True Power | True Value 12 | no fact sheet |
+| oncor | True Power | True Value 24 | no fact sheet |
+| oncor | True Power | True Value 36 | no fact sheet |
 | oncor | Varsity Energy | TOUCHDOWN 12 | verified |
 | oncor | Varsity Energy | TOUCHDOWN 24 | verified |
 | oncor | Veteran Energy | Basic 11 | verified |
@@ -687,11 +662,11 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | AP Gas & Electric | True Classic 14 | verified |
 | tnmp | AP Gas & Electric | TrueClassic 12 | verified |
 | tnmp | AP Gas & Electric | TrueClassic 24 | verified |
-| tnmp | Abundance Energy | Confident Renter 12 | verified |
-| tnmp | Abundance Energy | Confident Renter 3 | verified |
-| tnmp | Abundance Energy | Straight Forward 12 | verified |
-| tnmp | Abundance Energy | Straight Forward 24 | verified |
-| tnmp | Abundance Energy | Straight Forward 36 | verified |
+| tnmp | Abundance Energy | Confident Renter 12 | no fact sheet |
+| tnmp | Abundance Energy | Confident Renter 3 | no fact sheet |
+| tnmp | Abundance Energy | Straight Forward 12 | no fact sheet |
+| tnmp | Abundance Energy | Straight Forward 24 | no fact sheet |
+| tnmp | Abundance Energy | Straight Forward 36 | no fact sheet |
 | tnmp | Ae Texas | Smart Secure 36 | mismatch |
 | tnmp | Ae Texas | Smart Secure 6 | mismatch |
 | tnmp | Amigo Energy | Basics PTC - 24 | mismatch |
@@ -819,8 +794,8 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Think Energy | Think Clean 12 | verified |
 | tnmp | Think Energy | Think Clean 24 | verified |
 | tnmp | Trieagle Energy | Simple Savings 12 | verified |
-| tnmp | True Power | True Value 12 | verified |
-| tnmp | True Power | True Value 24 | verified |
-| tnmp | True Power | True Value 36 | verified |
+| tnmp | True Power | True Value 12 | no fact sheet |
+| tnmp | True Power | True Value 24 | no fact sheet |
+| tnmp | True Power | True Value 36 | no fact sheet |
 | tnmp | Veteran Energy | Basic 11 | verified |
 | tnmp | Veteran Energy | Basic 12 | verified |
