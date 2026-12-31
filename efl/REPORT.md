@@ -1,9 +1,9 @@
 # Fact sheet check
-2026-12-31 06:47 UTC · 814 plans in, 814 shown
+2026-12-31 17:20 UTC · 814 plans in, 814 shown
 
 - verified: 632
-- mismatch: 122
-- no fact sheet: 56
+- mismatch: 121
+- no fact sheet: 57
 - not read yet: 4
 
 Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611¢ + $4.9, lpl 6.008¢ + $2.5, oncor 6.8673¢ + $4.06, tnmp 7.771¢ + $7.56
@@ -625,7 +625,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Just Energy | Basics PTC - 60 | verified |
 | oncor | Just Energy | Smart Choice - 12 | verified |
 | oncor | Just Energy | Sustainable Living Bundle - 3 | verified |
-| oncor | NEC Co-op Energy | Residential Electricity... Plain and simple. | mismatch |
+| oncor | NEC Co-op Energy | Residential Electricity... Plain and simple. | no fact sheet |
 | oncor | Octopus Energy | Octo Simple 12 | not read yet |
 | oncor | Octopus Energy | Octo Simple 14 | not read yet |
 | oncor | Octopus Energy | Octo Simple 18 | mismatch |
