@@ -1,5 +1,5 @@
 # Fact sheet check
-2027-01-01 17:35 UTC · 789 plans in, 789 shown
+2027-01-01 19:40 UTC · 789 plans in, 789 shown
 
 - verified: 538
 - mismatch: 142
