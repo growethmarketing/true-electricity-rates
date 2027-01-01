@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Why Is My Electric Bill So High? Upload Your Texas Bill for a Line-by-Line Answer</title>
+<meta name="description" content="Upload your Texas electric bill. We match it to your plan's official fact sheet and explain every charge: base fees, energy, delivery, and any bill credit you missed. Then see what the month would have cost on the best plan for you.">
+<link rel="canonical" href="https://trueelectricityrates.com/why-is-my-electric-bill-so-high/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why is my electric bill so high this month?","acceptedAnswer":{"@type":"Answer","text":"In Texas the most common reasons are: you used more electricity (summer air conditioning or winter heating), you just missed a bill credit that only applies above a usage level such as 1,000 kWh, your contract ended and you were moved to a higher month-to-month rate, or your plan has a base charge or minimum-usage fee that weighs heavily in a low-usage month. Delivery charges from your utility also make up a large share of every bill."}},
+{"@type":"Question","name":"What is a bill credit and how can I miss it?","acceptedAnswer":{"@type":"Answer","text":"Many Texas plans take a flat amount, such as $100, off your bill only in months when you use at least a set amount, often 1,000 kWh. Use 999 kWh and you pay full price for every kilowatt-hour, which can make that month far more expensive than the advertised rate."}},
+{"@type":"Question","name":"What are TDU delivery charges?","acceptedAnswer":{"@type":"Answer","text":"Your local utility (Oncor, CenterPoint, AEP Texas, TNMP or Lubbock Power & Light) charges to deliver power over its poles and wires: a monthly fee plus a charge per kWh. Every provider passes these through, so switching providers does not remove them."}},
+{"@type":"Question","name":"Where do I find my plan's Electricity Facts Label?","acceptedAnswer":{"@type":"Answer","text":"Your provider must give you an Electricity Facts Label (EFL) when you sign up. It is usually linked in your welcome email, on your provider's website under your account or plan documents, or on Power to Choose."}}]}</script>
+<style>
+.tool{display:grid;gap:18px}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card)}
+.card h3{font-size:20px;margin-bottom:6px}
+.drop{display:grid;justify-items:center;gap:6px;text-align:center;cursor:pointer;border:2px dashed var(--blue);border-radius:14px;padding:30px 16px;background:light-dark(#f3f8ff,#111c30);color:var(--mute)}
+.drop b{color:var(--ink);font-size:18px}.drop:hover{border-style:solid}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--sun);border-color:var(--sun);color:#0f2d52}.btn.link{border:0;background:none;color:var(--blue);padding:0;min-height:0;font-weight:600;text-decoration:underline}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+label.f{display:grid;gap:4px;font-size:14px;font-weight:600}
+select,input[type=number],input[type=search]{font:inherit;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.match{font-size:20px;font-weight:800}.match small{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-top:4px}
+.pick{display:grid;gap:8px;margin-top:12px;max-height:360px;overflow:auto}
+.pick button{text-align:left;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.pick button:hover{border-color:var(--blue)}.pick small{display:block;color:var(--mute)}
+.lines{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:10px}
+.lines td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}.lines td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.lines small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.lines .missed td{color:var(--alert)}.lines .missed td:last-child{text-decoration:line-through;font-weight:600}
+.lines .cr td:last-child{color:light-dark(#1a7f37,#56d364)}
+.lines .tot td{border-bottom:0;font-size:18px;font-weight:800;padding-top:12px}
+.why{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.why li{padding:12px 14px;border-radius:12px;background:var(--soft);border-left:4px solid var(--blue)}.why li.hot{border-left-color:var(--alert)}
+.why b{display:block}
+.best{border:2px solid var(--blue);border-radius:14px;padding:16px 18px}
+.big{font-size:30px;font-weight:800}
+.msg{color:var(--alert);font-weight:600}
+.busy{display:flex;gap:10px;align-items:center;color:var(--mute)}
+.spin{width:20px;height:20px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:s 0.8s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.prose p,.prose li{max-width:720px;line-height:1.6}
+[hidden]{display:none!important}
+</style></head><body>
+<header class="band"><div class="wrap"><div class="top"><a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ffc933"/><path d="M16.5 5 8 17h6l-1.5 8L22 13h-6.2z" fill="#0f2d52"/></svg>True Electricity Rates</a><nav><a href="/">Find my plan</a></nav></div>
+<h1>Why is my electric bill so high?</h1>
+<p class="lede">Upload your Texas electric bill. We'll match it to your plan's official fact sheet and show you, line by line, where every dollar went, including any bill credit you just missed. Then we'll show what this month would have cost on the best plan for your home.</p>
+</div></header>
+<main>
+<section class="band"><div class="wrap tool" id="tool">
+
+<div class="card" id="s1">
+ <h3>1. Upload your bill</h3>
+ <label class="drop" id="drop"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--blue)"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+  <b>Take a photo or choose your bill</b><span>A photo, screenshot or PDF of your latest bill. The page with your usage and charges works best.</span>
+  <input type="file" id="bill" accept="image/*,application/pdf"></label>
+ <div class="busy" id="busy" hidden><div class="spin"></div><span id="bstep">Reading your bill…</span></div>
+ <p class="msg" id="err1" hidden></p>
+ <p class="note">Your bill is read once by our AI reader and never stored. We don't keep names, addresses or account numbers. <button type="button" class="btn link" id="manual">No bill handy? Pick your plan instead.</button></p>
+</div>
+
+<div class="card" id="s2" hidden>
+ <h3>2. Is this your plan?</h3>
+ <div id="found"></div>
+ <div class="row" id="yesno"><button class="btn pri" id="yes" type="button">Yes, that's my plan</button><button class="btn" id="no" type="button">No, let me pick</button></div>
+ <div id="picker" hidden>
+  <div class="grid3" style="margin-top:12px">
+   <label class="f">Utility (on your bill)<select id="tdu"></select></label>
+   <label class="f">Provider<select id="rep"></select></label>
+   <label class="f">Search plan names<input type="search" id="q" placeholder="e.g. Simple Rate 12"></label>
+  </div>
+  <div class="pick" id="list"></div>
+ </div>
+ <div class="row"><button type="button" class="btn link" id="eflbtn">Can't find your plan? Upload its Electricity Facts Label.</button></div>
+ <div id="eflbox" hidden>
+  <p class="note" style="margin-top:10px">Your provider gave you this one-page price sheet when you signed up. Look in your welcome email or your account on the provider's website.</p>
+  <label class="drop"><b>Choose your fact sheet</b><span>PDF, photo or screenshot</span><input type="file" id="efl" accept="image/*,application/pdf"></label>
+  <div class="busy" id="busy2" hidden><div class="spin"></div><span>Reading your fact sheet…</span></div>
+  <p class="msg" id="err2" hidden></p>
+ </div>
+</div>
+
+<div class="card" id="s3" hidden>
+ <h3>3. Your usage this bill</h3>
+ <div class="row"><label class="f">kWh used<input type="number" id="kwh" min="1" max="20000" step="1" style="width:150px"></label><span class="note" id="kwhnote"></span></div>
+</div>
+
+<div id="out" class="tool" aria-live="polite"></div>
+</div></section>
+
+<section class="band alt"><div class="wrap prose">
+<h2>The usual reasons a Texas electric bill jumps</h2>
+<ul>
+<li><b>You just missed a bill credit.</b> Many of the cheapest-looking plans take $50 to $125 off only in months you use at least 1,000 kWh (some use 500, 1,500 or 2,000). Use 985 kWh and you lose the whole credit. We wrote about this in our <a href="/texas-electricity-rate-report/">Texas Advertised Rate Report</a>.</li>
+<li><b>You used more.</b> Summer air conditioning or winter heat can double a month's usage. At the same price per kWh, double the usage is close to double the bill.</li>
+<li><b>Your contract ended.</b> When a fixed-rate contract expires, most providers roll you onto a month-to-month rate that is often far higher. Check the contract end date on your bill.</li>
+<li><b>Fixed charges weigh more in small months.</b> Base charges and your utility's monthly delivery fee don't shrink when you use less, so a mild month can cost more per kWh.</li>
+<li><b>Delivery charges.</b> Your utility's charge for poles and wires is often a third or more of the bill, and it changes a couple of times a year. Every provider passes it through.</li>
+</ul>
+<h2 style="margin-top:28px">How this works</h2>
+<ul>
+<li>We keep a library of about a thousand Texas Electricity Facts Labels, the official price sheet every provider must publish, including older versions of plans no longer offered.</li>
+<li>We match your bill to one using the provider, plan name, utility and, when your bill prints one, the plan's product or version code. You confirm the match.</li>
+<li>We rebuild your charges from that fact sheet. Taxes and state fees (usually 1–5%) aren't included, and your bill may round differently.</li>
+</ul>
+<p style="margin-top:22px"><a class="cta" href="/">Compare every plan for your usage →</a></p>
+</div></section>
+</main>
+<footer class="band"><div class="wrap"><p><b>True Electricity Rates</b> · <a href="/texas-electricity-rate-report/">Texas Advertised Rate Report</a> · <a href="/texas-bill-credit-electricity-plans/">Bill-credit plans guide</a></p><p>Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p></div></footer>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TDUN={oncor:'Oncor',cnp:'CenterPoint',aepc:'AEP Texas Central',aepn:'AEP Texas North',tnmp:'TNMP',lpl:'Lubbock Power & Light'};
+const usd=x=>(x<0?'−':'')+'$'+Math.abs(x).toFixed(2),usd0=x=>'$'+Math.round(x).toLocaleString(),kw=x=>Math.round(x).toLocaleString()+' kWh',c1=x=>x.toFixed(1)+'¢';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ymTxt=s=>s&&!s.startsWith('0000')?MON[+s.slice(5,7)-1]+' '+s.slice(0,4):s?MON[+s.slice(5,7)-1]:'';
+let IDX=[],PLANS=[],DELIV={},BILL=null,PLAN=null,TDU='oncor';
+const ready=Promise.all([fetch('/efl-index.json').then(r=>r.json()).then(d=>{IDX=d.plans;DELIV=d.delivery||{}}),fetch('/plans.json').then(r=>r.json()).then(d=>PLANS=d)]).catch(()=>{});
+
+// ---- plan math (same as the main ranking) ----
+const energy=(e,k)=>e.energy_tiers.reduce((t,x)=>t+Math.max(0,Math.min(k,x.to_kwh==null?k:x.to_kwh)-x.from_kwh)*x.cents,0)/100;
+const creditOf=(e,k)=>(e.credits||[]).reduce((t,c)=>t+(k>=c.min_kwh&&(c.max_kwh==null||k<=c.max_kwh)?c.amount:0),0);
+const feeOf=(e,k)=>e.min_usage_fee&&k<(e.min_usage_fee.below_kwh||0)?e.min_usage_fee.amount:0;
+const billE=(e,k)=>(e.base_monthly||0)+(e.tdu_monthly||0)+energy(e,k)+(e.tdu_cents_per_kwh||0)*k/100+feeOf(e,k)-creditOf(e,k);
+const modelOf=p=>p.m==='efl'?p.e:p.m==='credit'?{energy_tiers:[{from_kwh:0,to_kwh:null,cents:p.r*100}],base_monthly:p.b,tdu_cents_per_kwh:0,tdu_monthly:0,credits:(p.cr||[]).map(([a,b])=>({min_kwh:a,max_kwh:null,amount:b})),min_usage_fee:null}:null;
+const billP=(p,k)=>{const e=modelOf(p);if(e)return billE(e,k);const [a,b,c]=p.p;const r=k<=1000?a+(b-a)*(Math.max(k,500)-500)/500:b+(c-b)*(Math.min(k,2000)-1000)/1000;return r*k/100};
+
+// ---- matching a bill to a fact sheet ----
+const tduOf=u=>{u=(u||'').toLowerCase();return u.includes('oncor')?'oncor':u.includes('centerpoint')||u.includes('center point')?'cnp':u.includes('aep')?(u.includes('north')?'aepn':'aepc'):(u.includes('tnmp')||u.includes('new mexico'))?'tnmp':u.includes('lubbock')?'lpl':null};
+const STOP=new Set('energy electric electricity plan the llc inc lp co company retail services service residential dba d b a of texas tx and by sm tm'.split(' '));
+const toks=s=>(s||'').toLowerCase().replace(/[®™℠]/g,'').split(/[^a-z0-9]+/).filter(w=>w&&!STOP.has(w));
+const NZ=s=>(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const overlap=(a,b)=>{a=toks(a);b=toks(b);if(!a.length||!b.length)return 0;const B=new Set(b);return a.filter(w=>B.has(w)).length/Math.max(a.length,b.length)};
+const repSim=(a,b)=>{const x=toks(a),y=toks(b);if(!x.length||!y.length)return 0;const Y=new Set(y);const hit=x.filter(w=>Y.has(w)).length;return hit/Math.min(x.length,y.length)};
+function codeHit(codes,plan){for(const c of codes){const a=NZ(c);if(a.length<6)continue;for(const d of plan.codes||[]){const b=NZ(d);if(b.length<6)continue;if(a===b||(Math.min(a.length,b.length)>=8&&(a.includes(b)||b.includes(a))))return true}}return false}
+function score(b,p,k){
+ let s=40*repSim(b.provider,p.rep)+45*overlap(b.plan_name,p.n),why=[];
+ const digs=s=>((s||'').match(/\d+/g)||[]).join(',');if(b.plan_name&&digs(b.plan_name)&&digs(b.plan_name)===digs(p.n))s+=5;
+ if(codeHit(b.plan_codes||[],p)){s+=100;why.push('code')}
+ const t=tduOf(b.utility);if(t)s+=t===p.tdu?10:-25;
+ if(k&&b.current_charges){const est=billE(p.e,k)*1.03;const d=Math.abs(est-b.current_charges)/b.current_charges;s+=d<.04?15:d<.1?6:d>.3?-10:0;if(d<.04)why.push('total')}
+ else if(k&&b.price_per_kwh_cents){const d=Math.abs(billE(p.e,k)/k*100-b.price_per_kwh_cents);s+=d<.3?12:d<1?5:d>3?-8:0}
+ if(b.contract_start&&p.fs){const st=b.contract_start+'-15',lo=new Date(p.fs),hi=new Date(p.ls||p.fs),d=new Date(st);lo.setDate(lo.getDate()-45);hi.setDate(hi.getDate()+45);s+=d>=lo&&d<=hi?6:-3}
+ if(p.live)s+=1;
+ return {p,s,why};
+}
+function rank(b,k){return IDX.map(p=>score(b,p,k)).sort((x,y)=>y.s-x.s)}
+
+// ---- UI ----
+const show=(id,on=true)=>{$(id).hidden=!on};
+const kwhNow=()=>+$('#kwh').value||0;
+function fillTdu(sel){$('#tdu').innerHTML=Object.entries(TDUN).map(([k,v])=>`<option value="${k}"${k===sel?' selected':''}>${v}</option>`).join('')}
+function fillReps(pref){const reps=[...new Set(IDX.filter(p=>p.tdu===$('#tdu').value).map(p=>p.rep))].sort();
+ let best=reps[0];if(pref){let top=0;for(const r of reps){const v=repSim(pref,r);if(v>top){top=v;best=r}}if(top<.5)best=''}
+ $('#rep').innerHTML='<option value="">All providers</option>'+reps.map(r=>`<option${r===best?' selected':''}>${esc(r)}</option>`).join('');fillList()}
+const label=p=>`${esc(p.rep)} · ${esc(p.n)}`;
+const sub=p=>[TDUN[p.tdu],p.t?p.t+'-month':'',p.rt,p.live?'offered now':'older version, last listed '+(p.ls?MON[+p.ls.slice(5,7)-1]+' '+p.ls.slice(0,4):''),p.adv?'advertised '+p.adv+'¢ at 1,000 kWh':''].filter(Boolean).join(' · ');
+function fillList(){const t=$('#tdu').value,r=$('#rep').value,q=$('#q').value.trim();
+ let L=IDX.filter(p=>p.tdu===t&&(!r||p.rep===r)&&(!q||overlap(q,p.n)>0||p.n.toLowerCase().includes(q.toLowerCase())));
+ if(BILL&&BILL.plan_name)L=L.map(p=>[p,overlap(BILL.plan_name,p.n)+(p.live?.01:0)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ $('#list').innerHTML=L.slice(0,60).map((p,i)=>`<button type="button" data-i="${IDX.indexOf(p)}"><b>${label(p)}</b><small>${sub(p)}</small></button>`).join('')||'<p class="note">No plans match. Try another provider, or upload your fact sheet below.</p>'}
+$('#tdu').onchange=()=>fillReps($('#rep').value);$('#rep').onchange=fillList;$('#q').oninput=fillList;
+$('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;choose(IDX[+b.dataset.i])};
+$('#no').onclick=()=>{show('#picker');show('#yesno',false);fillTdu(PLAN?PLAN.tdu:TDU);fillReps(BILL&&BILL.provider||(PLAN&&PLAN.rep))};
+$('#yes').onclick=()=>{show('#yesno',false);explain()};
+$('#eflbtn').onclick=()=>show('#eflbox');
+$('#manual').onclick=async()=>{await ready;BILL=null;show('#s2');show('#s3');$('#found').innerHTML='<p>Choose your utility, provider and plan. It\'s printed near the top of your bill.</p>';show('#yesno',false);show('#picker');fillTdu(TDU);fillReps();$('#kwhnote').textContent='Enter the kWh from your bill.';$('#s2').scrollIntoView({behavior:'smooth'})};
+$('#kwh').oninput=()=>{if(PLAN&&$('#yesno').hidden)explain()};
+
+function choose(p){PLAN=p;show('#picker',false);show('#eflbox',false);show('#yesno',false);
+ $('#found').innerHTML=`<p class="match">${label(p)}<small>${sub(p)}</small></p>`;show('#s3');if(!kwhNow()){$('#kwh').focus();$('#out').innerHTML='';return}explain()}
+
+const shrink=f=>new Promise(res=>{if(!/^image\//.test(f.type)||f.type==='image/gif'){res(f);return}
+ const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,2000/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b?new File([b],'bill.jpg',{type:'image/jpeg'}):f),'image/jpeg',0.88)};img.onerror=()=>{URL.revokeObjectURL(u);res(f)};img.src=u});
+const STEPS=['Reading your bill…','Finding your plan and usage…','Reading your charges…','Matching your plan\'s fact sheet…'];let T=0;
+function busy(on,id='#busy'){show(id,on);clearInterval(T);if(on&&id==='#busy'){let i=0;$('#bstep').textContent=STEPS[0];T=setInterval(()=>{i=Math.min(i+1,STEPS.length-1);$('#bstep').textContent=STEPS[i]},2500)}}
+async function post(url,f,field){const fd=new FormData();fd.append(field,await shrink(f));const r=await fetch(url,{method:'POST',body:fd});const d=await r.json().catch(()=>({error:'Something went wrong.'}));if(!r.ok||d.error)throw new Error(d.error||'Something went wrong.');return d}
+
+$('#bill').onchange=async e=>{const f=e.target.files[0];if(!f)return;show('#err1',false);show('#drop',false);busy(true);
+ try{const [b]=await Promise.all([post('/api/read-bill',f,'bill'),ready]);busy(false);show('#drop');BILL=b;gotBill(b)}
+ catch(x){busy(false);show('#drop');$('#err1').textContent=x.message+' You can also pick your plan instead.';show('#err1')}
+ e.target.value=''};
+
+function gotBill(b){
+ TDU=tduOf(b.utility)||TDU;
+ const h=b.usage_history||[],k=b.this_bill_kwh||(h.length?h[h.length-1].kwh:0);
+ $('#kwh').value=k||'';$('#kwhnote').textContent=k?(b.this_bill_kwh?'From your bill'+(b.this_bill_month?` (${ymTxt(b.this_bill_month)})`:'')+'. Change it to try another month.':'Read from your usage history. Check it against your bill.'):'We couldn\'t find this month\'s kWh. Type it in from your bill.';
+ show('#s2');show('#s3');show('#picker',false);show('#eflbox',false);
+ const R=rank(b,k),top=R[0],second=R.find(x=>x.p.id!==top.p.id||x.p.n!==top.p.n);
+ const sure=top&&(top.why.includes('code')||(top.s>=70&&(!second||top.s-second.s>=6)));
+ const saw=[b.provider,b.plan_name].filter(Boolean).map(esc).join(' · ');
+ if(top&&top.s>=55){PLAN=top.p;
+  $('#found').innerHTML=`<p class="note">Your bill says: <b>${saw||'no plan name found'}</b>${b.utility?' · '+esc(b.utility):''}${(b.plan_codes||[]).length?' · code '+esc(b.plan_codes[0]):''}</p>
+   <p class="match">${sure?'Looks like you\'re on':'Our best guess:'} ${label(top.p)}<small>${sub(top.p)}${top.why.includes('code')?' · <b>matched on the plan code printed on your bill</b>':''}${top.why.includes('total')?' · our math matches your bill total':''}</small></p>`;
+  show('#yesno');}
+ else{PLAN=null;$('#found').innerHTML=`<p class="note">Your bill says: <b>${saw||'no plan name found'}</b>. We couldn't match it to a fact sheet with confidence. Pick it below, or upload its fact sheet.</p>`;
+  show('#yesno',false);show('#picker');fillTdu(TDU);fillReps(b.provider)}
+ $('#s2').scrollIntoView({behavior:'smooth'});
+}
+
+$('#efl').onchange=async e=>{const f=e.target.files[0];if(!f)return;show('#err2',false);busy(true,'#busy2');
+ try{const d=await post('/api/read-efl',f,'file');busy(false,'#busy2');const t=tduOf(d.utility)||(PLAN&&PLAN.tdu)||TDU;
+  const ex=d.e;if(!ex.tdu_cents_per_kwh&&!ex.tdu_monthly&&DELIV[t]){ex.tdu_cents_per_kwh=DELIV[t][0];ex.tdu_monthly=DELIV[t][1]}
+  let chk='';if(d.avg_cents&&d.avg_cents[1]){const got=billE(ex,1000)/10;chk=Math.abs(got-d.avg_cents[1])<=0.3?' · checked against the label\'s own prices':' · <b>our math is off from the label\'s own average price, so treat this as approximate</b>'}
+  choose({id:'upload',rep:d.provider||'Your provider',n:d.plan_name||'Your plan',tdu:t,e:ex,live:false,codes:[d.version],custom:1,chk});
+  $('#found').querySelector('small').innerHTML=`${TDUN[t]} · from the fact sheet you uploaded${chk}`}
+ catch(x){busy(false,'#busy2');$('#err2').textContent=x.message;show('#err2')}
+ e.target.value=''};
+
+function explain(){
+ const p=PLAN,k=kwhNow(),o=$('#out');if(!p)return;if(!k){o.innerHTML='';$('#kwh').focus();return}
+ const e=p.e,U=TDUN[p.tdu]||'your utility',lines=[],why=[];
+ if(e.base_monthly)lines.push(['Base charge',`${esc(p.rep)}'s flat monthly fee, charged no matter how much you use`,e.base_monthly]);
+ for(const t of e.energy_tiers){const used=Math.max(0,Math.min(k,t.to_kwh==null?k:t.to_kwh)-t.from_kwh);if(!used||!t.cents)continue;
+  lines.push([e.energy_tiers.filter(x=>x.cents).length>1?`Energy charge, ${kw(t.from_kwh)}${t.to_kwh==null?'+':'–'+kw(t.to_kwh)}`:'Energy charge',`${kw(used)} × ${t.cents.toFixed(2)}¢`,used*t.cents/100])}
+ const fee=feeOf(e,k);if(fee)lines.push(['Minimum usage fee',`Charged in months under ${kw(e.min_usage_fee.below_kwh)}`,fee,'missedc']);
+ if(e.tdu_monthly)lines.push([`${U} delivery, monthly`,'Your utility\'s fixed charge for poles and wires',e.tdu_monthly]);
+ if(e.tdu_cents_per_kwh)lines.push([`${U} delivery, per kWh`,`${kw(k)} × ${e.tdu_cents_per_kwh.toFixed(2)}¢`,e.tdu_cents_per_kwh*k/100]);
+ for(const c of e.credits||[]){const got=k>=c.min_kwh&&(c.max_kwh==null||k<=c.max_kwh);
+  const rule=c.max_kwh==null?`when you use ${kw(c.min_kwh)} or more`:`when you use ${kw(c.min_kwh)} to ${kw(c.max_kwh)}`;
+  lines.push([got?'Bill credit':'Bill credit you missed',`${usd0(c.amount)} off ${rule}`,got?-c.amount:c.amount,got?'cr':'missed'])}
+ const total=billE(e,k),del=(e.tdu_monthly||0)+(e.tdu_cents_per_kwh||0)*k/100,avg=total/k*100;
+
+ // Why
+ const missed=(e.credits||[]).filter(c=>k<c.min_kwh).sort((a,b)=>a.min_kwh-b.min_kwh)[0];
+ if(missed){const gap=missed.min_kwh-k,at=billE(e,missed.min_kwh);why.push([1,`You missed a ${usd0(missed.amount)} bill credit by ${kw(gap)}.`,`This plan only takes ${usd0(missed.amount)} off in months you use at least ${kw(missed.min_kwh)}. You used ${kw(k)}. ${at<total?`Strange but true: using ${kw(gap)} more would have made this bill about ${usd0(total-at)} cheaper.`:`Without it you pay full price for every kWh.`}`])}
+ const over=(e.credits||[]).find(c=>c.max_kwh!=null&&k>c.max_kwh);
+ if(over)why.push([1,`You used too much to get the ${usd0(over.amount)} credit.`,`It only applies between ${kw(over.min_kwh)} and ${kw(over.max_kwh)}.`]);
+ if(fee)why.push([1,`A ${usd0(fee)} minimum usage fee kicked in.`,`This plan charges it in months under ${kw(e.min_usage_fee.below_kwh)}.`]);
+ const h=(BILL&&BILL.usage_history||[]).map(x=>x.kwh).filter(Boolean);
+ if(h.length>=3){const s=[...h].sort((a,b)=>a-b),med=s[Math.floor(s.length/2)];if(k>med*1.2)why.push([1,`You used ${Math.round((k/med-1)*100)}% more than your typical month.`,`Your usual month is about ${kw(med)}. At this plan's prices, the extra usage added about ${usd0(total-billE(e,med))}.`])}
+ if(BILL&&BILL.contract_end&&!BILL.contract_end.startsWith('0000')){const end=BILL.contract_end,now=BILL.this_bill_month||new Date().toISOString().slice(0,7);
+  if(end<now)why.push([1,`Your contract looks like it ended in ${ymTxt(end)}.`,'When a contract ends, most providers move you to a month-to-month rate that is usually much higher. If your rate went up recently, this is likely why.']);
+  else if(end<=addM(now,2))why.push([0,`Your contract ends in ${ymTxt(end)}.`,'Shop before then, so you don\'t roll onto a higher month-to-month rate.'])}
+ if(p.rt==='Variable')why.push([1,'You\'re on a variable-rate plan.','The provider can change your price any month, so a bill can jump even if your usage didn\'t.']);
+ if(p.adv&&avg>p.adv+1.5)why.push([missed?0:1,`You're paying ${c1(avg)} per kWh, not the advertised ${c1(p.adv)}.`,`The advertised price is what the plan costs at exactly 1,000 kWh. At ${kw(k)}, your real price is ${c1(avg)}.`]);
+ if(total>0&&del/total>=.25)why.push([0,`About ${usd0(del)} (${Math.round(del/total*100)}%) is ${U}'s delivery charge.`,'Every provider passes this through at the same price, so switching can\'t remove it. It changes a couple of times a year.']);
+ const fixed=(e.base_monthly||0)+(e.tdu_monthly||0);if(k<600&&fixed>=10)why.push([0,`${usd0(fixed)} of fixed monthly charges weigh heavily in a small month.`,`Those don't shrink when you use less, which pushes your price per kWh up.`]);
+
+ // Compare with the bill's own total
+ let vs='';if(BILL&&BILL.current_charges&&!p.custom||BILL&&BILL.current_charges&&p.custom){const cc=BILL.current_charges,gap=cc-total,pct=gap/total;
+  vs=`<p class="note" style="margin-top:10px">Your bill shows <b>${usd(cc)}</b> for this period. Our total before taxes is <b>${usd(total)}</b>. ${Math.abs(pct)<=.07?`The ${usd(Math.abs(gap))} difference is about what taxes and state fees usually add.`:pct>.07?`That's more than taxes usually explain (${usd(gap)} more). Your bill may include other charges, a different number of days, a rate change, or the plan match may be off. Check the itemized lines on your bill below.`:`Your bill is lower than our math. A discount, an autopay credit or a partial month may explain it, or the plan match may be off.`}</p>`;
+  if((BILL.charges||[]).length)vs+=`<details style="margin-top:6px"><summary class="note" style="cursor:pointer">What your bill printed</summary><table class="lines">${BILL.charges.map(c=>`<tr><td>${esc(c.label)}</td><td>${usd(c.amount)}</td></tr>`).join('')}</table></details>`}
+
+ // Best plan this month (fixed, 12+ months, same utility)
+ const pool=PLANS.filter(x=>(x.tdu||'oncor')===p.tdu&&x.rt==='Fixed'&&(x.t||0)>=12);
+ const best=pool.map(x=>[x,billP(x,k)]).sort((a,b)=>a[1]-b[1])[0];
+ let yr='';if(h.length>=6&&BILL){const mine=h.reduce((t,x)=>t+billE(e,x),0),by=pool.map(x=>[x,h.reduce((t,v)=>t+billP(x,v),0)]).sort((a,b)=>a[1]-b[1])[0];
+  if(by&&mine-by[1]>20)yr=`<p style="margin:10px 0 0">Across the ${h.length} months on your bill, <b>${esc(by[0].rep)} · ${esc(by[0].n)}</b> would have cost <b>${usd0(mine-by[1])} less</b> than your plan (before taxes).</p>`}
+ let bestHtml='';if(best){const save=total-best[1];
+  bestHtml=`<div class="best"><h3>What this month would have cost on the best plan</h3>
+  ${save>2?`<p class="big">${usd0(best[1])} <span style="font-size:16px;font-weight:600;color:var(--mute)">instead of ${usd0(total)}</span></p><p style="margin:4px 0 0">on <b>${esc(best[0].rep)} · ${esc(best[0].n)}</b> (${best[0].t}-month fixed, ${TDUN[p.tdu]}). That's <b>${usd0(save)} less</b> for the same ${kw(k)}.</p>`
+   :`<p style="margin:4px 0 0">Good news: at ${kw(k)}, your plan is as cheap as the best ${best[0].t}-month fixed plan we track (${esc(best[0].rep)} · ${esc(best[0].n)}, ${usd0(best[1])}).</p>`}
+  ${yr}<p class="note" style="margin-top:8px">One month isn't the whole story: a plan that wins in a hot month can lose in a mild one. Check the full year before switching${p.live&&PLANS.find(x=>x.id===p.id&&x.etf)?`, and your plan's ${usd0(PLANS.find(x=>x.id===p.id).etf)} early cancellation fee`:', and any early cancellation fee on your current plan'}.</p>
+  <div class="row"><a class="btn pri" href="/?tdu=${p.tdu}">Rank every plan for my usage</a>${save>2?`<a class="btn" href="/go/${encodeURIComponent(best[0].id)}?r=1" rel="nofollow noopener" target="_blank">See this plan</a>`:''}</div></div>`}
+
+ why.sort((a,b)=>b[0]-a[0]);
+ o.innerHTML=`<div class="card"><h3>Here's why: ${usd(total)} before taxes</h3><p class="note" style="margin:0">${kw(k)} on ${label(p)} · ${c1(avg)} per kWh</p>
+  ${why.length?`<ul class="why">${why.slice(0,4).map(([hot,t,d])=>`<li class="${hot?'hot':''}"><b>${t}</b>${d}</li>`).join('')}</ul>`:'<p>Nothing unusual: this bill matches your plan\'s prices at your usage.</p>'}</div>
+  <div class="card"><h3>Every charge, from your plan's fact sheet</h3>
+  <table class="lines">${lines.map(([a,b,v,cls])=>`<tr class="${cls||''}"><td>${a}<small>${b}</small></td><td>${cls==='missed'?usd(v):usd(v)}</td></tr>`).join('')}
+  <tr class="tot"><td>Total before taxes</td><td>${usd(total)}</td></tr></table>
+  ${vs}
+  <p class="note" style="margin-top:10px">${p.custom?'From the fact sheet you uploaded.':`From ${esc(p.rep)}'s Electricity Facts Label${p.efl?` (<a href="${esc(p.efl)}" target="_blank" rel="noopener nofollow">view it</a>)`:''}${p.dfill?`. This fact sheet doesn't list delivery charges, so we used ${U}'s current ones`:''}.`} Taxes and state fees aren't included.</p></div>
+  ${bestHtml}`;
+ o.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function addM(ym,n){const d=new Date(ym+'-01T00:00:00');d.setMonth(d.getMonth()+n);return d.toISOString().slice(0,7)}
+fillTdu(TDU);
+</script>
+</body></html>

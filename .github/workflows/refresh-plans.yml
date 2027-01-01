@@ -26,6 +26,8 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python3 scripts/efl_pipeline.py public/plans.json efl
+      - name: Build the fact-sheet index for the bill explainer (keeps old fact sheets too)
+        run: python3 scripts/build_bill_index.py public/plans.json efl public/efl-index.json
       - name: Build the utility pages and sitemap
         if: success()
         run: python3 scripts/build_pages.py public/plans.json public

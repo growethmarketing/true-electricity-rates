@@ -110,7 +110,13 @@ def work(p):
     url = p.get("efl") or ""
     cf = os.path.join(CACHE, f"{p['id']}.json")
     c = json.load(open(cf)) if os.path.exists(cf) else {}
-    if c.get("url") != url: c = {"url": url}
+    if c.get("url") != url:
+        # Keep the old fact sheet: customers signed up under it may still be on it (the bill explainer matches against these).
+        if c.get("text"):
+            af = os.path.join(OUT, "archive", f"{p['id']}-{hashlib.md5((c.get('url') or '').encode()).hexdigest()[:8]}.json")
+            os.makedirs(os.path.dirname(af), exist_ok=True)
+            json.dump(dict(c, id=str(p["id"]), archived=datetime.date.today().isoformat()), open(af, "w"), indent=1)
+        c = {"url": url}
     if "text" not in c and url:
         try: c["text"] = fetch_text(url)[:20000]
         except Exception as ex: c["fetch_error"] = str(ex)[:200]
