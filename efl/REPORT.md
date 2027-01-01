@@ -1,8 +1,8 @@
 # Fact sheet check
-2027-01-01 07:12 UTC · 789 plans in, 789 shown
+2027-01-01 17:35 UTC · 789 plans in, 789 shown
 
-- verified: 565
-- mismatch: 115
+- verified: 538
+- mismatch: 142
 - no fact sheet: 105
 - not read yet: 4
 
@@ -106,8 +106,8 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepc | Octopus Energy | Octo Simple 3 | no fact sheet |
 | aepc | Octopus Energy | Octo Simple 6 | no fact sheet |
 | aepc | Payless Power | PTC 12 Month - Postpaid | verified |
-| aepc | Payless Power | PTC 3 Month - Postpaid | verified |
-| aepc | Payless Power | PTC 6 Month - Postpaid | verified |
+| aepc | Payless Power | PTC 3 Month - Postpaid | mismatch |
+| aepc | Payless Power | PTC 6 Month - Postpaid | mismatch |
 | aepc | Reliant | Reliant Power On 12 Plan | verified |
 | aepc | Reliant | Reliant Power On 13 | verified |
 | aepc | Reliant | Reliant Power On 18 | verified |
@@ -247,9 +247,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Octopus Energy | Octo Simple 18 | no fact sheet |
 | aepn | Octopus Energy | Octo Simple 3 | no fact sheet |
 | aepn | Octopus Energy | Octo Simple 6 | no fact sheet |
-| aepn | Payless Power | PTC 12 Month - Postpaid | verified |
-| aepn | Payless Power | PTC 3 Month - Postpaid | verified |
-| aepn | Payless Power | PTC 6 Month - Postpaid | verified |
+| aepn | Payless Power | PTC 12 Month - Postpaid | mismatch |
+| aepn | Payless Power | PTC 3 Month - Postpaid | mismatch |
+| aepn | Payless Power | PTC 6 Month - Postpaid | mismatch |
 | aepn | Reliant | Reliant Power On 12 Plan | verified |
 | aepn | Reliant | Reliant Power On 13 | verified |
 | aepn | Reliant | Reliant Power On 18 | verified |
@@ -392,9 +392,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | cnp | Octopus Energy | Octo Simple 18 | no fact sheet |
 | cnp | Octopus Energy | Octo Simple 3 | no fact sheet |
 | cnp | Octopus Energy | Octo Simple 6 | no fact sheet |
-| cnp | Payless Power | PTC 12 Month - Postpaid | verified |
-| cnp | Payless Power | PTC 3 Month - Postpaid | verified |
-| cnp | Payless Power | PTC 6 Month - Postpaid | verified |
+| cnp | Payless Power | PTC 12 Month - Postpaid | mismatch |
+| cnp | Payless Power | PTC 3 Month - Postpaid | mismatch |
+| cnp | Payless Power | PTC 6 Month - Postpaid | mismatch |
 | cnp | Reliant | Reliant Power On 12 Plan | verified |
 | cnp | Reliant | Reliant Power On 13 | verified |
 | cnp | Reliant | Reliant Power On 18 | verified |
@@ -570,9 +570,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | CleanSky Energy | Embrace Green 12 - New Customer Special | verified |
 | oncor | CleanSky Energy | Embrace Green 24 - New Customer Special | verified |
 | oncor | CleanSky Energy | Embrace Green 6 - New Customer Special | verified |
-| oncor | Companion Energy | Companion + Perks 12 | verified |
+| oncor | Companion Energy | Companion + Perks 12 | mismatch |
 | oncor | Companion Energy | Companion + Perks 6 | mismatch |
-| oncor | Companion Energy | Companion Pro + Perks 3 | verified |
+| oncor | Companion Energy | Companion Pro + Perks 3 | mismatch |
 | oncor | Constellation Newenergy | 12 Month A/C Protect Plus for 2 Units | verified |
 | oncor | Constellation Newenergy | 36 Month Usage Bill Credit | verified |
 | oncor | Constellation Newenergy | Simple Switch 6 | verified |
@@ -581,16 +581,16 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Energy Texas | No Bull 3 | mismatch |
 | oncor | Energy Texas | No Bull 36 | verified |
 | oncor | Energy Texas | No Bull 6 | mismatch |
-| oncor | Express Energy | Flash Value 12 | verified |
-| oncor | Express Energy | Flash Value 18 | verified |
-| oncor | Express Energy | Speedy 12 | verified |
-| oncor | Express Energy | Speedy 13 | verified |
-| oncor | Frontier Utilities | Frontier Power Saver 12 | verified |
-| oncor | Frontier Utilities | Frontier Power Saver 3 | verified |
+| oncor | Express Energy | Flash Value 12 | mismatch |
+| oncor | Express Energy | Flash Value 18 | mismatch |
+| oncor | Express Energy | Speedy 12 | mismatch |
+| oncor | Express Energy | Speedy 13 | mismatch |
+| oncor | Frontier Utilities | Frontier Power Saver 12 | mismatch |
+| oncor | Frontier Utilities | Frontier Power Saver 3 | mismatch |
 | oncor | Frontier Utilities | Frontier Power Saver 6 | mismatch |
-| oncor | Gexa Energy | Gexa Choice Plus 12 | verified |
-| oncor | Gexa Energy | Gexa Eco Choice 12 | verified |
-| oncor | Gexa Energy | Gexa Eco Choice 3 | verified |
+| oncor | Gexa Energy | Gexa Choice Plus 12 | mismatch |
+| oncor | Gexa Energy | Gexa Eco Choice 12 | mismatch |
+| oncor | Gexa Energy | Gexa Eco Choice 3 | mismatch |
 | oncor | Gexa Energy | Gexa Eco Choice 6 | mismatch |
 | oncor | Infuse Energy | Essential Infusion 12 | verified |
 | oncor | Infuse Energy | Essential Infusion 24 | verified |
@@ -612,8 +612,8 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Octopus Energy | Octo Simple 3 | not read yet |
 | oncor | Octopus Energy | Octo Simple 6 | not read yet |
 | oncor | Payless Power | PTC 12 Month - Postpaid | verified |
-| oncor | Payless Power | PTC 3 Month - Postpaid | verified |
-| oncor | Payless Power | PTC 6 Month - Postpaid | verified |
+| oncor | Payless Power | PTC 3 Month - Postpaid | mismatch |
+| oncor | Payless Power | PTC 6 Month - Postpaid | mismatch |
 | oncor | Revolution Energy | Liberty Bell Flex | verified |
 | oncor | Revolution Energy | Liberty Bell Green Flex | verified |
 | oncor | Revolution Energy | Stars and Stripes 12 | verified |
@@ -637,7 +637,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | Spark Energy | Choose 3 | no fact sheet |
 | oncor | Spark Energy | Choose 6 | no fact sheet |
 | oncor | Spark Energy | Sure Saver 12 | verified |
-| oncor | TXU Energy | Simple Value 12 | verified |
+| oncor | TXU Energy | Simple Value 12 | mismatch |
 | oncor | Tara Energy | Basics PTC - 24 | verified |
 | oncor | Tara Energy | Basics PTC - 36 | verified |
 | oncor | Tara Energy | Sustainable Home Bundle - 3 | verified |
@@ -655,8 +655,8 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | oncor | True Power | True Value 36 | no fact sheet |
 | oncor | Varsity Energy | TOUCHDOWN 12 | verified |
 | oncor | Varsity Energy | TOUCHDOWN 24 | verified |
-| oncor | Veteran Energy | Basic 11 | verified |
-| oncor | Veteran Energy | Basic 12 | verified |
+| oncor | Veteran Energy | Basic 11 | mismatch |
+| oncor | Veteran Energy | Basic 12 | mismatch |
 | tnmp | AP Gas & Electric | Simple Saver 3 | verified |
 | tnmp | AP Gas & Electric | SimpleSaver 12 | verified |
 | tnmp | AP Gas & Electric | True Classic 14 | verified |
@@ -752,9 +752,9 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | tnmp | Octopus Energy | Octo Simple 18 | no fact sheet |
 | tnmp | Octopus Energy | Octo Simple 3 | no fact sheet |
 | tnmp | Octopus Energy | Octo Simple 6 | no fact sheet |
-| tnmp | Payless Power | PTC 12 Month - Postpaid | verified |
-| tnmp | Payless Power | PTC 3 Month - Postpaid | verified |
-| tnmp | Payless Power | PTC 6 Month - Postpaid | verified |
+| tnmp | Payless Power | PTC 12 Month - Postpaid | mismatch |
+| tnmp | Payless Power | PTC 3 Month - Postpaid | mismatch |
+| tnmp | Payless Power | PTC 6 Month - Postpaid | mismatch |
 | tnmp | Reliant | Reliant Power On 12 Plan | verified |
 | tnmp | Reliant | Reliant Power On 13 | verified |
 | tnmp | Reliant | Reliant Power On 18 | verified |

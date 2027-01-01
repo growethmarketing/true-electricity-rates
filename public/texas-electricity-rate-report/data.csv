@@ -1,5 +1,5 @@
 utility,fixed_12mo_plans,lowest_advertised_plan,provider,advertised_cents_1000kwh,real_cents_500kwh,real_cents_2000kwh,apartment_rank,apartment_extra_per_year,best_apartment_plan,best_apartment_provider,average_home_rank
-"Oncor",78,"SimpleSaver 12","AP Gas & Electric",6.2,19.1,12.2,68,520,"Digital Choice 12","Rhythm",1
+"Oncor",78,"Gexa Choice Plus 12","Gexa Energy",6.0,18.9,12.0,68,505,"Digital Choice 12","Rhythm",1
 "CenterPoint",97,"SimpleSaver 12","AP Gas & Electric",6.2,19.2,12.2,88,526,"Octo Simple 12","Octopus Energy",1
 "AEP Texas Central",92,"SimpleSaver 12","AP Gas & Electric",5.8,18.6,11.9,84,567,"No Bull 12","Energy Texas",1
 "AEP Texas North",92,"Gexa Choice Plus 12","Gexa Energy",5.9,18.8,12.0,85,554,"Digital Choice 12","Rhythm",2
