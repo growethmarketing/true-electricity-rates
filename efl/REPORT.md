@@ -1,10 +1,10 @@
 # Fact sheet check
-2026-12-31 23:43 UTC · 789 plans in, 789 shown
+2027-01-01 07:12 UTC · 789 plans in, 789 shown
 
-- verified: 564
+- verified: 565
 - mismatch: 115
 - no fact sheet: 105
-- not read yet: 5
+- not read yet: 4
 
 Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611¢ + $4.9, lpl 6.008¢ + $2.5, oncor 6.8673¢ + $4.06, tnmp 7.771¢ + $7.56
 
@@ -229,7 +229,7 @@ Delivery charges used: aepc 5.6898¢ + $3.24, aepn 5.5751¢ + $3.24, cnp 6.5611�
 | aepn | Green Mountain Energy Company | Pollution Free e-Plus 24 Choice | verified |
 | aepn | Green Mountain Energy Company | Pollution Free e-Plus 7 Choice | verified |
 | aepn | Infuse Energy | Essential Infusion 12 | verified |
-| aepn | Infuse Energy | Essential Infusion 24 | not read yet |
+| aepn | Infuse Energy | Essential Infusion 24 | verified |
 | aepn | Infuse Energy | Essential Infusion 3 | verified |
 | aepn | Infuse Energy | Essential Infusion 36 | verified |
 | aepn | Infuse Energy | Essential Infusion 6 | verified |
