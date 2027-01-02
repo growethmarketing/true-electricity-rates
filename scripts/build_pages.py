@@ -43,7 +43,7 @@ def usd(x): return f"${round(x):,}"
 
 now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-6)))
 stamp = now.strftime("%B %-d, %Y")
-urls = [SITE + "/", SITE + "/why-is-my-electric-bill-so-high/"]
+urls = [SITE + "/", SITE + "/why-is-my-electric-bill-so-high/", SITE + "/about/"]
 allu = list(U.items())
 CTX = {}
 def city_links(code=None, skip=None):
@@ -104,7 +104,7 @@ for code, u in U.items():
 {f'<section class="band"><div class="wrap"><h2>Cities</h2><p class="sub">Local plan rankings for cities {e(u["name"])} serves.</p><div class="others">{city_links(code)}</div></div></section>' if city_links(code) else ''}
 <section class="band alt"><div class="wrap"><h2>Other Texas utility areas</h2><div class="others">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for k, v in allu if k != code)}</div></div></section>
 </main>
-<footer class="band"><div class="wrap"><p><b>True Electricity Rates</b> · <a href="/texas-electricity-rate-report/">Texas Advertised Rate Report</a> · <a href="/why-is-my-electric-bill-so-high/">Why is my bill so high?</a> · <a href="/texas-bill-credit-electricity-plans/">Bill-credit plans guide</a></p><p>Plans and prices from Power to Choose, refreshed every 3 hours. Costs include {e(u["name"])} delivery charges and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p></div></footer>
+<footer class="band"><div class="wrap"><p><b>True Electricity Rates</b> · <a href="/texas-electricity-rate-report/">Texas Advertised Rate Report</a> · <a href="/why-is-my-electric-bill-so-high/">Why is my bill so high?</a> · <a href="/about/">About</a> · <a href="/texas-bill-credit-electricity-plans/">Bill-credit plans guide</a></p><p>Plans and prices from Power to Choose, refreshed every 3 hours. Costs include {e(u["name"])} delivery charges and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p></div></footer>
 </body></html>'''
     os.makedirs(os.path.join(OUT, u["slug"]), exist_ok=True)
     open(os.path.join(OUT, u["slug"], "index.html"), "w").write(page)
@@ -142,7 +142,7 @@ for c in CITIES:
 <section class="band"><div class="wrap faq"><h2>{e(cn)} electricity questions</h2>{fq}</div></section>
 <section class="band alt"><div class="wrap"><h2>More local rates</h2><div class="others"><a href="/{u["slug"]}/">{e(u["name"])} area</a>{others}</div></div></section>
 </main>
-<footer class="band"><div class="wrap"><p><b>True Electricity Rates</b> · <a href="/texas-electricity-rate-report/">Texas Advertised Rate Report</a> · <a href="/why-is-my-electric-bill-so-high/">Why is my bill so high?</a> · <a href="/texas-bill-credit-electricity-plans/">Bill-credit plans guide</a></p><p>Plans and prices from Power to Choose, refreshed every 3 hours. Costs include {e(u["name"])} delivery charges and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p></div></footer>
+<footer class="band"><div class="wrap"><p><b>True Electricity Rates</b> · <a href="/texas-electricity-rate-report/">Texas Advertised Rate Report</a> · <a href="/why-is-my-electric-bill-so-high/">Why is my bill so high?</a> · <a href="/about/">About</a> · <a href="/texas-bill-credit-electricity-plans/">Bill-credit plans guide</a></p><p>Plans and prices from Power to Choose, refreshed every 3 hours. Costs include {e(u["name"])} delivery charges and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p></div></footer>
 </body></html>'''
     os.makedirs(os.path.join(OUT, slug), exist_ok=True)
     open(os.path.join(OUT, slug, "index.html"), "w").write(page)
@@ -309,7 +309,7 @@ def build_guide():
 <section class="band"><div class="wrap faq"><h2>Bill-credit plan questions</h2>{fq}</div></section>
 <section class="band alt"><div class="wrap"><h2>Rates by utility area</h2><div class="others">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for k, v in allu)}<a href="/texas-electricity-rate-report/">Advertised Rate Report</a></div></div></section>
 </main>
-<footer class="band"><div class="wrap"><p><b>True Electricity Rates</b> · <a href="/texas-electricity-rate-report/">Texas Advertised Rate Report</a> · <a href="/why-is-my-electric-bill-so-high/">Why is my bill so high?</a></p><p>Plans and prices from Power to Choose, refreshed every 3 hours. Costs include delivery charges and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p></div></footer>
+<footer class="band"><div class="wrap"><p><b>True Electricity Rates</b> · <a href="/texas-electricity-rate-report/">Texas Advertised Rate Report</a> · <a href="/why-is-my-electric-bill-so-high/">Why is my bill so high?</a> · <a href="/about/">About</a></p><p>Plans and prices from Power to Choose, refreshed every 3 hours. Costs include delivery charges and exclude taxes. Not affiliated with the Public Utility Commission of Texas or Power to Choose.</p></div></footer>
 </body></html>'''
     os.makedirs(os.path.join(OUT, slug), exist_ok=True)
     open(os.path.join(OUT, slug, "index.html"), "w").write(page)
@@ -336,8 +336,7 @@ def build_home_faq():
     try: dl = json.load(open(os.path.join(OUT, "efl-index.json"))).get("delivery", {})
     except Exception: pass
     c = lambda x: f"{x:.1f}¢"
-    Q = [("How do you make money?", "Comparing is free. We don't earn a commission on the plans you see. Providers can pay for a clearly labeled featured spot; it never changes the ranking."),
-         ("Where do the plans come from?", "Every plan listed on the state's Power to Choose site, refreshed every 3 hours, with each plan's Electricity Facts Label read for its credits, tiers and fees.")]
+    Q = [("Where do the plans come from?", "Every plan listed on the state's Power to Choose site, refreshed every 3 hours, with each plan's Electricity Facts Label read for its credits, tiers and fees.")]
     if on and cn:
         Q.append(("What's a good electricity rate in Texas right now?",
           f"For an average Texas home (about 850 kWh in a mild month and 1,800 in August), the cheapest tenth of fixed-rate plans of 12 months or more work out to {c(on[0])} per kWh or less in the Oncor area "
