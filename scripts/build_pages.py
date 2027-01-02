@@ -317,6 +317,71 @@ def build_guide():
     print("Guide:", len(cp), "credit plans;", {k: v for k, v in wins.items()})
 build_guide()
 
+# Homepage FAQ: questions shoppers ask next, answered with today's numbers (rebuilt every refresh).
+def build_home_faq():
+    ix = os.path.join(OUT, "index.html")
+    if not os.path.exists(ix): return
+    import re as _re, statistics as st
+    avg = months(850, 1800); tot = sum(avg)
+    real = lambda p: yearly(p, avg) / tot * 100
+    fixed = lambda t: [p for p in PLANS if p.get("tdu", "oncor") == t and p.get("rt") == "Fixed" and (p.get("t") or 0) >= 12]
+    def good(t):
+        r = sorted(real(p) for p in fixed(t)); return (r[max(0, len(r) // 10 - 1)], st.median(r), len(r)) if r else None
+    on, cn = good("oncor"), good("cnp")
+    f12 = [real(p) for p in fixed("oncor") if p.get("t") == 12]; f24 = [real(p) for p in fixed("oncor") if (p.get("t") or 0) >= 24]
+    var = [p["p"][1] for p in PLANS if p.get("tdu", "oncor") == "oncor" and p.get("rt") != "Fixed"]
+    fx = [p["p"][1] for p in fixed("oncor")]
+    etf = [p["etf"] for p in PLANS if p.get("rt") == "Fixed" and (p.get("t") or 0) >= 12 and p.get("etf")]
+    dl = {}
+    try: dl = json.load(open(os.path.join(OUT, "efl-index.json"))).get("delivery", {})
+    except Exception: pass
+    c = lambda x: f"{x:.1f}¢"
+    Q = [("How do you make money?", "Comparing is free. We don't earn a commission on the plans you see. Providers can pay for a clearly labeled featured spot; it never changes the ranking."),
+         ("Where do the plans come from?", "Every plan listed on the state's Power to Choose site, refreshed every 3 hours, with each plan's Electricity Facts Label read for its credits, tiers and fees.")]
+    if on and cn:
+        Q.append(("What's a good electricity rate in Texas right now?",
+          f"For an average Texas home (about 850 kWh in a mild month and 1,800 in August), the cheapest tenth of fixed-rate plans of 12 months or more work out to {c(on[0])} per kWh or less in the Oncor area "
+          f"and {c(cn[0])} or less in the CenterPoint area, delivery included, before taxes. The middle plan is {c(on[1])} and {c(cn[1])}. "
+          f"That's the real price across a year, not the advertised price at exactly 1,000 kWh, which can look several cents lower. Numbers updated {stamp}."))
+    if f12 and f24:
+        d = st.median(f24) - st.median(f12)
+        Q.append(("Should I pick a 12-month or a 24-month plan?",
+          f"Right now the typical 24- to 36-month fixed plan in the Oncor area costs {c(st.median(f24))} per kWh for an average home, versus {c(st.median(f12))} for 12 months "
+          f"({'about the same' if abs(d) < 0.3 else f'{abs(d):.1f}¢ {'more' if d > 0 else 'less'}'}). A longer plan protects you from price jumps and means shopping less often; "
+          "a 12-month plan keeps you free to move to a better deal sooner. If you might move, check the cancellation fee either way."))
+    Q.append(("What happens when my contract ends?",
+      "Your provider must send you a notice at least 30 days before it ends. If you do nothing, you usually roll onto a month-to-month rate set by your provider, "
+      "which can change every month and is often higher than a new fixed plan. You can switch without a cancellation fee in the last 14 days before the expiration date on that notice. "
+      '<a href="/">Compare plans for your usage</a> a few weeks ahead.'))
+    if var:
+        Q.append(("Is a variable-rate plan ever worth it?",
+          "Sometimes, for a short stretch: if you're moving within a few months, or want to avoid a cancellation fee while you shop. The provider can change the price any month, "
+          "so a variable plan that's cheap today can jump after a cold snap or a hot summer. For most homes a 12-month-plus fixed plan is the safer default."))
+    if etf:
+        Q.append(("How much is a cancellation fee, and when can I skip it?",
+          f"Most fixed plans charge one; the typical fee on 12-month-plus plans today is {usd(st.median(etf))} (some charge a set amount per month left instead). "
+          "Texas rules say you don't pay it if you move and give your provider a forwarding address, or if you switch in the last 14 days before your contract expires. "
+          "Month-to-month plans can't charge one."))
+    if dl.get("oncor"):
+        parts = [f"{U[t]['name']} {v[0]:.2f}¢ per kWh plus ${v[1]:.2f} a month" for t, v in sorted(dl.items()) if t in U]
+        Q.append(("How much of my bill is delivery charges?",
+          "Your utility charges to deliver power over its poles and wires, and every provider passes that through at the same price. Today's delivery charges: " + "; ".join(parts) +
+          ". For a 1,000 kWh month in the Oncor area that's about " + usd(dl["oncor"][0] * 10 + dl["oncor"][1]) + ", before taxes. It changes a couple of times a year."))
+    Q.append(("Why is my electric bill so high this month?",
+      'The usual culprits: you used more (air conditioning or heat), you just missed a bill credit that only applies above a usage level like 1,000 kWh, or your contract ended and you rolled onto a higher rate. '
+      '<a href="/why-is-my-electric-bill-so-high/">Upload your bill</a> and we\'ll show you, line by line, which one it was.'))
+    Q += [("Will my power go off if I switch?", "No. Your utility keeps delivering power over the same lines. Only the company that bills you changes."),
+          ("Why can't I shop in Austin or San Antonio?", "Those cities run their own utilities, so there's no choice of provider there. The same goes for most electric co-op areas.")]
+    body = "\n".join(f'  <details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(Q))
+    strip = lambda h: html.unescape(_re.sub(r"<[^>]+>", "", h))
+    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in Q]}, ensure_ascii=False).replace("</", "<\\/")
+    h = open(ix).read()
+    n = _re.sub(r"<!--faq-->.*?<!--/faq-->", lambda m: "<!--faq-->\n" + body + "\n  <!--/faq-->", h, flags=_re.S)
+    n = _re.sub(r"<!--faqld-->.*?<!--/faqld-->", lambda m: '<!--faqld--><script type="application/ld+json">' + ld + "</script><!--/faqld-->", n, flags=_re.S)
+    if n != h: open(ix, "w").write(n)
+build_home_faq()
+
 # Homepage footer: keep the city link list in step with cities.json (index.html is hand-written, so swap between markers)
 _ix = os.path.join(OUT, "index.html")
 if os.path.exists(_ix):

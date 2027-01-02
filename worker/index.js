@@ -177,6 +177,28 @@ async function go(request, env, ctx, id) {
   return new Response(null, { status: 302, headers: { location: p.enroll, "cache-control": "no-store", "referrer-policy": "no-referrer-when-downgrade" } });
 }
 
+// AI search referrals: count visits that arrive from an AI assistant (ChatGPT, Perplexity, Gemini, Copilot, Claude...).
+// Stores only the AI tool's name, the page, the country and the day; nothing about the person.
+const AI_SOURCES = [["chatgpt", /(^|\.)(chatgpt\.com|chat\.openai\.com|openai\.com)$/], ["perplexity", /(^|\.)perplexity\.ai$/],
+  ["gemini", /(^|\.)gemini\.google\.com$/], ["copilot", /(^|\.)copilot\.microsoft\.com$/], ["claude", /(^|\.)claude\.ai$/],
+  ["you.com", /(^|\.)you\.com$/], ["meta-ai", /(^|\.)meta\.ai$/], ["deepseek", /(^|\.)deepseek\.com$/], ["grok", /(^|\.)grok\.com$/]];
+function aiSource(request, url) {
+  const utm = (url.searchParams.get("utm_source") || "").toLowerCase();
+  for (const [name, re] of AI_SOURCES) if (utm && (re.test(utm) || utm.includes(name))) return [name, "utm"];
+  let host = "";
+  try { host = new URL(request.headers.get("referer") || "").hostname; } catch {}
+  for (const [name, re] of AI_SOURCES) if (host && re.test(host)) return [name, "referrer"];
+  return null;
+}
+function logAi(request, env, ctx, url) {
+  if (!env.DB || request.method !== "GET" || !(request.headers.get("accept") || "").includes("text/html")) return;
+  if (/bot|crawl|spider|preview|headless/i.test(request.headers.get("user-agent") || "")) return;
+  const s = aiSource(request, url);
+  if (!s) return;
+  ctx.waitUntil(env.DB.prepare("INSERT INTO ai_visits (source, page, country, how) VALUES (?,?,?,?)")
+    .bind(s[0], url.pathname.slice(0, 200), (request.cf && request.cf.country) || null, s[1]).run().catch(() => {}));
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -196,6 +218,7 @@ export default {
       try { return await readEfl(request, env); }
       catch { return json({ error: "Something went wrong reading that fact sheet." }, 500); }
     }
+    logAi(request, env, ctx, url);
     return env.ASSETS.fetch(request);
   },
 };
